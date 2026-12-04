@@ -1,0 +1,4 @@
+# the preview skeleton tools/wrap.py writes, for local tests only
+site/_w.html
+__pycache__/
+*.pyc

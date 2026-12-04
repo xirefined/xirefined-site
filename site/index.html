@@ -1,0 +1,2245 @@
+<title>xirefined Site Wireframe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" href="fonts/sourcesans3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* the fonts, served with the site (no request to Google): Source Sans 3 and JetBrains Mono, SIL Open Font License
+   (fonts/OFL-*.txt), the Latin subsets Google Fonts serves */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/jetbrainsmono-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/sourcesans3-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/sourcesans3-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/sourcesans3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/sourcesans3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/sourcesans3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/sourcesans3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/sourcesans3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/sourcesans3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Layout: the game's own screen. A main-menu window of pill buttons on the left (a top band on phones), the content
+   in game-style windows (window type 1's two-colour rows, a silver edge), titles in the menu font. One dark world. */
+:root {
+  --win-a: #31305a;        /* window type 1: the lighter row */
+  --win-b: #20184a;        /* window type 1: the darker row */
+  --ground: #0f0d24;       /* behind the windows */
+  --ink: #ecebf7;          /* text */
+  --muted: #a8a5c9;        /* secondary text */
+  --silver: #c4c4d6;       /* the windows' silver edge */
+  --silver-dim: #6d6b93;
+  --gold: #ecc865;         /* accent: the gold flag and star */
+  --live: #82dba0;         /* fetched from main */
+  --stand: #f2b45c;        /* stand-in, to be replaced */
+  --code-bg: #15122f;
+  --font-menu: "XI Menu", "Nimbus Sans L", "TeX Gyre Heros", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  /* the window type 1 rows as a 4 px tile, not a repeating gradient (a gradient smears on very tall windows) */
+  --stripes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='4' height='2' fill='%2331305a'/%3E%3Crect y='2' width='4' height='2' fill='%2320184a'/%3E%3C/svg%3E") 0 0 / 4px 4px repeat, #281f52;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+html { background: var(--ground) }
+body { background: var(--ground); color: var(--ink); font: 16px/1.55 var(--font-body); margin: 0;
+  background-image: radial-gradient(ellipse at 20% -10%, #2a2560 0, transparent 55%), radial-gradient(ellipse at 110% 30%, #1b2a55 0, transparent 45%);
+  background-attachment: fixed; min-height: 100vh }
+a { color: var(--gold) }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+code, pre, kbd { font-family: var(--font-mono); font-size: .86em }
+body { overflow-wrap: break-word }               /* a long word or path never widens a phone's page */
+:not(pre) > code { overflow-wrap: anywhere }
+code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; border: 1px solid #2c2856 }
+pre { background: var(--code-bg); border: 1px solid #2c2856; border-radius: 8px; padding: 12px 14px; overflow-x: auto; line-height: 1.45 }
+pre code { background: none; border: 0; padding: 0; font-size: .84rem }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2 }
+
+/* the menu font, white with the game's dark outline */
+.menu-type { font-family: var(--font-menu); font-weight: 700; font-style: italic; color: #fff; letter-spacing: .01em;
+  text-shadow: -1px -1px 0 #14142d, 1px -1px 0 #14142d, -1px 1px 0 #14142d, 1px 1px 0 #14142d, 0 2px 3px rgba(0,0,0,.6) }
+
+/* page frame */
+.wf-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: #241b0c; color: #f7deb0; border-bottom: 1px dashed var(--stand);
+  font-size: 13px; padding-block: 6px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: #241b0c }
+.wf-bar strong { color: var(--stand) }
+.wf-bar label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer }
+.wf-bar .spacer { flex: 1 }
+.shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; max-width: 1280px; margin: 0 auto;
+  padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+@media (max-width: 900px) { .shell { grid-template-columns: minmax(0, 1fr) } }
+
+/* the game-style window */
+.win { position: relative; background: var(--stripes); border: 1px solid var(--silver); border-radius: 12px;
+  box-shadow: inset 0 0 0 2px var(--win-b), inset 0 0 0 3px var(--silver-dim), 0 10px 30px rgba(0,0,0,.45);
+  padding: 18px 20px 20px; min-width: 0 }
+.win > .win-title { margin: -4px 0 12px; font-size: 1.25rem }
+.win-head { display: flex; align-items: flex-start; gap: 10px; margin: -4px 0 12px }
+.win-head .win-title { margin: 0; font-size: 1.25rem; flex: 1; min-width: 0 }
+.cbtn { display: none; flex: none; background: rgba(0,0,0,.25); color: var(--muted); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 13px; cursor: pointer }
+.cbtn::before { content: '\1F4AC  ' }
+.cbtn:hover, .cbtn:focus-visible { color: #fff; border-color: var(--gold) }
+body.can-comment .cbtn { display: inline-block }
+.cbtn.corner { position: absolute; top: 8px; right: 12px; z-index: 2 }
+body.can-comment:not(.clean) .win:has(> .cbtn.corner) { padding-top: 40px }
+body.clean .cbtn { display: none !important }
+.win + .win, .stack > * + * { margin-top: 0 }
+.stack { display: flex; flex-direction: column; gap: 20px; min-width: 0 }
+/* a heading in a column sits close to what it heads (the column's gap alone, not its own margin as well) */
+.stack > h3 { margin: 8px 0 -12px }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+@media (max-width: 1100px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 680px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr) } }
+
+/* the main menu */
+.menu { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 44px); align-self: start; padding: 14px 14px 16px }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 12px }
+.brand img { height: 56px; width: auto; display: block; margin-left: -4px }
+.menu nav { display: flex; flex-direction: column; gap: 4px }
+.menu .sub { margin: 2px 0 4px 18px; display: flex; flex-direction: column; gap: 2px }
+.menu .sub a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 2px 8px; border-radius: 6px; display: flex; gap: 8px; align-items: center }
+.menu .sub a img { width: 18px; height: 18px }
+.menu .sub2 { margin: 0 0 4px 34px; display: flex; flex-direction: column; gap: 1px; border-left: 1px solid rgba(196,196,214,.25); padding-left: 6px }
+.menu .sub2 a { font-size: 13.5px; padding: 1px 8px }
+.menu .pill .nav-ico { width: 24px; height: 24px; object-fit: contain; flex: none; margin-left: -4px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)) }
+.menu .sub a:hover, .menu .sub a.on { color: var(--ink); background: rgba(255,255,255,.06) }
+/* a sidebar taller than the window scrolls on its own, so its last buttons are never out of reach */
+@media (min-width: 901px) { .menu { max-height: calc(100vh - 44px - 16px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--silver-dim) transparent } }
+.subbar { display: none }
+/* phones and narrow windows: the menu is one bar that stays at the top (the brand, then the buttons in a row you
+   swipe), with the open section's own pages in a second row under it */
+@media (max-width: 900px) {
+  .menu { position: sticky; top: 0; z-index: 15; padding: 6px 0 6px 10px; display: flex; flex-wrap: wrap; align-items: center;
+    border-radius: 0 0 12px 12px; margin: -20px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; border-top: 0 }
+  .menu nav { flex: 1 1 0; min-width: 0 }
+  .brand { margin: 0; flex: none }
+  body[data-route="home"] .menu .brand { display: none }   /* the page's own wordmark is right below */
+  .subbar { flex: 1 0 100% }
+  .brand img { height: 34px; margin-left: 0 }
+  .subbar { display: flex; grid-column: 1 / -1; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 6px 4px 2px 4px }
+  .subbar:empty { display: none }
+  .subbar a { flex: none; font-size: 14px; color: var(--muted); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(196,196,214,.3); background: rgba(10,8,30,.35); min-height: 32px; display: inline-flex; align-items: center }
+  .subbar a.on { color: #1b173d; background: var(--silver); border-color: var(--silver) }
+  .menu nav { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; padding: 2px 14px 6px; gap: 6px; scrollbar-width: none;
+    scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent) }
+  .menu nav::-webkit-scrollbar { display: none }
+  .menu nav .pill { flex: none; scroll-snap-align: start }
+  .menu .pill.on::before { display: none }
+  .menu .pill.on { color: var(--gold) }
+  .menu .sub { display: none }
+}
+@media (max-width: 900px) { .wf-bar { position: static } }
+@media (max-width: 700px) {
+  .wf-bar { font-size: 12px }
+  .wf-bar > span:first-child { flex: 1 0 100% }
+}
+
+/* the pill button: xihdui's own button model (make_logo.py's), nine-sliced */
+.pill { display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px; height: 38px; min-width: 0;
+  border-style: solid; border-width: 0 20px; border-image: url(art/pill.png) 0 52 fill / 0 20px stretch;
+  padding: 0 4px 3px; text-decoration: none; cursor: pointer; background: none; font-size: 16px; position: relative; white-space: nowrap }
+.pill:hover { filter: brightness(1.12) }
+.menu .pill.on::before { content: ""; position: absolute; left: -32px; top: 50%; width: 9px; height: 12px; transform: translateY(-60%);
+  background: var(--gold); clip-path: polygon(0 0, 100% 50%, 0 100%); filter: drop-shadow(0 0 3px rgba(236,200,101,.8)) }
+.pill.on { filter: brightness(1.18) }
+.tabs .pill.on { color: var(--gold) }
+.menu nav { padding-left: 12px }
+@media (max-width: 900px) { .menu nav { padding-left: 14px } }
+.pill.small { height: 32px; font-size: 14px; border-width: 0 17px; border-image-width: 0 17px }
+button.pill { color: #fff }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center }
+
+/* wireframe annotations and data chips */
+.note { border: 1.5px dashed var(--stand); background: rgba(242,180,92,.08); color: #f7e3bf; border-radius: 8px; padding: 8px 12px; font-size: 14px; line-height: 1.45 }
+.note::before { content: "Wireframe note"; display: block; font: 600 11px/1.6 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--stand) }
+body.clean .note, body.clean .chip.src { display: none }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.25; padding: 4px 8px; border-radius: 999px; max-width: 100%; white-space: normal;
+  border: 1px solid var(--silver-dim); color: var(--muted); background: rgba(0,0,0,.25) }
+.chip::before { flex: none }
+.chip { overflow-wrap: anywhere }
+.chip.live { border-color: var(--live); color: var(--live) }
+.chip.stand { border-color: var(--stand); color: var(--stand); border-style: dashed }
+.chip.gold { border-color: var(--gold); color: var(--gold) }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor }
+.chip.plain::before { display: none }
+
+/* markdown from the repos */
+.md { min-width: 0 }
+.md h2 { font-size: 1.15rem; margin: 1.3em 0 .4em }
+.md h3 { font-size: 1.02rem; margin: 1.1em 0 .3em; color: var(--gold) }
+.md p, .md li { max-width: 72ch }
+.md ul, .md ol { padding-left: 1.3em }
+.md li + li { margin-top: .2em }
+.md .tbl, .tbl { overflow-x: auto; margin: .6em 0 }
+table { border-collapse: collapse; font-size: 14.5px; width: 100% }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid rgba(196,196,214,.18); vertical-align: top }
+th { font-weight: 600; color: var(--muted); border-bottom-color: var(--silver-dim) }
+.md > :first-child { margin-top: 0 }
+
+/* home */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center }
+.hero h1.wordmark { margin: -6px 0 0 -10px; line-height: 0 }
+.hero h1.wordmark img { height: clamp(96px, 16vw, 150px); width: auto; max-width: 100% }
+.hero p.lead2 { color: var(--ink); font-size: 1.05rem; margin: 0 0 16px; max-width: 62ch; line-height: 1.6 }
+.trust { color: var(--muted); font-size: 13.5px; margin: 10px 0 0 }
+@media (min-width: 601px) { .trust.facts span { white-space: nowrap } }   /* a fact kept whole, except where one is wider than a phone */ .trust.facts span + span::before { content: ' ' }
+.md li.checkstep::marker { color: var(--live); font-weight: 700 }
+.md li.checkstep code { color: var(--live) }
+.dl.checks-list li { align-items: baseline } .dl.checks-list li span { flex: 1 1 16em; min-width: 0 }
+.hero p.lead { font-size: 1.35rem; font-weight: 600; color: #fff; margin: 10px 0 10px; max-width: 40ch; line-height: 1.35 }
+@media (max-width: 600px) { .hero p.lead { font-size: 1.15rem } .hero p.lead2 { font-size: 1rem } }
+
+.hero-fig { margin: 0; min-width: 0 }
+.hero-fig figcaption { font-size: 13.5px; color: var(--muted); margin: 8px 2px 10px; text-align: center }
+.hero-stage { aspect-ratio: 16 / 10; max-width: 760px; cursor: ew-resize }
+.hero-stage .layer img { width: 100%; height: 100%; object-fit: cover }
+.hero-stage.piece .layer img { width: var(--pw, 41%); height: auto; object-fit: initial }   /* each piece as large as fits, both sides the same size */
+.hero-stage .layer img { transition: opacity .18s }
+.hero-stage:not(.ready) .layer img { opacity: 0 }                     /* nothing until the first slide is decoded */
+.hero-stage:not(.ready)::after { content: ''; position: absolute; inset: 0; margin: auto; width: 28px; height: 28px; border-radius: 50%;
+  border: 3px solid var(--silver-dim); border-top-color: var(--gold); animation: hero-spin .8s linear infinite }
+@keyframes hero-spin { to { transform: rotate(1turn) } }
+@media (prefers-reduced-motion: reduce) { .hero-stage:not(.ready)::after { animation: none } .hero-stage .layer img { transition: none } }
+.hero-nav { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px }
+.hero-step { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--silver-dim); background: rgba(10,8,30,.5); color: var(--ink); font: 700 18px/1 var(--font-body); cursor: pointer }
+.hero-step:hover, .hero-step:focus-visible { border-color: var(--gold); color: var(--gold) }
+.hero-dots { display: flex; gap: 2px }
+.hero-dots button { width: 24px; height: 24px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center }
+.hero-dots button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--silver-dim); transition: background .15s, transform .15s }
+.hero-dots button[aria-current="true"]::before { background: var(--gold); transform: scale(1.25) }
+.hero-dots button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; border-radius: 50% }
+.hero-slot { aspect-ratio: 16 / 10; border: 1.5px dashed var(--silver-dim); border-radius: 10px; display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  padding: 20px; text-align: center; color: var(--muted); background: rgba(10,8,30,.35); font-size: 14px }
+.hero-slot b { color: var(--ink); font-size: 1.05rem }
+.hero-slot code { font-size: 12px; align-self: center }
+.hero-stage:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+/* one main button: the way in. The second choice is a plain link, so the two never compete */
+.cta { gap: 12px 22px }
+.pill.primary { height: 46px; font-size: 19px; border-width: 0 23px; border-image-width: 0 23px; gap: 10px; padding-right: 8px }
+.pill.primary .nav-ico { width: 28px; height: 28px; margin-left: -6px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)) }
+.ghost { color: #fff; text-decoration: none; font-size: 17px; padding: 10px 4px; border-bottom: 2px solid transparent }
+.ghost:hover, .ghost:focus-visible { color: var(--gold) }
+.mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px }
+.mod-card { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 14px; border-radius: 10px; text-decoration: none; color: var(--ink);
+  background: rgba(10,8,30,.45); border: 1px solid rgba(196,196,214,.25); transition: border-color .15s, transform .15s }
+.mod-card:hover { border-color: var(--gold); transform: translateY(-2px) }
+.mod-card img { width: 56px; height: 56px; object-fit: contain }
+.mod-card .name { font-size: 1.2rem }
+.mod-card p { margin: 4px 0 8px; font-size: 14.5px; color: var(--muted) }
+.mod-card .meta { display: flex; flex-wrap: wrap; gap: 6px }
+.common { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; padding: 0; list-style: none; margin: 0 }
+.common li { background: rgba(10,8,30,.35); border-radius: 8px; padding: 10px 12px; font-size: 14.5px }
+.common li strong { display: block; color: var(--gold); font-weight: 600 }
+.jump { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px }
+.jump a { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 10px; background: rgba(10,8,30,.45); border: 1px solid rgba(196,196,214,.25); text-decoration: none; color: var(--ink) }
+.jump a:hover { border-color: var(--gold) }
+.notshown { margin-top: 14px; font-size: 14px } .notshown summary { cursor: pointer; color: var(--muted) } .notshown ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 4px }
+.needs { background: rgba(10,8,30,.4); border-left: 3px solid var(--gold); border-radius: 6px; padding: 10px 14px; margin: 0 0 14px }
+.tree-pair { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px }
+.tree { flex: 1 1 200px; min-width: 0; background: rgba(10,8,30,.4); border-radius: 8px; padding: 10px 14px; border: 1px solid rgba(196,196,214,.25) }
+.tree.ok b { color: var(--live) } .tree.bad b { color: #f08a8a }
+.tree pre { margin: 6px 0 0; font: 13px/1.5 var(--font-mono); background: none; padding: 0; white-space: pre; overflow-x: auto }
+.jump.two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) }
+.jump img { width: 40px; height: 40px }
+.jump span { font-size: 14px; color: var(--muted) }
+.jump b { display: block; color: var(--ink); font-weight: 600; font-size: 15.5px }
+
+/* mod page */
+.modhead { display: flex; gap: 18px; align-items: center; flex-wrap: wrap }
+.modhead img { width: 84px; height: 84px; object-fit: contain }
+.modhead h1 { margin: 0; font-size: 2.3rem }
+.modhead p { margin: 4px 0 8px; color: var(--muted); max-width: 64ch }
+/* tabs switch what this window shows (pills go to another page): plain titles on a line, the open one underlined in gold */
+.tabs { display: flex; flex-wrap: wrap; gap: 0 4px; margin-bottom: 16px; border-bottom: 1px solid rgba(184,188,214,.35) }
+.tabs .tab { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 8px 12px 7px; color: var(--muted); font-size: 15px; cursor: pointer }
+.tabs .tab:hover { color: var(--ink) }
+.tabs .tab.on { color: var(--gold); border-bottom-color: var(--gold) }
+@media (max-width: 600px) { .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none } .tabs .tab { flex: none } }
+.seg { display: inline-flex; border: 1px solid var(--silver-dim); border-radius: 999px; overflow: hidden }
+.seg button { background: none; border: 0; color: var(--muted); font: 600 14px var(--font-body); padding: 6px 14px; cursor: pointer }
+.seg button.on { background: var(--silver); color: #1b173d }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px }
+.shot { aspect-ratio: 16/9; max-width: 100%; border-radius: 8px; border: 1.5px dashed var(--silver-dim); display: grid; place-items: center; text-align: center;
+  background: linear-gradient(160deg, rgba(49,48,90,.7), rgba(15,13,36,.9)); color: var(--muted); font-size: 13px; padding: 10px; position: relative; overflow: hidden }
+.shot img { width: 46px; height: 46px; opacity: .85 }
+.shot code { font-size: 11px; word-break: break-all }
+.shot.planned { aspect-ratio: auto; min-height: 150px; place-items: start; text-align: left; padding: 12px 14px }
+.shot.planned b { display: block; color: var(--ink); font-size: 14.5px; margin: 2px 0 4px }
+.shot.planned p { margin: 0 0 8px; line-height: 1.4 }
+.shot-n { color: var(--gold); font-size: 12px; font-weight: 600 }
+
+/* comparison viewer */
+.cmp-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px }
+@media (max-width: 1000px) { .cmp-layout { grid-template-columns: minmax(0, 1fr) } }
+.pieces { max-height: 640px; overflow: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 4px }
+.piece { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; align-items: center; text-align: left; background: rgba(10,8,30,.35);
+  border: 1px solid transparent; border-radius: 8px; color: var(--ink); padding: 6px 8px; cursor: pointer; font: 14px/1.3 var(--font-body) }
+.piece:hover { border-color: var(--silver-dim) }
+.piece.on { border-color: var(--gold); background: rgba(236,200,101,.09) }
+.piece .tier { font: 700 13px var(--font-menu); font-style: italic; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #3a3870; color: #fff }
+.piece .tier.A { background: #2f6a4a } .piece .tier.B { background: #2d4f86 } .piece .tier.C { background: #6d4a2a }
+.piece .score { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted) }
+.piece .score.low { color: var(--stand) }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px }
+.filters input[type=search] { flex: 1 1 160px; min-width: 0; background: var(--code-bg); color: var(--ink); border: 1px solid var(--silver-dim); border-radius: 8px; padding: 6px 10px; font: 14px var(--font-body) }
+.stage { position: relative; width: 100%; max-width: 640px; aspect-ratio: 4 / 3; margin: 0 auto; border-radius: 10px; overflow: hidden; border: 1px solid var(--silver-dim);
+  background: var(--stripes); touch-action: pan-y; user-select: none }   /* sideways drags move the divider; up and down still scroll the page */
+.stage.checker { background: repeating-conic-gradient(#2a2752 0 25%, #1d1a40 0 50%) 0 0 / 24px 24px }
+.stage .layer { position: absolute; inset: 0; display: grid; place-items: center }
+.stage .layer img { width: calc(var(--z, 1) * 30%); height: auto; image-rendering: auto }
+/* each side shows only its own picture: the bottom one is cut away where the top one shows (the pictures have
+   see-through edges, so a layer left whole underneath shows through them) */
+.stage .layer:not(.top) { clip-path: inset(0 calc(100% - var(--cut, 50%)) 0 0) }
+.stage .layer.top { clip-path: inset(0 0 0 var(--cut, 50%)) }
+.stage.fade .layer:not(.top) { clip-path: none; opacity: calc(1 - var(--op, .5)) }
+.stage.fade .layer.top { clip-path: none; opacity: var(--op, .5) }
+.stage .handle { position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 2px; background: var(--gold); box-shadow: 0 0 8px rgba(236,200,101,.8); transform: translateX(-1px); cursor: ew-resize }
+.stage .handle::after { content: "◂ ▸"; position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #1b173d; font: 700 12px var(--font-body); padding: 4px 6px; border-radius: 999px; white-space: nowrap }
+.stage.fade .handle { display: none }
+.stage .tag { position: absolute; top: 10px; font-size: 12px; padding: 3px 8px; border-radius: 6px; background: rgba(10,8,30,.75); z-index: 2 }
+.stage .tag.l { left: 10px } .stage .tag.r { right: 10px }
+.stage .tag { max-width: calc(50% - 16px); overflow-wrap: anywhere; line-height: 1.3 }   /* two labels never meet on a narrow stage */
+.stage .tag.r { text-align: right }
+.side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 720px; margin: 0 auto }
+.side .stage { aspect-ratio: 1/1 }
+.side figcaption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 6px }
+.side figure { margin: 0; min-width: 0 }
+.ctrl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: center; margin: 12px 0 }
+.ctrl input[type=range] { width: min(320px, 100%) }
+
+/* setup wizard */
+.steps { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px }
+.steps button { font: 600 13px var(--font-body); color: var(--muted); background: rgba(10,8,30,.4); border: 1px solid var(--silver-dim); border-radius: 999px; padding: 5px 12px; cursor: pointer }
+.steps button.on { color: #1b173d; background: var(--gold); border-color: var(--gold) }
+.steps button.done { color: var(--ink); border-color: var(--silver) }
+.setting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 18px; padding: 14px; border-radius: 10px; background: rgba(10,8,30,.4); border: 1px solid rgba(196,196,214,.2) }
+.setting.changed { border-color: var(--gold) }
+@media (max-width: 760px) { .setting { grid-template-columns: minmax(0, 1fr) } }
+.setting h3 { margin: 0 0 2px; font-size: 1.02rem }
+.setting .key { font: 12px var(--font-mono); color: var(--muted) }
+.setting .def { font-size: 13px; color: var(--muted); margin-top: 6px }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px }
+.opt { border: 1px solid var(--silver-dim); background: rgba(0,0,0,.25); color: var(--ink); border-radius: 8px; padding: 6px 10px; font: 14px/1.25 var(--font-body); cursor: pointer; text-align: left; max-width: 100% }
+.opt small { display: block; color: var(--muted); font-size: 12px }
+.opt.on { border-color: var(--gold); background: rgba(236,200,101,.14) }
+.num { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap }
+.num output { font: 600 14px var(--font-mono); min-width: 3.5em }
+.num input[type=range] { flex: 1 1 160px; min-width: 0 }
+input[type=text].txt { background: var(--code-bg); color: var(--ink); border: 1px solid var(--silver-dim); border-radius: 8px; padding: 6px 10px; font: 14px var(--font-mono); width: 100%; margin-top: 8px }
+.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-self: start }
+.ba figure { margin: 0; min-width: 0 }
+.ba figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; text-align: center }
+/* phones: before/after one above the other; the compare viewer above its list, the list a short scroll box;
+   page headers with the icon above the words */
+@media (max-width: 600px) {
+  .ba { grid-template-columns: minmax(0, 1fr) }
+  .cmp-layout > :first-child { order: 2 }
+  .pieces { max-height: 46vh }
+  .modhead { flex-direction: column; align-items: flex-start; gap: 10px }
+  .modhead img { width: 56px; height: 56px }
+  .modhead h1 { font-size: 1.9rem }
+}
+.scene { container-type: inline-size; aspect-ratio: 16/10; border-radius: 8px; overflow: hidden; position: relative; border: 1px solid var(--silver-dim);
+  background: linear-gradient(180deg, #2b3a66 0%, #42507a 45%, #3e4a3a 46%, #2a3324 100%) }
+.scene .wall { position: absolute; right: 8%; top: 22%; width: 26%; height: 54%; background: linear-gradient(90deg, #5d5546, #776c58); border-radius: 3px 3px 0 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.35) }
+.scene .who { position: absolute; transform: translateX(-50%); text-align: center; white-space: nowrap; font-family: var(--font-menu); font-weight: 700; font-style: italic; line-height: 1 }
+.scene .who .nm { display: inline-flex; align-items: center; gap: .25em; text-shadow: -1px -1px 0 #111, 1px -1px 0 #111, -1px 1px 0 #111, 1px 1px 0 #111 }
+.scene .who .nm img { height: 1.2em; width: auto }
+.scene .who .stars { color: var(--gold); font-size: .7em; letter-spacing: .1em; display: block; margin-bottom: 2px; font-style: normal }
+.scene .body { width: 3cqw; height: 8cqw; margin: 1cqw auto 0; border-radius: 5px 5px 2px 2px; background: rgba(0,0,0,.45) }
+.scene .dmg { position: absolute; left: 8%; top: 5%; font: 700 italic 8cqw var(--font-menu); color: #fff; text-shadow: -1px -1px 0 #3a1111, 1px -1px 0 #3a1111, -1px 1px 0 #3a1111, 1px 1px 0 #3a1111, 0 0 6px rgba(255,120,80,.5) }
+.scene .hint { position: absolute; left: 4%; bottom: 5%; font: 700 italic 5.5cqw var(--font-menu); color: #fff; display: flex; gap: 1.5cqw; align-items: center; background: rgba(15,13,36,.75); padding: 1cqw 2cqw; border-radius: 1.5cqw }
+.btnglyph { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 50%; font: 700 .8em var(--font-body); font-style: normal; color: #fff }
+.btnglyph.key { border-radius: 4px; background: #ddd; color: #222; width: auto; padding: 0 .3em }
+.slot { aspect-ratio: 16/10; border-radius: 8px; border: 1.5px dashed var(--silver-dim); display: grid; place-items: center; text-align: center; padding: 8px; color: var(--muted); font-size: 12px;
+  background: linear-gradient(160deg, rgba(49,48,90,.6), rgba(15,13,36,.85)) }
+.slot code { font-size: 10.5px; word-break: break-all }
+.result-tabs { margin: 8px 0 }
+.outbox { position: relative }
+
+/* compat, shoutouts */
+.shout { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0 }
+.shout article { background: rgba(10,8,30,.35); border-radius: 8px; padding: 12px 14px }
+.shout h3 { margin: 0; font-size: 1.15rem }
+.shout p { margin: 6px 0 }
+.qs { display: flex; flex-direction: column; gap: 12px }
+.q { padding: 12px 14px; border-radius: 10px; background: rgba(10,8,30,.4); border: 1px solid rgba(196,196,214,.2) }
+.q h3 { margin: 0 0 6px; font-size: 1rem }
+.recs { display: flex; flex-direction: column; gap: 10px }
+.rec { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px; border-radius: 10px; background: rgba(10,8,30,.4) }
+.rec img { width: 44px; height: 44px; object-fit: contain }
+.rec p { margin: 2px 0 0; font-size: 14.5px; color: var(--muted) }
+.yes { color: var(--live); font-weight: 600 } .no { color: #f08a8a } .na { color: var(--muted) } .unk { color: var(--stand) }
+td.c, th.c { text-align: center }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 14px }
+.checks label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer }
+.checks label.off { opacity: .45; cursor: not-allowed }
+.checks label { min-height: 32px; padding-right: 4px }
+.checks input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--gold); margin: 0 }
+#page-trouble h3.menu-type { margin: 14px 0 0; font-size: 1.1rem; display: flex; gap: 8px; align-items: center }
+#page-trouble h3 img { width: 24px; height: 24px; object-fit: contain }
+#page-trouble details.qa { margin: 0 }
+#page-trouble summary .chip { margin-right: 8px; vertical-align: 1px }
+.cmds { display: flex; flex-wrap: wrap; gap: 6px }
+img.keycap { height: 1.05em; width: auto; vertical-align: -0.17em; margin: 0 .08em }
+.firstchecks { margin: 0; padding-left: 1.4em; display: grid; gap: 8px } .firstchecks li::marker { color: var(--gold); font-weight: 700 }
+.dl { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px }
+.dl li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 12px; border-radius: 8px; background: rgba(10,8,30,.4) }
+.dl li img { width: 22px; height: 22px; object-fit: contain }
+.dl li b { min-width: 6.5em }
+.dl li a { font-family: var(--font-mono); font-size: .9em; overflow-wrap: anywhere }
+.reldl { display: inline-flex; flex-wrap: wrap; gap: 4px 14px } .reldl a { white-space: nowrap } .reldl .size { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums }
+.dl .size { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums }
+.dl .then { color: var(--muted); font-size: 14px; flex-basis: 100%; padding-left: 32px }
+.news { display: flex; flex-direction: column; gap: 14px }
+.news article { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 12px 14px; border-radius: 10px; background: rgba(10,8,30,.4) }
+@media (max-width: 600px) { .news article { grid-template-columns: minmax(0, 1fr) } }
+.news .when { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; align-items: flex-start }
+.news .when a { display: inline-flex; gap: 6px; align-items: center; text-decoration: none }
+.news .when img { width: 22px; height: 22px }
+.news h3 { margin: 0 0 4px; font-size: 1rem }
+.notes-page h2 { font-size: 1.1rem; color: var(--gold); margin: 1.2em 0 .4em }
+.notes-page li { max-width: 78ch }
+footer.foot { margin-top: 8px; border-top: 1px solid rgba(184,188,214,.3); background: rgba(10,8,30,.45); color: var(--muted); font-size: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) }
+.foot-cols { max-width: 1280px; margin: 0 auto; padding: 32px 0 24px; display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 28px }
+.foot-brand p { margin: 10px 0 14px; max-width: 36ch; line-height: 1.5 }
+.foot-mark img { height: 44px; width: auto; display: block }
+.foot-gh { display: inline-flex; gap: 8px; align-items: center; color: var(--ink); text-decoration: none; padding: 7px 12px; border: 1px solid rgba(184,188,214,.4); border-radius: 999px }
+.foot-gh:hover { border-color: var(--gold); color: #fff }
+.foot-col h2 { font-size: 1rem; margin: 4px 0 10px; color: var(--ink) }
+.foot-col a { display: block; color: var(--muted); text-decoration: none; padding: 3px 0 }
+.foot-col a:hover { color: var(--gold) }
+.foot-base { max-width: 1280px; margin: 0 auto; padding-top: 16px; border-top: 1px solid rgba(184,188,214,.18); display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px }
+@media (max-width: 800px) { .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)) } .foot-brand { grid-column: 1 / -1 } }
+.muted { color: var(--muted) }
+.small { font-size: 13.5px }
+.copybtn { position: absolute; top: 8px; right: 8px }
+/* the docs' code blocks: a small Copy in the corner, clear of the code (the block keeps room for it on its first line) */
+.copymini { position: absolute; top: 6px; right: 6px; font: 600 12.5px var(--font-body); color: var(--muted); background: rgba(10,8,30,.85);
+  border: 1px solid var(--silver-dim); border-radius: 6px; padding: 4px 10px; min-height: 28px; cursor: pointer; opacity: .85 }
+.copymini:hover, .copymini:focus-visible { color: #fff; border-color: var(--gold); opacity: 1 }
+.outbox > pre:has(+ .copymini) { padding-right: 70px }
+.toast { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--gold); color: #1b173d; padding: 8px 14px; border-radius: 8px; font-weight: 600; z-index: 50 }
+
+/* docs, commands, troubleshooting, FAQ */
+.doclayout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px }
+@media (max-width: 900px) { .doclayout { grid-template-columns: minmax(0, 1fr) } .doclayout > .docnav { order: 2 } }
+.docnav .grp { margin-bottom: 12px }
+.docnav .mod { display: flex; gap: 8px; align-items: center; text-decoration: none; font-size: 1.05rem }
+.docnav .mod img { width: 22px; height: 22px; object-fit: contain }
+.docnav ul { list-style: none; margin: 4px 0 0 30px; padding: 0 }
+.docnav li a { color: var(--muted); text-decoration: none; font-size: 14px; display: block; padding: 2px 6px; border-radius: 6px }
+.docnav li a.on, .docnav li a:hover, .docnav .mod.on { color: var(--ink); background: rgba(255,255,255,.06) }
+.docnav details { margin: 4px 0 0 30px } .docnav details ul { margin-left: 8px }
+.docnav summary { color: var(--muted); font-size: 13px; cursor: pointer }
+.docsearch { width: 100%; max-width: 560px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--silver-dim); background: rgba(10,8,30,.5); color: var(--ink); font: inherit }
+.hits { margin: 0; padding-left: 20px } .hits li { margin: 6px 0 } .hits a { text-decoration: none }
+.toc { background: rgba(10,8,30,.35); border-radius: 8px; padding: 8px 12px } .toc ol { margin: 6px 0 0; columns: 2 } @media (max-width: 600px) { .toc ol { columns: 1 } }
+.toc summary { cursor: pointer; color: var(--muted) }
+.cmdgroup h3 { display: flex; gap: 8px; align-items: center; margin: 4px 0 8px } .cmdgroup h3 img { width: 22px; height: 22px; object-fit: contain }
+.cmdgroup .tbl { background: rgba(10,8,30,.55); border-radius: 8px; padding: 4px 8px }
+.cmdgroup table { width: 100%; table-layout: fixed }
+.cmdgroup td.cmd { width: 38%; overflow-wrap: anywhere }
+.cmdgroup td { vertical-align: top; overflow-wrap: break-word }
+/* phones: each command on its own line, whole, its description under it (a column too narrow to hold one splits it) */
+@media (max-width: 600px) {
+  .cmdgroup table, .cmdgroup tbody, .cmdgroup tr, .cmdgroup td { display: block; width: auto }
+  .cmdgroup thead { display: none }
+  .cmdgroup tr { padding: 8px 2px; border-bottom: 1px solid rgba(196,196,214,.18) }
+  .cmdgroup td { border: 0; padding: 0 }
+  .cmdgroup td.cmd { width: auto; margin-bottom: 3px }
+  .cmdgroup td.cmd code { white-space: nowrap; overflow-wrap: normal; display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: bottom; scrollbar-width: thin }
+}
+details.qa { background: rgba(10,8,30,.35); border-radius: 8px; padding: 10px 14px; margin: 8px 0 }
+details.qa summary { cursor: pointer; font-size: 1.05rem } details.qa .md { margin-top: 8px }
+div.qa { background: rgba(10,8,30,.35); border-radius: 8px; padding: 10px 14px; margin: 8px 0 } div.qa h3 { margin: 0 0 6px; font-size: 1.05rem }
+.loadcfg { display: flex; flex-direction: column; gap: 6px; max-width: 520px } .loadcfg input[type=file] { color: var(--muted) }
+/* a link that opens in a new tab ends in the "leaves the page" icon (and says so to screen readers): drawn to each
+   font's own stems, bars and cap height by the xihdui icons session (art/linkout-*.svg), its foot on the baseline */
+a.lo[target="_blank"]::after { content: none }
+.lo-tail { white-space: nowrap }
+.lo-tail.sp::after { margin-right: .14em }
+a[target="_blank"]::after, a.lo .lo-tail::after { content: "" / " (opens in a new tab)"; display: inline-block; flex: none; vertical-align: baseline; background: currentColor;
+  width: .657em; height: .657em; margin-left: .22em; -webkit-mask: url(art/linkout-body.svg) no-repeat center / contain; mask: url(art/linkout-body.svg) no-repeat center / contain }
+:is(b, strong, th, .seg) a[target="_blank"]::after, a[target="_blank"]:is(b, strong) ::after,
+:is(b, strong, th, .seg) a.lo .lo-tail::after, a.lo :is(b, strong) .lo-tail::after {
+  width: .655em; height: .655em; -webkit-mask-image: url(art/linkout-body-600.svg); mask-image: url(art/linkout-body-600.svg) }
+:is(.pill, .menu-type)[target="_blank"]::after, .menu-type a[target="_blank"]::after, .menu-type a.lo .lo-tail::after {
+  width: .887em; height: .729em; margin-left: .25em; -webkit-mask-image: url(art/linkout-pill.svg); mask-image: url(art/linkout-pill.svg) }@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+</style>
+
+<div class="wf-bar" role="note">
+  <span><strong>Wireframe</strong> for review. Text and data come from the repos' main branches; <span id="src-state">loading…</span></span>
+  <span class="spacer"></span>
+  <label for="clean-toggle"><input type="checkbox" id="clean-toggle"> Hide wireframe notes</label>
+  <span id="cmt-hint" hidden>Comment on any window with its Comment button, or anywhere with the viewer's comment mode.</span>
+  <a href="#notes">Review notes</a>
+</div>
+
+<div class="shell">
+  <aside class="win menu" aria-label="Site menu">
+    <a class="brand" href="#home"><img src="art/wordmark-96.png" alt="xirefined"></a>
+    <nav id="nav"></nav>
+    <div id="subbar" class="subbar" aria-label="In this section"></div>
+  </aside>
+  <main id="view" class="stack" tabindex="-1"></main>
+</div>
+<footer class="foot">
+  <div class="foot-cols">
+    <div class="foot-brand">
+      <a href="#home" class="foot-mark"><img src="art/wordmark-96.png" alt="xirefined"></a>
+      <p>Seven addons for FINAL FANTASY XI on PC, for Ashita v4 and Windower 4. Free and open source.</p>
+      <a class="foot-gh" href="https://github.com/xirefined" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>xirefined on GitHub</span></a>
+    </div>
+    <nav class="foot-col" aria-label="The addons"><h2 class="menu-type">The addons</h2>
+      <a href="#mod-xihdui">xihdui</a><a href="#mod-ximap">ximap</a><a href="#mod-xirange">xirange</a><a href="#mod-xiperf">xiperf</a><a href="#mod-xiwide">xiwide</a><a href="#mod-xikeys">xikeys</a><a href="#mod-imguiscale">imguiscale</a>
+    </nav>
+    <nav class="foot-col" aria-label="Docs and help"><h2 class="menu-type">Docs and help</h2>
+      <a href="#docs">Docs</a><a href="#commands">All commands</a><a href="#trouble">Troubleshooting</a><a href="#faq">FAQ</a><a href="#bugs">Report a bug</a>
+    </nav>
+    <nav class="foot-col" aria-label="The site"><h2 class="menu-type">The site</h2>
+      <a href="#install">Install</a><a href="#compare">xihdui: before and after</a><a href="#setup">xihdui: Windower setup</a><a href="#compat">Works with</a><a href="#news">What's new</a><a href="#credits">Credits and licences</a>
+    </nav>
+  </div>
+  <div class="foot-base">
+    <span>MIT licence. Not affiliated with Square Enix. FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd.</span>
+    <span class="spacer"></span>
+    <span id="foot-src"></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+"use strict";
+/* ---------------------------------------------------------------------------------------------------------------
+   Data: every word about the addons is read from the repos' main branches when the page loads. On GitHub Pages the
+   page fetches raw.githubusercontent.com (and the GitHub API for releases); inside this preview the frame allows no
+   outside fetch, so it reads snapshot.json (the same files, from main and the latest release tags) and marks it.
+   --------------------------------------------------------------------------------------------------------------- */
+const ORG = 'xirefined';
+const MODS = ['xihdui', 'ximap', 'xirange', 'xiperf', 'xiwide', 'xikeys', 'imguiscale'];   // the order wherever the seven are listed (the Ashita load order is the READMEs' own)
+const PUBLIC_SOON = {};
+const NOREL = 'first pre-release coming';         // what an addon with no published GitHub release says in place of a version                         // repos not public yet (their links would 404): none now
+const SHORT = { xihdui: 'xh', ximap: 'xm', xirange: 'xr', xiperf: 'xp', xiwide: 'xw', imguiscale: 'imguiscale', xikeys: 'xk' };
+const SITE_HOST = '';                           // the custom domain, once bought (e.g. 'example.org')
+const LIVE = /\.github\.io$/.test(location.hostname) || (SITE_HOST && location.hostname.endsWith(SITE_HOST));
+
+let SNAP = null;
+const cache = {};
+const status = { live: 0, snap: 0, failed: [] };
+
+async function snapshot() {
+  if (!SNAP) { try { SNAP = await (await fetch('snapshot.json', { cache: 'no-cache' })).json(); } catch (e) { SNAP = { repos: {} }; } }
+  return SNAP;
+}
+async function file(repo, path, ref = 'main') {
+  const k = repo + '@' + ref + '/' + path;
+  if (k in cache) return cache[k];
+  let text = null, from = 'snapshot';
+  if (LIVE) {
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${ORG}/${repo}/${ref}/${path}`, { cache: 'no-cache' });
+      if (r.ok) { text = await r.text(); from = 'live'; }
+    } catch (e) { /* falls back below */ }
+  }
+  if (text === null) {
+    const s = await snapshot();
+    const r = s.repos[repo];
+    text = (ref === 'main' ? r?.files?.[path] : r?.release?.tag === ref ? r.release.files?.[path] : null) ?? null;
+    if (text === null) status.failed.push(k);
+  }
+  status[from === 'live' ? 'live' : 'snap']++;
+  return (cache[k] = { text, from });
+}
+/* the latest release of a repo: its tag and date (the GitHub API on the hosted site; the snapshot here) */
+const rels = {};
+async function release(repo) { return rels[repo] ??= release1(repo); }
+async function release1(repo) {
+  if (LIVE) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${ORG}/${repo}/releases/latest`);
+      if (r.ok) { const j = await r.json(); return { tag: j.tag_name, date: (j.published_at || '').slice(0, 10), url: j.html_url, assets: (j.assets || []).map(a => ({ name: a.name, size: a.size, digest: a.digest || '', url: a.browser_download_url })), from: 'live' }; }
+    } catch (e) {}
+  }
+  const s = await snapshot(); const r = s.repos[repo]?.release;
+  return r ? { tag: r.tag, date: r.date, url: `https://github.com/${ORG}/${repo}/releases/tag/${r.tag}`, assets: r.assets || [], from: 'snapshot' } : null;
+}
+/* the changes on main waiting for the next release, players' only: each repo's changes/*.md (the release gathers them
+   into CHANGELOG.md), their "- " items, without those "For contributors". [{ name, items: [md, ...] }] */
+const pend = {};
+async function pending(repo) { return pend[repo] ??= pending1(repo); }
+async function pending1(repo) {
+  let list = null;
+  if (LIVE) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${ORG}/${repo}/contents/changes?ref=main`);
+      if (r.ok) list = await Promise.all((await r.json()).filter(x => /\.md$/.test(x.name) && x.name !== 'README.md')
+        .map(async x => ({ name: x.name, text: (await file(repo, 'changes/' + x.name)).text || '' })));
+    } catch (e) {}
+  }
+  if (!list) list = (await snapshot()).repos[repo]?.changes || [];
+  return list.map(c => ({ name: c.name, items: (c.text || '').split(/\n(?=- )/).map(x => x.replace(/^\s*- /, '').replace(/\n\s*/g, ' ').trim())
+    .filter(x => x && !/^For contributors\b/i.test(x)) })).filter(c => c.items.length);
+}
+/* a zip's size as people read it ("3.4 MB", "62 KB"), from the release's own list; '' when it isn't listed */
+function zipSize(rel, name) {
+  const a = (rel?.assets || []).find(x => x.name === name); if (!a) return '';
+  return a.size >= 1e6 ? `${(a.size / 1e6).toFixed(a.size >= 1e7 ? 0 : 1)} MB` : `${Math.max(1, Math.round(a.size / 1e3))} KB`;
+}
+const heads = {};
+async function head(repo) { return heads[repo] ??= head1(repo); }
+async function head1(repo) {
+  if (LIVE) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${ORG}/${repo}/commits/main`);
+      if (r.ok) { const j = await r.json(); return { sha: j.sha.slice(0, 7), date: j.commit.committer.date.slice(0, 10), subject: j.commit.message.split('\n')[0], from: 'live' }; }
+    } catch (e) {}
+  }
+  const s = await snapshot();
+  return { ...(s.repos[repo]?.head || {}), from: 'snapshot' };
+}
+
+/* ---------- markdown ---------- */
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function sections(md) {                        // "## Title" -> body
+  const out = { _intro: '' }; let cur = '_intro';
+  for (const line of (md || '').split('\n')) {
+    const m = /^## (.+)$/.exec(line);
+    if (m) { cur = m[1].trim(); out[cur] = ''; continue; }
+    out[cur] += line + '\n';
+  }
+  return out;
+}
+function subsections(md) {                     // "### Title" -> body, with the preamble
+  const out = [{ title: '', body: '' }];
+  for (const line of (md || '').split('\n')) {
+    const m = /^### (.+)$/.exec(line);
+    if (m) { out.push({ title: m[1].trim(), body: '' }); continue; }
+    out[out.length - 1].body += line + '\n';
+  }
+  return out;
+}
+function render(md, repo) {
+  const html = DOMPurify.sanitize(marked.parse(keepPlaceholders(md), { gfm: true }));
+  const t = document.createElement('div'); t.className = 'md'; t.innerHTML = html;
+  t.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; return; }
+    if (h.startsWith('#')) { a.href = `https://github.com/${ORG}/${repo}#${h.slice(1)}`; a.target = '_blank'; return; }
+    a.href = `https://github.com/${ORG}/${repo}/blob/main/${h.replace(/^\.\//, '')}`; a.target = '_blank'; a.rel = 'noopener';
+  });
+  t.querySelectorAll('img[src]').forEach(i => { const s = i.getAttribute('src'); if (!/^https:/.test(s)) i.src = `https://raw.githubusercontent.com/${ORG}/${repo}/main/${s}`; });
+  t.querySelectorAll('table').forEach(tb => { const w = document.createElement('div'); w.className = 'tbl'; tb.replaceWith(w); w.appendChild(tb); });
+  // every code block gets a Copy button, as the install script has (its text alone, not the button's)
+  t.querySelectorAll('pre').forEach(pre => {
+    const box = h('div', { class: 'outbox' }); pre.replaceWith(box);
+    const btn = h('button', { class: 'copymini', type: 'button', 'aria-label': 'Copy this code', onclick: () => copy(pre.textContent.replace(/\n$/, ''), btn) }, 'Copy');
+    box.append(pre, btn);
+  });
+  return keyIconsIn(t, repo === 'xikeys');
+}
+function mdTable(md) {                          // the first markdown table in md -> rows of cells (raw markdown)
+  const lines = (md || '').split('\n').filter(l => /^\s*\|/.test(l));
+  if (lines.length < 2) return [];
+  return lines.filter((l, i) => i !== 1).map(l => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim()));
+}
+/* The + and 5 shortcut keys shown as the keys xihdui draws in the game's hints (art/key-plus.png, art/key-5.png: its
+   square_key and fit_key, by mkkeys.py), wherever the text means those keys, outside code:
+   "+ and 5" / "+ or 5", "Numpad +" / "Numpad 5", a bold + (and a bold 5 beside one), and on xikeys' own pages (all) any
+   + standing alone as a word. Never a sum, a version ("Lua 5.1") or a + inside code. */
+const KEYIMG = { '+': 'art/key-plus.png', '5': 'art/key-5.png' };
+const keyImg = (k) => Object.assign(document.createElement('img'), { className: 'keycap', src: KEYIMG[k], alt: k });
+function keyIconsIn(root, all) {
+  const bold = (n) => n.parentElement.matches('strong, b') && n.parentElement.childNodes.length === 1;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+  while (w.nextNode()) if (!w.currentNode.parentElement.closest('code, pre, a.keep')) nodes.push(w.currentNode);
+  // decided before anything changes: a bold 5 counts as the key when a bold + sits in the same line
+  const boldKey = new Set(nodes.filter(n => bold(n) && (n.nodeValue.trim() === '+' || (n.nodeValue.trim() === '5' &&
+    [...(n.parentElement.parentElement?.querySelectorAll(':scope > strong, :scope > b') || [])].some(s => s.textContent.trim() === '+')))));
+  for (const n of nodes) {
+    const v = n.nodeValue;
+    if (boldKey.has(n)) { n.replaceWith(keyImg(v.trim())); continue; }
+    const re = all ? /(\+ (?:and|or) 5\b|Numpad [+5](?![\w+])|(?:^|(?<=[\s("']))\+(?=[\s)"',.:;]|$))/ : /(\+ (?:and|or) 5\b|Numpad [+5](?![\w+]))/;
+    if (!re.test(v)) continue;
+    n.replaceWith(...v.split(new RegExp(re.source, 'g')).filter(p => p !== '').map(p => {
+      const pair = /^\+ (and|or) 5$/.exec(p);
+      if (pair) return [keyImg('+'), document.createTextNode(` ${pair[1]} `), keyImg('5')];
+      const pad = /^Numpad ([+5])$/.exec(p);
+      if (pad) return [document.createTextNode('Numpad '), keyImg(pad[1])];
+      if (p === '+') return [keyImg('+')];
+      return [document.createTextNode(p)];
+    }).flat());
+  }
+  return root;
+}
+function keyIcons(html, all) { const t = document.createElement('span'); t.innerHTML = html; return keyIconsIn(t, all).innerHTML; }
+/* a placeholder written outside code (xihdui-<version>.dll) is text, not a tag for the sanitizer to drop */
+const keepPlaceholders = (md) => (md || '').split('`').map((s, n) => n % 2 ? s : s.replace(/<(version|addon|name|n|path|command|file|zone)>/g, '&lt;$1&gt;')).join('`');
+function inline(md) {                          // one line of markdown; its outside links open in a new tab, as everywhere
+  const t = document.createElement('span'); t.innerHTML = DOMPurify.sanitize(marked.parseInline(keepPlaceholders(md)));
+  t.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+  return keyIconsIn(t, false).innerHTML;
+}
+function changelogEntries(md) {
+  const out = [];
+  for (const [title, body] of Object.entries(sections(md))) {
+    if (title === '_intro') continue;
+    const m = /^(\S+)\s*\((\d{4}-\d{2}-\d{2})\)/.exec(title);
+    out.push({ title, version: m ? m[1] : title, date: m ? m[2] : null, body });
+  }
+  return out;
+}
+function latestRelease(md) { return changelogEntries(md).find(e => e.date) || null; }
+
+/* ---------- the page frame ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v; else if (k === 'html') el.innerHTML = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(c));
+  return el;
+}
+/* Review comments: each window is a comment target, with a Comment button where the viewer offers comments */
+let COMMENTS = null;
+async function commentOn(el) {
+  if (!COMMENTS) return;
+  // The viewer may decline the first open (it closes a card or an empty composer first, or the page didn't have focus):
+  // ask once more, then point to the viewer's own comment tool
+  try {
+    let r = await COMMENTS.openComposer({ element: el });
+    if (!r.opened) { await new Promise(res => setTimeout(res, 150)); r = await COMMENTS.openComposer({ element: el }); }
+    if (!r.opened) toast('The comment box didn\'t open here: use the comment tool in the viewer\'s toolbar and click this window.');
+  } catch (e) { toast('Comments aren\'t available in this view: use the comment tool in the viewer\'s toolbar.'); }
+}
+const win = (title, ...kids) => {
+  let sec;
+  const btn = h('button', { type: 'button', class: 'cbtn' + (title ? '' : ' corner'), title: 'Comment on this window', onclick: (e) => { e.stopPropagation(); commentOn(sec); } }, 'Comment');
+  const head = title ? h('div', { class: 'win-head' }, h('h2', { class: 'win-title menu-type' }, title), btn) : btn;
+  sec = h('section', { class: 'win', 'data-comment-target': '' }, head, ...kids);
+  return sec;
+};
+const note = (text) => h('div', { class: 'note', html: text });
+const chip = (text, kind = '') => h('span', { class: 'chip ' + kind }, text);
+const srcChip = (from, what) => h('span', { class: 'chip src ' + (from === 'live' ? 'live' : 'stand') }, from === 'live' ? `live from main: ${what}` : `snapshot of main: ${what}`);
+/* Icons: one set, chosen by meaning (art/nav/, made by navicons.py): each addon's and each page's from what it does */
+let docScrollTo = null;                         // a heading to scroll to once a doc page is drawn
+try { localStorage.removeItem('wf-icons3'); } catch (e) {}
+/* The shot list: what to capture for each addon, most valuable first. "pair" = the same spot and camera, the addon
+   off and then on (for the slide and fade views). "top" = in the home page's showcase. */
+const SHOTS = {
+  xihdui: [
+    { t: 'A busy town, off and on', d: 'Players and NPCs with names, the compass, the chat log and a menu open, at full resolution, from the same spot and camera. Beside it, a 100% crop of a name and a menu corner: the gain is sharpness, and it is lost when a picture is shrunk.', pair: 1, top: 1 },
+    { t: 'A fight', d: 'Damage numbers in the air over a monster, the Target window and the party list.', pair: 1, top: 1 },
+    { t: 'The Target window close up', d: 'Its frame, side wedges, the red flags beside the title, "Locked" with its red triangles, and the menu cursor.', pair: 1 },
+    { t: 'Names a little inside a wall', d: 'A name just inside or touching a wall, which the game hides and xihdui shows. (A name behind a building stays hidden, as in the game.)', pair: 1 },
+    { t: 'A menu close up', d: 'The Equipment list at UI scale 1 and at a bigger one: the slider, the lit selected row and the outline round the item\'s box.', pair: 1 },
+    { t: 'The menu cursor moving', d: 'A short clip of the gem\'s light sweeping up; a still doesn\'t show it.', clip: 1 },
+    { t: 'The bars and the party list', d: 'HP, MP and TP close up, off and on: the glass tubes, their caps, the party\'s MP bars. Take it last: the caps may still change.', pair: 1 },
+    { t: 'Menu hints for each controller', d: 'One menu with its hints for Xbox, PlayStation, Switch and keyboard: four crops of the same spot. The hints follow the last input, so use each pad, or set the prompt style for each shot.' },
+    { t: 'The chat log and Help line', d: 'A crop with mixed text (Japanese too, if there is some).', pair: 1 },
+    { t: 'The title screen', d: 'The first thing a player sees. Take it on xihdui 0.18.1.8 or later: its title and character screens\' buttons were redone (even spacing, the chosen one raised, centred words).', pair: 1 },
+    { t: 'The Network window', d: 'A crop of its redrawn arrows and rings; best as a clip, since the rings move.', clip: 1 },
+    { t: 'Full macro names (optional)', d: 'The macro palette with whole names. Off by default, so the caption says optional.' },
+    { t: 'The settings window (Ashita)', d: '/xh\'s General page with the UI scale slider. Ashita only.' },
+  ],
+  ximap: [
+    { t: 'The map outdoors', d: 'A field zone with monster, NPC and party dots, the target\'s cursor and the Wide Scan arrow at the map\'s edge. On Ashita with xihdui, so the map is HD like the rest of the screen.', top: 1 },
+    { t: 'The game\'s maps, then Remapster\'s', d: 'The same spot and zoom, with the game\'s own map, then with Remapster installed (Pivot on Ashita). Caption it "with Remapster".', pair: 1, pl: 'game\'s map, then Remapster' },
+    { t: 'Your game\'s window type', d: 'Two or three crops of one map with different window types picked in the game\'s config: the background, silver lines and title letters follow it.' },
+    { t: 'The map in the compass\'s place', d: 'With the day, time, moon and place under it.' },
+    { t: 'The big map', d: 'With its A-O and 1-15 squares.' },
+    { t: 'Home points, survival guides, a zone change', d: 'Their icons on the map. They show once the game\'s own map screen (Commands > Map) has been opened in that zone.' },
+    { t: 'A menu over the map', d: 'A game menu open on top of it, as game windows cover each other.' },
+    { t: 'The settings window (Ashita)', d: '/xm. Ashita only: on Windower //xm prints its settings.' },
+  ],
+  xirange: [
+    { t: 'The distance in the Target window', d: 'With xihdui: off has no distance, on has the number under the name. A monster you can fight (NPCs stay white); blue, on a ranged job, shows best.', pair: 1, top: 1 },
+    { t: 'The ranged colours', d: 'Four crops of one monster, same camera, walking back: blue (strikes true), green (hits squarely), yellow (in range), white (out of range).' },
+    { t: 'On its own', d: 'Without xihdui: the number on its black box, top right by default, in the game\'s letters; a second crop with a chosen font.' },
+    { t: 'Magic range', d: 'Green in casting range, white just outside. Variant: WAR/NIN with ninjutsu colours from the support job.' },
+    { t: 'The extra lines', d: 'The pet\'s distance, the height difference and which abilities reach (/xr pet, height, abilities on), on a job with a pet out.' },
+    { t: 'The settings window (Ashita)', d: '/xr, every setting with its tooltip. Ashita only.' },
+  ],
+  xiperf: [
+    { t: 'Sharper textures', d: 'A close-up of fine colour detail (gear embroidery, a sign, a mural) with texture compression on, as the game does it, then off, as xiperf does. Plain walls hide the difference.', pair: 1, top: 1 },
+    { t: 'The benchmark', d: '/xp bench\'s result: the same minute with the fixes off and on. At the game\'s frame cap the frame rate barely moves, so take it with the cap off, or show the game thread\'s time per frame, which is where the gain is.' },
+    { t: 'Zoning into a busy town', d: 'A frame-time chart of the same zone-in, xiperf off and then on, drawn from /xp profile\'s frame list: the hitches while textures load are what it shortens.' },
+    { t: 'The settings window (Ashita)', d: '/xp with its live frame-rate readout. Ashita only: on Windower, //xp takes commands.' },
+  ],
+  xiwide: [
+    { t: 'The character creator', d: 'The same model, xiwide off and on: the scene is drawn for 4:3, so on a widescreen the model is a third too wide.', pair: 1, top: 1 },
+    { t: 'The character select screen', d: 'The same characters, off and on.', pair: 1 },
+    { t: 'Something round in the world', d: 'A round fountain, the moon or a circular floor pattern, seen head-on: in the world the stretch is about 5%, which a face hides. Or a character with both halves cropped the same, side by side.', pair: 1 },
+  ],
+  imguiscale: [
+    { t: 'Addon windows at a high resolution', d: 'Ashita\'s and an addon\'s windows, tiny and then scaled, at 1440p or 4K.', pair: 1 },
+  ],
+  xikeys: [],                                  // xikeys draws nothing of its own: nothing to show in a picture
+};
+const shotCard = (m, x, n, named) => h('div', { class: 'shot planned' + (x.top ? ' top' : '') },
+  h('div', {}, h('div', { class: 'shot-n' }, (named ? m : n) + (x.pair ? ' · ' + (x.pl || 'off and on') : '') + (x.clip ? ' · clip' : '')), h('b', {}, x.t), h('p', {}, x.d), h('code', {}, x.clip ? `media/showcase/${m}-${n}.webm` : x.pair ? (x.pl ? `media/showcase/${m}-${n}-a.png, -b.png` : `media/showcase/${m}-${n}-off.png, -on.png`) : `media/showcase/${m}-${n}.png`)));
+const icon = (m) => `art/nav/${m}.png`;
+function toast(t) { const el = h('div', { class: 'toast', role: 'status' }, t); document.body.append(el); setTimeout(() => el.remove(), Math.max(1800, t.length * 55)); }
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); toast('Copied'); }
+  catch (e) { const pre = btn?.closest('.outbox')?.querySelector('pre'); if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } toast('Selected: press Ctrl+C'); }
+}
+function codeBox(text) {
+  const box = h('div', { class: 'outbox' });
+  const btn = h('button', { class: 'pill small menu-type copybtn', type: 'button', onclick: () => copy(text, btn) }, 'Copy');
+  box.append(h('pre', {}, h('code', {}, text)), btn);
+  return box;
+}
+
+const ROUTES = [
+  ['home', 'Home'], ['addons', 'The addons'], ['install', 'Install'],
+  ['docs', 'Docs'], ['help', 'Help'], ['compat', 'Works with'], ['news', "What's new"],
+];
+const SUBNAV = { docs: [['commands', 'All commands'], ['trouble', 'Troubleshooting']], help: [['faq', 'FAQ'], ['bugs', 'Report a bug'], ['credits', 'Credits and licences']] };
+const PARENT = Object.fromEntries(Object.entries(SUBNAV).flatMap(([p, l]) => l.map(([id]) => [id, p])));
+// said by every download (mod pages, Install): where the real files are, and the antivirus warning before it happens
+const OFFICIAL = 'The only official downloads are each addon\'s GitHub Releases, linked here. A copy anywhere else isn\'t ours.';
+const ANTIVIRUS = 'Some antivirus programs hold back a DLL they haven\'t seen before. If an addon then says its DLL is missing, restore the file and add an exception for its folder.';
+// xihdui's own two pages sit under xihdui in the menu (The addons › xihdui), not beside the suite's pages
+const XH_PAGES = [['compare', 'Before and after'], ['setup', 'Windower setup']];
+for (const [id] of XH_PAGES) PARENT[id] = 'addons';
+/* each menu button's icon: the same drawing the page itself uses, the XI button for Home */
+const navIcon = (id) => `art/nav/${id}.png`;
+const NAV_ICON = new Set(['home', 'addons', 'install', 'setup', 'compare', 'docs', 'help', 'compat', 'news', 'trouble']);   // the menu buttons with an icon
+function buildNav(cur) {
+  const nav = $('#nav'); nav.textContent = '';
+  for (const [id, label] of ROUTES) {
+    const base = cur.split('/')[0];
+    const on = base === id || PARENT[base] === id || (id === 'addons' && cur.startsWith('mod-'));
+    nav.append(h('a', { class: 'pill menu-type' + (on ? ' on' : ''), href: '#' + id, 'aria-current': on ? 'page' : null },
+      NAV_ICON.has(id) ? h('img', { class: 'nav-ico', src: navIcon(id), alt: '' }) : null, label));
+    if (id === 'addons') {
+      const sub = h('div', { class: 'sub' });
+      for (const m of MODS) {
+        sub.append(h('a', { href: '#mod-' + m, class: cur === 'mod-' + m ? 'on' : '', 'aria-current': cur === 'mod-' + m ? 'page' : null }, h('img', { src: icon(m), alt: '' }), m));
+        if (m === 'xihdui') sub.append(h('div', { class: 'sub2' }, XH_PAGES.map(([sid, l]) => h('a', { href: '#' + sid, class: base === sid ? 'on' : '', 'aria-current': base === sid ? 'page' : null }, l))));
+      }
+      nav.append(sub);
+    }
+    if (SUBNAV[id] && on) {                       // a section's own pages show while you're in it
+      const mk = () => { const s = h('div', { class: 'sub' }); for (const [sid, label] of SUBNAV[id]) s.append(h('a', { href: '#' + sid, class: cur.split('/')[0] === sid ? 'on' : '', 'aria-current': cur.split('/')[0] === sid ? 'page' : null }, label)); return s; };
+      nav.append(mk());
+      const bar = $('#subbar'); bar.textContent = ''; bar.append(h('a', { href: '#' + id, class: cur.split('/')[0] === id ? 'on' : '' }, ROUTES.find(r => r[0] === id)[1]), ...mk().children);
+    }
+  }
+  const base0 = cur.split('/')[0];
+  if (cur === 'mod-xihdui' || XH_PAGES.some(([sid]) => sid === base0)) {   // phones: xihdui's three pages, while on one of them
+    const bar = $('#subbar'); bar.textContent = '';
+    bar.append(h('a', { href: '#mod-xihdui', class: cur === 'mod-xihdui' ? 'on' : '' }, 'xihdui'), ...XH_PAGES.map(([sid, l]) => h('a', { href: '#' + sid, class: base0 === sid ? 'on' : '' }, l)));
+  } else if (!Object.keys(SUBNAV).some(p => base0 === p || PARENT[base0] === p)) $('#subbar').textContent = '';
+  const on = nav.querySelector('.pill.on');      // phones: the open section's button scrolled into the row's view
+  if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2;
+}
+async function route() {
+  let id = decodeURIComponent((location.hash || '#home').slice(1));
+  const base = id.split('/')[0];
+  if (!(ROUTES.some(r => r[0] === base) || PARENT[base] || /^mod-/.test(id) || id === 'notes')) id = 'home';
+  buildNav(id);
+  document.body.dataset.route = id.split('/')[0];
+  const view = $('#view'); view.textContent = '';
+  view.append(h('div', { class: 'win' }, h('p', { class: 'muted' }, 'Loading from main…')));
+  const page = id.startsWith('mod-') ? await pageMod(id.slice(4)) : await PAGES[id.split('/')[0]](id.split('/').slice(1).join('/'));
+  view.textContent = ''; view.append(h('div', { id: 'page-' + id.split('/')[0], class: 'stack' }, ...[page].flat()));
+  const want = docScrollTo; docScrollTo = null;
+  if (want) { const el = document.getElementById(want); if (el) { el.scrollIntoView({ block: 'start' }); return updateSrcState(); } }
+  if (performance.now() > 1500) { view.focus({ preventScroll: true }); scrollTo({ top: 0 }); }
+  updateSrcState();
+}
+function updateSrcState() {
+  const t = LIVE ? `${status.live} files live from main` + (status.snap ? `, ${status.snap} from the snapshot` : '')
+                 : `this preview reads a snapshot of main and the latest releases taken ${SNAP?.taken || ''} (the hosted site fetches them live).`;
+  $('#src-state').textContent = t;
+  $('#foot-src').textContent = LIVE ? 'Content: live from each repo\'s main branch.' : `Content: snapshot of each repo's main branch, ${SNAP?.taken || ''}.`;
+}
+
+/* ---------- shared: the org README (goal, addons table, versions, load order) ---------- */
+async function org() {
+  const f = await file('.github', 'README.md');
+  const s = sections(f.text);
+  const intro = s._intro.replace(/^# .*$/m, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+  const table = mdTable(s['The addons']).slice(1).map(r => ({ name: (/\[(\w+)\]/.exec(r[0]) || [])[1], what: r[1], ashita: r[2], windower: r[3] }));
+  const versions = mdTable(s['Versions that work together']).slice(1).map(r => ({ name: r[0], version: r[1] }));
+  const load = (/```\n([\s\S]*?)```/.exec(s['Install'] || '') || [])[1]?.trim().split('\n').map(l => l.trim()) || [];
+  const winLine = (/On Windower, add ([\s\S]*?) to `Windower/.exec(s['Install'] || '') || [])[1] || '';
+  const winOrder = [...winLine.matchAll(/lua load (\w+)/g)].map(m => m[1]);
+  const common = (s['What they have in common'] || '').split(/\n\n(?=[^-\s])/)[0].split('\n- ').slice(1).map(x => x.replace(/\n\s*/g, ' ').trim());
+  const versionsIntro = (s['Versions that work together'] || '').split('\n|')[0].trim();
+  return { from: f.from, intro, table, versions, versionsIntro, load, winOrder, common, tos: (s['What they have in common'] || '').split('\n\n').map(x => x.trim()).filter(Boolean).pop() };
+}
+async function modInfo(m) {
+  const [readme, cl, hd] = await Promise.all([file(m, 'README.md'), file(m, 'CHANGELOG.md'), head(m)]);
+  const s = sections(readme.text);
+  // the README's opening: its one sentence, then its facts line ("Ashita v4 and Windower 4 · pre-release · MIT · ..."),
+  // then any paragraph that explains more (xiwide's)
+  const paras = s._intro.replace(/^# .*$/m, '').replace(/<!--[\s\S]*?-->/g, '').trim().split(/\n\s*\n/).map(p => p.replace(/\n\s*/g, ' ').trim()).filter(Boolean);
+  const tagline = paras[0] || '';
+  const hasFacts = /·/.test(paras[1] || '');
+  const facts = hasFacts ? paras[1].split(/\s*·\s*/) : [];
+  const about = paras.slice(hasFacts ? 2 : 1).join('\n\n');
+  // the version is the newest published GitHub release, never a CHANGELOG heading (a heading can be a version that
+  // was never published); none before the first release
+  const r = await release(m);
+  const rel = r ? { version: r.tag.replace(/^v/, ''), date: r.date } : null;
+  const unreleased = !!rel && (await pending(m)).length > 0;
+  return { m, readme, cl, head: hd, s, tagline, facts, about, risk: riskLine(s['Requirements']), rel, unreleased };
+}
+// the site says it in the READMEs' words, wherever it says it (Home, FAQ)
+async function riskText() { return (await modInfo('xihdui')).risk || (await org()).tos || ''; }
+// the risk line, the same words in every README's Requirements: the bullet that names the terms of service
+function riskLine(req) {
+  return (req || '').split(/\n(?=- )/).map(x => x.replace(/^\s*- /, '').replace(/\n\s*/g, ' ').trim()).find(x => /terms of service/i.test(x)) || '';
+}
+// an install's "Check it works" step: from the loader's part of Install (or the whole of it, for an addon with one way)
+function checkStep(s, ld) {
+  const subs = subsections(s['Install']);
+  const part = subs.find(x => (ld === 'windower') === /windower/i.test(x.title) && x.title) || subs[0];
+  const re = /^\d+\.\s+Check it works:\s*([\s\S]*?)(?=\n\d+\.|\n\s*\n|(?![\s\S]))/m;     // the step, its wrapped lines too
+  const m = re.exec(part.body) || re.exec(s['Install'] || '');
+  const c = m ? m[1].replace(/\n\s*/g, ' ').trim() : '';
+  return c.charAt(0).toUpperCase() + c.slice(1);
+}
+// xihdui's "Build a second time" step (the chat log's letters exist only once the game has run): the Ashita part's
+// whole step, its command in the loader's form (Windower's own step points back to Ashita's)
+function secondBuild(s, ld) {
+  const m = /^\d+\.\s+Build a second time([\s\S]*?)(?=\n\d+\.|\n\s*\n|(?![\s\S]))/m.exec(s['Install'] || '');
+  if (!m) return '';
+  const c = ('Build a second time' + m[1]).replace(/\n\s*/g, ' ').trim();
+  return ld === 'windower' ? c.replace(/`\/(?=[a-z])/g, '`//') : c;
+}
+// marks the "Check it works" step of rendered install steps, so it reads as the step that proves the install
+function markCheck(el) {
+  el.querySelectorAll('li').forEach(li => { if (/^Check it works/.test(li.textContent.trim())) li.classList.add('checkstep'); });
+  return el;
+}
+
+/* ---------- Home ---------- */
+/* the opening's proof: a before/after you can drag (or click, or move with the arrow keys), made only of the
+   maintainer's whole-screen screenshot pair, xihdui off and on (HERO: media/showcase on the hosted page). Without
+   that pair there is no slider: the wireframe shows where it goes, never a made-up "before". */
+const HERO = null;          // { off: 'media/showcase/hero-off.png', on: 'media/showcase/hero-on.png' }
+// until then, a carousel of Compare pieces, both sides real: the game's own (its texture, cut where xihdui's is) and
+// xihdui's. One of each kind: an icon, names, a crest, a banner, damage numbers, the compass
+const HERO_PIECES = [
+  ['bangorbs-0', 'the green "!"', 'The green "!" over a name.'],
+  ['fontnames-0', 'names', 'Names over characters.'],
+  ['crests-1', 'San d\'Oria\'s crest', 'San d\'Oria\'s crest, on the Profile.'],
+  ['banners-2', 'the Treasures of Aht Urhgan banner', 'An expansion\'s banner on the title screen.'],
+  ['fontdamage-0', 'damage numbers', 'Damage numbers.'],
+  ['compassletters-0', 'the compass letters', 'The compass\'s letters.'],
+];
+function heroCompare() {
+  const slides = HERO ? [{ off: HERO.off, on: HERO.on, a0: 'the game with xihdui off', a1: 'the same, xihdui on', L: 'xihdui off', R: 'xihdui on', caption: 'The same place, xihdui off and on.' }]
+    : HERO_PIECES.map(([k, what, caption]) => ({ key: k, off: `art/cmp/${k}-orig.png`, on: `art/cmp/${k}.png`, a0: `the game's own ${what}`, a1: `xihdui's ${what}`, L: 'The game\'s own', R: 'xihdui', caption }));
+  let cut = 50, at0 = 0;
+  const img0 = h('img', { alt: '' }), img1 = h('img', { alt: '' }), tagL = h('span', { class: 'tag l' }), tagR = h('span', { class: 'tag r' });
+  const st = h('div', { class: 'stage hero-stage' + (HERO ? '' : ' piece'), style: '--cut:50%', role: 'slider', tabindex: '0', 'aria-label': 'Divider between the game and xihdui',
+    'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '50', 'aria-valuetext': 'half and half' },
+    h('div', { class: 'layer' }, img0), h('div', { class: 'layer top' }, img1), h('div', { class: 'handle' }), tagL, tagR);
+  const cap = h('span', {}), dots = h('div', { class: 'hero-dots' });
+  // every slide's two pictures fetched at once, and a slide shown only when both are decoded: no half-loaded slide, no
+  // side from the old slide beside one from the new, no size jump (the shape is the game picture's own, known by then)
+  const pre = slides.map(s => [s.off, s.on].map(src => { const i = new Image(); i.decoding = 'async'; i.src = src; return [i, i.decode().catch(() => {})]; }));
+  let want = 0;
+  const show = (n) => {
+    const k = (n + slides.length) % slides.length; want = k;
+    dots.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-current', j === k ? 'true' : 'false'); });
+    st.classList.add('busy');
+    Promise.all(pre[k].map(x => x[1])).then(() => {
+      if (want !== k) return;                    // another slide was asked for meanwhile
+      at0 = k; const s = slides[k], g = pre[k][0][0];
+      // the piece as large as fits: its width as a share of the stage (16:10), at most 80% wide and 66% tall
+      if (!HERO && g.naturalWidth) st.style.setProperty('--pw', Math.min(80, 66 * (g.naturalWidth / g.naturalHeight) / 1.6) + '%');
+      img0.src = s.off; img0.alt = s.a0; img1.src = s.on; img1.alt = s.a1; tagL.textContent = s.L; tagR.textContent = s.R; cap.textContent = s.caption + ' ';
+      set(50); st.classList.remove('busy'); st.classList.add('ready');
+    });
+  };
+  if (slides.length > 1) slides.forEach((s, k) => dots.append(h('button', { type: 'button', 'aria-label': `Example ${k + 1} of ${slides.length}: ${s.caption.replace(/\.$/, '')}`, onclick: () => show(k) })));
+  const nav = slides.length > 1 ? h('div', { class: 'hero-nav' },
+    h('button', { type: 'button', class: 'hero-step', 'aria-label': 'Previous example', onclick: () => show(at0 - 1) }, '‹'), dots,
+    h('button', { type: 'button', class: 'hero-step', 'aria-label': 'Next example', onclick: () => show(at0 + 1) }, '›')) : null;
+  const set = (v) => { cut = Math.max(0, Math.min(100, v)); st.style.setProperty('--cut', cut + '%'); st.setAttribute('aria-valuenow', String(Math.round(cut))); st.setAttribute('aria-valuetext', `${Math.round(cut)}% the game's`); };
+  const at = (e) => { const b = st.getBoundingClientRect(); set((e.clientX - b.left) / b.width * 100); };
+  st.addEventListener('pointerdown', (e) => { st.setPointerCapture(e.pointerId); at(e); });
+  st.addEventListener('pointermove', (e) => { if (st.hasPointerCapture(e.pointerId)) at(e); });
+  st.addEventListener('keydown', (e) => { const k = { ArrowLeft: -5, ArrowRight: 5, PageDown: -20, PageUp: 20 }[e.key]; if (k) { set(cut + k); e.preventDefault(); } else if (e.key === 'Home' || e.key === 'End') { set(e.key === 'Home' ? 0 : 100); e.preventDefault(); } });
+  show(0);
+  return h('figure', { class: 'hero-fig', 'aria-roledescription': slides.length > 1 ? 'carousel' : null }, st, nav,
+    h('figcaption', { 'aria-live': 'polite' }, cap));
+}
+const PAGES = {};
+PAGES.home = async () => {
+  const o = await org();
+  const infos = await Promise.all(MODS.map(modInfo));
+  const hero = win(null,
+    h('div', { class: 'hero' },
+      h('div', {},
+        h('h1', { class: 'wordmark' }, h('img', { src: 'art/wordmark-192.png', alt: 'xirefined' })),
+        h('p', { class: 'lead' }, 'Seven addons for FINAL FANTASY XI on PC, for Ashita v4 and Windower 4.'),
+        h('p', { class: 'lead2', html: keyIcons(esc('The game\'s menus, names and icons were drawn for the screens of 2002. xihdui draws much of them again at your screen\'s resolution. The other six add a minimap in the game\'s own style, show how far away your target is, cut loading stutters, correct the picture\'s width on wide screens, give keyboards without a numpad the + and 5 shortcuts, and make Ashita\'s windows readable at high resolutions.'), false) }),
+        h('div', { class: 'btnrow cta' },
+          h('a', { class: 'pill menu-type primary', href: '#install' }, h('img', { class: 'nav-ico', src: navIcon('install'), alt: '' }), 'Install'),
+          h('a', { class: 'ghost menu-type', href: '#addons' }, 'The seven addons ›')),
+        h('p', { class: 'trust' }, 'First public pre-releases, for testing: not everything is done yet. Free and open source (MIT). No game file is changed. Not affiliated with Square Enix.'),
+        note('The site\'s own words (this opening, the page intros) live in the site repo; everything about the addons still comes from their READMEs.'))));
+  // xihdui's before and after, in a section of its own under the seven: the opening is about the whole suite
+  // xihdui's own corner: a taste of its before and after, then its two pages of its own
+  const xhCards = h('div', { class: 'jump two', style: 'margin-top:14px' },
+    [['#compare', 'Every piece, before and after', 'Each piece xihdui redraws so far, beside the game\'s own'],
+     ['#setup', 'Windower setup', 'Choose xihdui\'s settings by picture, and download the file']].map(([href, b, s]) =>
+      h('a', { href }, h('img', { src: navIcon(href.slice(1)), alt: '' }), h('div', {}, h('b', {}, b), h('span', {}, s)))));
+  const xhShow = win('A closer look at xihdui', h('p', { class: 'small', style: 'margin:0 0 12px' }, h('a', { href: '#mod-xihdui', class: 'menu-type' }, 'xihdui'),
+    ', the largest of the seven, draws much of the game\'s text and interface again at your screen\'s resolution. Drag the divider: the game\'s own on the left, xihdui\'s on the right.'), heroCompare(), xhCards,
+    h('p', { class: 'small muted', style: 'margin:12px 0 0' }, 'Much of the interface is redrawn, not all of it: item icons, status icons and some window types are still the game\'s, enlarged. ', h('a', { href: '#mod-xihdui', onclick: () => { modTab = 'overview'; } }, 'Not everything is HD yet'), ' lists what and why.'),
+    HERO ? null : note('A carousel of Compare pieces, both sides real. Hosted: the maintainer\'s whole-screen pair goes first (one town, xihdui off and on), <code>media/showcase/hero-off.png</code> and <code>hero-on.png</code>, with these pieces after it.'));
+  const cards = h('div', { class: 'mods' });
+  for (const i of infos) {
+    const row = o.table.find(r => r.name === i.m) || {};
+    cards.append(h('a', { class: 'mod-card', href: '#mod-' + i.m },
+      h('img', { src: icon(i.m), alt: '' }),
+      h('div', {},
+        h('div', { class: 'name menu-type' }, i.m),
+        h('p', { html: inline(row.what || i.tagline) }),
+        h('div', { class: 'meta' },
+          chip(i.rel ? 'v' + i.rel.version : NOREL, 'gold'),
+          chip('Ashita', 'plain'), /yes/.test(row.windower || '') ? chip('Windower', 'plain') : chip('Ashita only', 'plain'),
+          PUBLIC_SOON[i.m] ? chip('repo opens soon', 'stand') : null))));
+  }
+  const common = h('ul', { class: 'common' }, o.common.filter(c => !/^\*\*One command each/.test(c)).map(c => {
+    const m = /^\*\*(.+?)\*\*\s*(.*)$/.exec(c);
+    return h('li', { html: m ? `<strong>${esc(m[1].replace(/[:,]$/, ''))}</strong>${inline(m[2])}` : inline(c) });
+  }));
+  // the suite's other pages (xihdui's own two are in its section above)
+  const jump = h('div', { class: 'jump two' },
+    [['#docs', 'docs', 'Docs', 'Every addon\'s guide, and every command on one page'],
+     ['#help', 'help', 'Help', 'Something wrong, a question, or a bug to report'],
+     ['#compat', 'banner_blue', 'Works with', 'What has been tested, and other people\'s mods that pair well'],
+     ['#news', 'mark_snow', "What's new", 'The latest changes to all seven, newest first']].map(([href, art, b, s]) =>
+      h('a', { href }, h('img', { src: navIcon(href.slice(1)), alt: '' }), h('div', {}, h('b', {}, b), h('span', {}, s)))));
+  return [hero,
+    win('The seven addons', cards, note('Cards: name and the "What it does" line from the org README\'s table; the version from each repo\'s latest published GitHub release ("first pre-release coming" until there is one; never a CHANGELOG heading). Icons: one picture per addon from xihdui\'s own art, chosen for what the addon does (art/nav, navicons.py); xikeys\' is the + key as xihdui draws it in the game\'s hints.')),
+    xhShow,
+    win('What they have in common', common, h('p', { class: 'small muted', html: inline(await riskText()) }),
+      note('Read from the org README\'s list, without its "One command each" item: each addon\'s page has its commands. The README could drop it too.')),
+    win('Also here', jump),
+    win('Screenshots', h('div', { class: 'shots' }, MODS.flatMap(m => (SHOTS[m] || []).map((x, k) => [m, x, k + 1])).filter(([, x]) => x.top).map(([m, x, n]) => shotCard(m, x, n, true))),
+      note('The showcase: the suggested shots marked for the home page, one or two per addon, from the shot list on each addon\'s Screenshots tab. Read from <code>media.json</code> in the site repo on the hosted site.'))];
+};
+
+/* ---------- The addons (index) ---------- */
+PAGES.addons = async () => {
+  const o = await org();
+  const t = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Addon'), h('th', {}, 'What it does'), h('th', { class: 'c' }, 'Ashita v4'), h('th', { class: 'c' }, 'Windower 4'))),
+    h('tbody', {}, [...o.table].sort((a, b) => MODS.indexOf(a.name) - MODS.indexOf(b.name)).map(r => h('tr', {},
+      h('td', {}, h('a', { href: '#mod-' + r.name, class: 'menu-type' }, r.name)), h('td', { html: inline(r.what) }),
+      h('td', { class: 'c ' + (/yes/.test(r.ashita) ? 'yes' : 'no') }, r.ashita), h('td', { class: 'c ' + (/yes/.test(r.windower) ? 'yes' : 'no') }, r.windower)))));
+  return [win('The addons', h('div', { class: 'tbl' }, t), srcChip(o.from, '.github README, "The addons"'))];
+};
+
+/* ---------- One page per mod ---------- */
+let modTab = 'overview', loader = 'ashita';
+async function pageMod(m) {
+  if (!MODS.includes(m)) return PAGES.home();
+  const i = await modInfo(m);
+  const o = await org();
+  const row = o.table.find(r => r.name === m) || {};
+  const rel = await release(m), v = i.rel?.version;
+  // what the download weighs, said before the click: the Ashita zip, and the Windower one where there is one
+  const sizes = v ? [['Ashita', `${m}-${v}.zip`], ['Windower', `${m}-${v}-windower.zip`]].map(([l, z]) => zipSize(rel, z) && `${l}: ${zipSize(rel, z)}`).filter(Boolean) : [];
+  const ashitaOnly = !/yes/.test(row.windower || '');
+  const head = win(null, h('div', { class: 'modhead' },
+    h('img', { src: icon(m), alt: '' }),
+    h('div', { style: 'min-width:0;flex:1' },
+      h('h1', { class: 'menu-type' }, m),
+      h('p', { html: inline(i.tagline) }),
+      h('div', { class: 'btnrow' },
+        chip(i.rel ? `v${i.rel.version}, ${i.rel.date}` : NOREL, 'gold'),
+        i.unreleased ? chip('changes on main since', 'plain') : null,
+        chip(`main @ ${i.head.sha || '?'} (${i.head.date || '?'})`, 'plain')),
+      h('div', { class: 'btnrow', style: 'margin-top:16px' },
+        i.rel ? h('a', { href: `https://github.com/${ORG}/${m}/releases/latest`, target: '_blank', rel: 'noopener', class: 'pill small menu-type' }, `Download v${i.rel.version}`) : null,
+        h('a', { href: `https://github.com/${ORG}/${m}`, target: '_blank', rel: 'noopener', class: 'pill small menu-type' }, 'GitHub'),
+        sizes.length ? h('span', { class: 'small muted' }, 'ZIP, ' + sizes.join(' · ')) : null,
+        PUBLIC_SOON[m] ? chip('repo not public yet: these links 404 today', 'stand') : null),
+      h('p', { class: 'small muted', style: 'margin:8px 0 0' }, OFFICIAL),
+      m === 'xihdui' ? h('div', { class: 'btnrow', style: 'margin-top:10px' }, XH_PAGES.map(([sid, l]) => h('a', { href: '#' + sid, class: 'ghost menu-type' }, l + ' ›'))) : null,
+      // the README's facts line, word for word (one source: the site never writes its own)
+      i.facts.length ? h('p', { class: 'trust facts', style: 'margin-top:14px' }, i.facts.map((f, k) => h('span', { html: inline(f) + (k < i.facts.length - 1 ? ' ·' : '') })))
+        : h('p', { class: 'trust', style: 'margin-top:14px' }, 'MIT licence. No game file is changed.'))));
+  const tabs = [['overview', 'What you get'], ['install', 'Install'], ['commands', 'Commands'], ['shots', 'Screenshots'], ['changes', 'Changelog'], ['help', 'Troubleshooting']];
+  const body = h('div', {});
+  const bar = h('div', { class: 'tabs', role: 'tablist' });
+  const draw = () => {
+    bar.textContent = '';
+    for (const [id, label] of tabs) bar.append(h('button', { type: 'button', role: 'tab', 'aria-selected': String(modTab === id), class: 'tab menu-type' + (modTab === id ? ' on' : ''), onclick: () => { modTab = id; draw(); } }, label));
+    body.textContent = '';
+    body.append(tabBody(i, m, ashitaOnly, draw));
+  };
+  draw();
+  return [head, win(null, bar, body)];
+}
+function loaderSeg(ashitaOnly, redraw) {
+  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Loader' });
+  for (const [id, label] of [['ashita', 'Ashita v4'], ['windower', 'Windower 4']]) {
+    seg.append(h('button', { type: 'button', class: loader === id ? 'on' : '', 'aria-pressed': String(loader === id), disabled: id === 'windower' && ashitaOnly ? true : null,
+      onclick: () => { loader = id; redraw(); } }, label));
+  }
+  return seg;
+}
+function tabBody(i, m, ashitaOnly, redraw) {
+  const s = i.s, out = h('div', { class: 'stack' });
+  const sec = (name) => s[name] ?? '';
+  if (modTab === 'overview') {
+    if (i.about) out.append(render(i.about, m));
+    out.append(render(sec('What you get'), m));
+    if (sec('Not everything is HD yet')) out.append(h('h3', { class: 'menu-type' }, 'Not everything is HD yet'), render(sec('Not everything is HD yet'), m));
+    // what an addon needs, without "Linux and Wine: untested", which is a test status, not a need: it is shown with
+    // every other status on Works with, linked here
+    const untested = /\s*Linux\s*(?:\/|and)\s*Wine:\s*untested\.?/i;
+    const req = sec('Requirements').split('\n').map(l => l.replace(untested, '')).filter(l => !/^\s*-\s*$/.test(l)).join('\n');
+    if (req.trim()) out.append(h('h3', { class: 'menu-type' }, 'Requirements'), render(req, m));
+    if (untested.test(sec('Requirements'))) out.append(h('p', { class: 'small muted' }, 'Linux and Wine aren\'t tested yet: ', h('a', { href: '#compat' }, 'Works with'), ' has what each addon is tested on.'));
+    if (sec('Compared with other addons')) out.append(h('h3', { class: 'menu-type' }, 'Compared with other addons'), render(sec('Compared with other addons'), m));
+    if (EXTRAS[m]) out.append(h('h3', { class: 'menu-type' }, 'Optional extras'), h('ul', {}, EXTRAS[m].map(x => h('li', { html: x }))));
+    out.append(srcChip(i.readme.from, `${m}/README.md: its opening, "What you get", "Requirements"`));
+  } else if (modTab === 'install') {
+    if (ashitaOnly && loader === 'windower') loader = 'ashita';
+    out.append(h('div', { class: 'btnrow' }, loaderSeg(ashitaOnly, redraw), ashitaOnly ? chip('Ashita only', 'plain') : null));
+    const subs = subsections(sec('Install'));
+    const hasAshita = subs.some(x => /ashita/i.test(x.title));
+    let md = '';
+    for (const x of subs) {
+      const isWin = /windower/i.test(x.title);
+      const common = x.title === '' && hasAshita;
+      if (common || (loader === 'windower' ? isWin : !isWin)) md += (x.title && !/^(Ashita|Windower|On Windower)$/i.test(x.title) ? `### ${x.title}\n` : '') + x.body;
+    }
+    out.append(markCheck(render(md, m)));
+    if (sec('Fonts')) out.append(h('h3', { class: 'menu-type', id: 'fonts' }, 'Fonts'), render(sec('Fonts'), m));
+    if (sec('Update')) out.append(h('h3', { class: 'menu-type' }, 'Update'), render(sec('Update'), m));
+    out.append(h('p', { class: 'small' }, 'With other xirefined addons: ', h('a', { href: '#install' }, 'the load order builder'), '.'));
+    out.append(srcChip(i.readme.from, `${m}/README.md, "Install" and "Update"`));
+    out.append(note('The loader switch keeps the README\'s own steps and shows the part for the loader chosen. It is remembered across addons, so a Windower player sees Windower everywhere.'));
+  } else if (modTab === 'commands') {
+    out.append(h('div', { class: 'btnrow' }, loaderSeg(ashitaOnly, redraw)));
+    const el = render(sec('Commands'), m);
+    if (loader === 'windower') el.querySelectorAll('code').forEach(c => { c.textContent = c.textContent.replace(/(^|\s)\/(?=[a-z])/g, '$1//'); });
+    out.append(el);
+    if (sec('Settings')) out.append(h('h3', { class: 'menu-type' }, 'Settings'), render(sec('Settings'), m));
+    if (m === 'xihdui') out.append(h('p', {}, 'On Windower, ', h('a', { href: '#setup' }, 'the guided setup'), ' picks these settings with pictures and writes the file for you.'));
+    out.append(srcChip(i.readme.from, `${m}/README.md, "Commands"`));
+    if (loader === 'windower') out.append(note('In Windower view, commands are shown with <code>//</code>. The README\'s own Windower notes still apply (some commands are Ashita only).'));
+  } else if (modTab === 'shots') {
+    if (!(SHOTS[m] || []).length) { out.append(h('p', {}, ` draws nothing of its own: it changes what a key does, so a picture shows only the game. Its README says what it does.`)); } else
+    out.append(h('div', { class: 'shots' }, (SHOTS[m] || []).map((x, k) => shotCard(m, x, k + 1))));
+    out.append(note(`Listed in the site repo's <code>media.json</code> (file, caption, addon, loader, resolution), the pictures in <code>media/showcase/</code>. Each card here is a suggested shot, most valuable first; an "off and on" pair also gets the slide and fade views. Click a shot on the hosted site: a full-size view with its caption.`));
+  } else if (modTab === 'changes') {
+    const entries = changelogEntries(i.cl.text);
+    // what main has that no release has yet: its changes/ files, players' items only (filled in once they are read)
+    const waiting = h('div', {});
+    out.append(waiting);
+    pending(m).then(p => {
+      if (!p.length) return;
+      waiting.append(h('h3', { class: 'menu-type' }, 'On main, for the next release'),
+        h('ul', {}, p.flatMap(c => c.items).map(x => h('li', { html: m === 'xikeys' ? keyIcons(inline(x), true) : inline(x) }))),
+        h('p', { class: 'small muted' }, `Read from ${m}'s changes folder on main: one file per change, gathered into the changelog when the release is made. Changes for contributors only are left out.`));
+    });
+    for (const e of entries.slice(0, 5)) {
+      out.append(h('div', {}, h('h3', { class: 'menu-type' }, e.title === 'Unreleased' ? 'On main, not released yet' : e.title), render(e.body, m)));
+    }
+    out.append(h('p', {}, h('a', { href: `https://github.com/${ORG}/${m}/blob/main/CHANGELOG.md`, target: '_blank', rel: 'noopener' }, 'The whole changelog on GitHub')));
+    out.append(srcChip(i.cl.from, `${m}/CHANGELOG.md`));
+  } else if (modTab === 'help') {
+    out.append(render(sec('Troubleshooting'), m));
+    if (sec('Works with')) out.append(h('h3', { class: 'menu-type' }, 'Works with'), render(sec('Works with').replace(/<!--[\s\S]*?-->/g, ''), m));
+    if (sec('Uninstall')) out.append(h('h3', { class: 'menu-type' }, 'Uninstall'), render(sec('Uninstall'), m));
+    if (sec('Build it yourself')) out.append(h('h3', { class: 'menu-type' }, 'Build it yourself'), render(sec('Build it yourself'), m));
+    out.append(srcChip(i.readme.from, `${m}/README.md`));
+  }
+  return out;
+}
+
+/* ---------- Install and the load order ---------- */
+let pickSet = null;
+PAGES.install = async () => {
+  const o = await org();
+  const infos = Object.fromEntries((await Promise.all(MODS.map(modInfo))).map(i => [i.m, i]));
+  const rels = Object.fromEntries(await Promise.all(MODS.map(async m => [m, await release(m)])));
+  const ashitaOrder = o.load.map(l => (/addon load (\w+)/.exec(l) || [])[1]).filter(Boolean);
+  const sel = new Set(pickSet || MODS);
+  const box = h('div', { class: 'stack' });
+  const draw = () => {
+    box.textContent = '';
+    const winOK = (m) => o.table.find(r => r.name === m && /yes/.test(r.windower));
+    const checks = h('div', { class: 'checks' }, MODS.map(m => {
+      const dis = loader === 'windower' && !winOK(m);
+      return h('label', { class: dis ? 'off' : '', for: 'inst-' + m }, h('input', { type: 'checkbox', id: 'inst-' + m, checked: sel.has(m) && !dis, disabled: dis,
+        onchange: (e) => { e.target.checked ? sel.add(m) : sel.delete(m); draw(); } }), h('img', { src: icon(m), alt: '', style: 'width:20px;height:20px' }), m);
+    }));
+    const chosen = (loader === 'ashita' ? ashitaOrder : o.winOrder).filter(m => sel.has(m));
+    let block;
+    if (loader === 'ashita') block = ['/load thirdparty', '/load addons', ...chosen.map(m => `/addon load ${m}`), '/load screenshot'].join('\n');
+    else block = chosen.map(m => `lua load ${m}`).join('\n');
+    // said once, then one line per addon: its zip, a direct download of its newest release
+    const steps = h('div', {},
+      h('p', { style: 'margin:0 0 10px' }, 'Extract each zip into your ', loader === 'ashita' ? h('span', {}, 'Ashita folder, the one with ', h('code', {}, 'ashita-cli.exe'), ' in it (on HorizonXI: ', h('code', {}, 'HorizonXI\\Game'), ')') : h('span', {}, 'Windower folder, the one with ', h('code', {}, 'Windower.exe'), ' in it'), '. Each addon\'s files land in ', h('code', {}, 'addons\\<name>'), '.'),
+      h('ul', { class: 'dl' }, chosen.map(m => {
+        const v = infos[m].rel?.version;
+        const zip = v ? (loader === 'ashita' ? `${m}-${v}.zip` : `${m}-${v}-windower.zip`) : null;
+        return h('li', {}, h('img', { src: icon(m), alt: '' }), h('b', {}, m),
+          zip ? h('a', { href: `https://github.com/${ORG}/${m}/releases/latest/download/${zip}`, target: '_blank', rel: 'noopener' }, zip) : h('span', { class: 'muted' }, NOREL),
+          zip && zipSize(rels[m], zip) ? h('span', { class: 'size' }, zipSize(rels[m], zip)) : null,
+          m === 'xihdui' ? h('span', { class: 'then' }, 'then run ', h('code', {}, 'addons\\xihdui\\build.cmd'), '. It makes the HD files from your game and asks which fonts to use: Enter keeps them.') : null);
+      })),
+      h('p', { class: 'small muted', style: 'margin:10px 0 0' }, OFFICIAL, ' ', ANTIVIRUS));
+    // the same steps as every README's Install, for all the addons chosen at once: download and extract, load,
+    // check it works (each README's own "Check it works" line), then, optionally, load them every time
+    const sb = chosen.includes('xihdui') ? secondBuild(infos.xihdui.s, loader) : '';
+    const loadNow = chosen.map(m => loader === 'ashita' ? `/addon load ${m}` : `//lua load ${m}`).join('\n');
+    const checks4 = h('ul', { class: 'dl checks-list' }, chosen.map(m => {
+      const c = checkStep(infos[m].s, loader);
+      return h('li', {}, h('img', { src: icon(m), alt: '' }), h('b', {}, m), c ? h('span', { html: m === 'xikeys' ? keyIcons(inline(c), true) : inline(c) }) : h('a', { href: '#mod-' + m }, 'its Install tab'));
+    }));
+    box.append(
+      h('div', { class: 'btnrow' }, loaderSeg(false, draw)),
+      h('h3', { class: 'menu-type' }, 'The addons you want'), checks,
+      h('h3', { class: 'menu-type' }, '1. Download and extract'), steps,
+      h('h3', { class: 'menu-type' }, '2. Load them in game'),
+      chosen.length ? h('div', {}, h('p', { style: 'margin:0 0 8px' }, 'Type each line in the chat, in this order:'), codeBox(loadNow)) : h('p', { class: 'muted' }, 'Pick at least one addon.'),
+      h('h3', { class: 'menu-type' }, '3. Check it works'),
+      chosen.length ? checks4 : null,
+      h('p', { class: 'small muted' }, 'Nothing happens, or an addon says something is missing? ', h('a', { href: '#trouble' }, 'Troubleshooting'), ' starts with the folder name.'),
+      ...(sb ? [h('h3', { class: 'menu-type' }, '4. xihdui: build a second time, for the chat log'),
+        h('p', { html: inline(sb.replace(/^Build a second time, for the chat log\.\s*/, '')) })] : []),
+      h('h3', { class: 'menu-type' }, (sb ? '5' : '4') + '. Optional: load them every time'),
+      h('p', { style: 'margin:0 0 8px' }, loader === 'ashita'
+        ? h('span', {}, 'Put these lines in your Ashita script. That\'s the ', h('code', {}, '.txt'), ' file in Ashita\'s ', h('code', {}, 'scripts'), ' folder that your launcher profile runs (often ', h('code', {}, 'default.txt'), ').')
+        : h('span', {}, 'Put these lines in ', h('code', {}, 'Windower\\scripts\\init.txt'), '.')),
+      chosen.length ? codeBox(block) : null,
+      h('p', { class: 'small muted' }, loader === 'ashita' ? 'xihdui right after /load addons and before the other plugins, so the title screen is HD from the start. Keep your own other lines; only these move.' : 'In this order. imguiscale is Ashita only.'));
+  };
+  draw();
+  return [
+    win('Install', box, srcChip(o.from, 'the load block in the .github README'),
+      note('The steps are every README\'s Install, done for all the chosen addons at once. The order comes from the README\'s own load block (the one xihdui\'s tools/suite.py keeps the same in every repo), and each "Check it works" line is the README\'s own, so the site never disagrees with the READMEs. Zip names use each addon\'s newest release. "Which addons do I want?" hands its answer to this page.')),
+    win('Folder check', render(`Each addon lands in \`addons\\<name>\`, with \`<name>.lua\` right inside it. If nothing happens after loading one, this is the first thing to check. The commonest mistake is one folder too deep, from GitHub's green Code button instead of Releases:`, '.github'),
+      h('div', { class: 'tree-pair' },
+        h('div', { class: 'tree ok' }, h('b', {}, 'Right'), h('pre', {}, 'Ashita\\\n  addons\\\n    ximap\\\n      ximap.lua')),
+        h('div', { class: 'tree bad' }, h('b', {}, 'Wrong'), h('pre', {}, 'Ashita\\\n  addons\\\n    ximap-main\\\n      ximap\\\n        ximap.lua'))),
+      note('Hosted: the maintainer\'s File Explorer picture of the right folder goes here (screenshot-scenarios.md), beside these two trees. Room for a drag-and-drop "check my folder" helper later. Optional.')),
+  ];
+};
+
+/* ---------- The guided Windower setup for xihdui ---------- */
+const SQEX = { spacing: 'sqex', dmgspacing: 'sqex', menuspacing: 'sqex', labelspacing: 'sqex', chatspacing: 'sqex', glyphs: 'game', pills: 'game', shape: 'game', wordspace: 'off', size: '1', iconsize: '1', dmgsize: '1', top: 'off' };
+function splitTop(s, seps) {                    // split at separators outside parentheses
+  const out = []; let depth = 0, cur = '';
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '(') depth++; if (c === ')') depth--;
+    if (depth === 0) { const sep = seps.find(x => s.startsWith(x, i)); if (sep) { out.push(cur); cur = ''; i += sep.length - 1; continue; } }
+    cur += c;
+  }
+  out.push(cur); return out.map(x => x.trim()).filter(Boolean);
+}
+function parseSettings(md) {
+  const groups = [];
+  for (const [title, body] of Object.entries(sections(md))) {
+    if (title !== 'Settings') continue;
+    for (const sub of subsections(body)) {
+      if (!sub.title) continue;
+      const g = { name: sub.title, items: [] };
+      for (const r of mdTable(sub.body).slice(1)) {
+        const km = /`(\w+)`:\s*(.+)/.exec(r[0]); if (!km) continue;
+        const it = { key: km[1], label: km[2], values: r[1], def: (/`([^`]*)`/.exec(r[2]) || [])[1], defWords: (/\((.+)\)\s*$/.exec(r[2]) || [])[1] || '' };
+        const v = r[1];
+        let m;
+        if (/^on or off$/.test(v)) it.kind = 'onoff';
+        else if ((m = /^a number from (-?[\d.]+) to (-?[\d.]+)(.*)$/.exec(v))) { it.kind = 'number'; it.min = +m[1]; it.max = +m[2]; it.extra = /or sqex/.test(m[3]) ? ['sqex'] : []; it.note = m[3].replace(/^[,\s]*/, ''); }
+        else if ((m = /\((-?[\d.]+) to (-?[\d.]+)\)(.*)$/.exec(v))) { it.kind = 'number'; it.min = +m[1]; it.max = +m[2]; it.extra = splitTop(m[3], [', ', ' or ']).map(x => x.replace(/^or\s+/, '')); it.note = v; }
+        else if (/^any text/.test(v)) it.kind = 'text';
+        else { it.kind = 'enum'; it.opts = splitTop(v, [', ', ' or ']).map(x => x.replace(/^or\s+/, '')).map(x => { const mm = /^(\S+)\s*(?:\((.*)\))?/.exec(x); return { v: mm[1], d: mm[2] || '' }; }).filter(o => o.v); }
+        g.items.push(it);
+      }
+      groups.push(g);
+    }
+  }
+  return groups;
+}
+const setup = { step: 0, values: {}, uiscale: '' };
+PAGES.setup = async () => {
+  const f = await file('xihdui', 'docs/commands.md');
+  const groups = parseSettings(f.text).filter(g => g.name !== 'General');
+  const all = groups.flatMap(g => g.items);
+  for (const it of all) if (!(it.key in setup.values)) setup.values[it.key] = it.def;
+  const steps = [{ name: 'Start' }, { name: 'UI scale' }, ...groups, { name: 'Your file' }];
+  const wrap = h('div', { class: 'stack' });
+  const draw = () => {
+    wrap.textContent = '';
+    const bar = h('div', { class: 'steps', role: 'tablist', 'aria-label': 'Setup steps' });
+    steps.forEach((s, n) => bar.append(h('button', { type: 'button', role: 'tab', 'aria-selected': String(n === setup.step), class: n === setup.step ? 'on' : n < setup.step ? 'done' : '', onclick: () => { setup.step = n; draw(); } }, `${n + 1}. ${s.name}`)));
+    wrap.append(bar);
+    const st = steps[setup.step];
+    const body = h('div', { class: 'stack' });
+    if (setup.step === 0) {
+      // what it needs, before anything to do
+      body.append(h('div', { class: 'needs' }, h('b', {}, 'You need: '), 'Windower 4 on Windows, with xihdui installed and its ', h('code', {}, 'build.cmd'), ' run once (',
+        h('a', { href: '#mod-xihdui' }, 'xihdui\'s Install'), '). Nothing else. On Ashita, xihdui has its own settings window (', h('code', {}, '/xh'), '), so this page isn\'t needed.'));
+      body.append(h('p', {}, 'Every setting below is also a ', h('code', {}, '//xh'), ' command, if you would rather type it. Start from xihdui\'s own defaults or from the look closest to the original game:'),
+        h('p', {}, 'Start from:'),
+        h('div', { class: 'opts' },
+          h('button', { type: 'button', class: 'opt', onclick: () => { for (const it of all) setup.values[it.key] = it.def; setup.step = 1; draw(); } }, 'xihdui\'s defaults', h('small', {}, 'sharp names that stay readable near walls, spacing tuned for HD')),
+          h('button', { type: 'button', class: 'opt', onclick: () => { for (const it of all) setup.values[it.key] = SQEX[it.key] ?? it.def; setup.step = 1; draw(); } }, 'Square Enix\'s look', h('small', {}, 'the same as //xh sqex: their spacing, the game\'s sizes, names hidden by walls'))),
+        h('div', { class: 'loadcfg' }, h('label', { class: 'opt', for: 'cfg-file' }, 'Start from your own xihdui.cfg', h('small', {}, 'pick the file from Windower\\addons\\xihdui: every setting in it is filled in')),
+          h('input', { type: 'file', id: 'cfg-file', accept: '.cfg,.txt,text/plain', onchange: async (e) => {
+            const f = e.target.files[0]; if (!f) return;
+            const known = Object.fromEntries(all.map(it => [it.key, it]));
+            let n = 0, skipped = 0;
+            for (const line of (await f.text()).split(/\r?\n/)) {
+              const m = /^\s*([A-Za-z_][\w.]*)\s*=\s*(.*?)\s*$/.exec(line);
+              if (!m) continue;
+              if (known[m[1]]) { setup.values[m[1]] = m[2]; n++; } else skipped++;
+            }
+            setup.loaded = { name: f.name, n, skipped }; setup.step = 1; draw();
+          } }),
+          setup.loaded ? h('p', { class: 'small' }, `Read ${setup.loaded.n} settings from ${setup.loaded.name}` + (setup.loaded.skipped ? ` (${setup.loaded.skipped} ${setup.loaded.skipped === 1 ? 'line' : 'lines'} this xihdui doesn't know ${setup.loaded.skipped === 1 ? 'was' : 'were'} left out)` : '') + '.') : null),
+        note('The steps and every choice are read from <code>xihdui/docs/commands.md</code> on main, which xihdui generates from its own settings code; a new setting shows up here with no change to the site. The Square Enix preset\'s values are xihdui\'s <code>core.preset_sqex</code> (copied into the page for now; the hosted version should read them from commands.md once it lists them).'));
+    } else if (setup.step === 1) {
+      const out = h('output', {}, setup.uiscale || 'unchanged');
+      body.append(h('div', { class: 'setting' + (setup.uiscale ? ' changed' : '') },
+        h('div', {}, h('h3', {}, 'UI scale: how big the menus are'), h('div', { class: 'key' }, '//xh uiscale <n>'),
+          h('p', { class: 'small' }, 'Bigger is bigger menus. On Windower, xihdui keeps it in Windower\'s own settings.xml (for the profile you started the game with), after saving a copy of the file.'),
+          h('div', { class: 'num' }, h('input', { type: 'range', id: 'su-scale', min: 1, max: 6, step: 0.25, value: setup.uiscale || 3, 'aria-label': 'UI scale',
+            oninput: (e) => { setup.uiscale = e.target.value; out.textContent = e.target.value; } }), out,
+            h('button', { type: 'button', class: 'opt', onclick: () => { setup.uiscale = ''; draw(); } }, 'Leave as it is'))),
+        h('div', { class: 'ba' }, slotFig('uiscale', 'smaller'), slotFig('uiscale', 'bigger'))),
+        note('Not a line in xihdui.cfg: the result page gives it as a command to type once.'));
+    } else if (setup.step === steps.length - 1) {
+      body.append(resultPane(all));
+    } else {
+      for (const it of st.items) body.append(settingCard(it, draw));
+    }
+    wrap.append(win(setup.step === 0 || setup.step === steps.length - 1 ? null : st.name, body));
+    wrap.append(h('div', { class: 'btnrow' },
+      setup.step > 0 ? h('button', { type: 'button', class: 'pill menu-type', onclick: () => { setup.step--; draw(); } }, 'Back') : null,
+      setup.step < steps.length - 1 ? h('button', { type: 'button', class: 'pill menu-type', onclick: () => { setup.step++; draw(); } }, setup.step === steps.length - 2 ? 'See my file' : 'Next') : null,
+      h('span', { class: 'muted small' }, `${countChanged(all)} setting${countChanged(all) === 1 ? '' : 's'} changed from xihdui's defaults`)));
+  };
+  draw();
+  return [win(null, h('div', { class: 'modhead' }, h('img', { src: navIcon('setup'), alt: '' }), h('div', {}, h('h1', { class: 'menu-type' }, 'xihdui: Windower setup'), h('p', {}, 'xihdui has no settings window on Windower. Pick each setting here by its picture, and the last step writes the settings file for you.'), srcChip(f.from, 'xihdui/docs/commands.md')))), wrap];
+};
+function countChanged(all) { return all.filter(it => setup.values[it.key] !== it.def).length; }
+function settingCard(it, redraw) {
+  const val = setup.values[it.key];
+  const set = (v) => { setup.values[it.key] = v; redraw(); };
+  const ctl = h('div', {});
+  if (it.kind === 'onoff') ctl.append(h('div', { class: 'opts' }, ['on', 'off'].map(v => h('button', { type: 'button', class: 'opt' + (val === v ? ' on' : ''), 'aria-pressed': String(val === v), onclick: () => set(v) }, v))));
+  else if (it.kind === 'enum') ctl.append(h('div', { class: 'opts' }, it.opts.map(o => h('button', { type: 'button', class: 'opt' + (val === o.v ? ' on' : ''), 'aria-pressed': String(val === o.v), onclick: () => set(o.v) }, o.v, o.d ? h('small', {}, o.d) : null))));
+  else if (it.kind === 'number') {
+    const isNum = !isNaN(parseFloat(val)) && isFinite(val);
+    const out = h('output', {}, isNum ? val : '–');
+    const step = (it.max - it.min) > 5 ? 0.5 : 0.1;
+    ctl.append(h('div', { class: 'num' },
+      h('input', { type: 'range', id: 'set-' + it.key, min: it.min, max: it.max, step, value: isNum ? val : it.def && !isNaN(+it.def) ? it.def : (it.min + it.max) / 2, 'aria-label': it.label,
+        oninput: (e) => { setup.values[it.key] = e.target.value; out.textContent = e.target.value; },
+        onchange: () => redraw() }), out));
+    if (it.extra.length) ctl.append(h('div', { class: 'opts' }, it.extra.map(x => h('button', { type: 'button', class: 'opt' + (val === x ? ' on' : ''), onclick: () => set(x) }, x === 'sqex' ? 'Square Enix\'s spacing' : x))));
+  } else if (it.kind === 'text') {
+    ctl.append(h('input', { type: 'text', class: 'txt', id: 'set-' + it.key, value: val, maxlength: 31, 'aria-label': it.label, onchange: (e) => set(e.target.value.trim() || 'game') }));
+  }
+  return h('div', { class: 'setting' + (val !== it.def ? ' changed' : '') },
+    h('div', { style: 'min-width:0' }, h('h3', {}, it.label), h('div', { class: 'key' }, `//xh ${it.key} <value>`), ctl,
+      h('div', { class: 'def' }, 'Default: ', h('code', {}, it.def), it.defWords ? ` (${it.defWords})` : '', val !== it.def ? h('span', {}, ' · ', h('a', { href: '#setup', onclick: (e) => { e.preventDefault(); set(it.def); } }, 'back to default')) : null)),
+    beforeAfter(it, val));
+}
+function slotFig(key, value, label) {
+  return h('figure', {}, h('div', { class: 'slot' }, h('div', {}, h('div', {}, 'picture to come'), h('code', {}, `media/setup/${key}-${value}.png`))), h('figcaption', {}, label || value));
+}
+const SCENE_KEYS = ['namemode', 'size', 'iconsize', 'spacing', 'top', 'shape', 'stars', 'dmgsize', 'dmgspacing', 'prompts', 'promptstyle', 'promptkey'];
+function beforeAfter(it, val) {
+  if (!SCENE_KEYS.includes(it.key)) return h('div', { class: 'ba' }, slotFig(it.key, it.def, 'Default: ' + it.def), slotFig(it.key, val, val === it.def ? 'Your choice (the same)' : 'Your choice: ' + val));
+  const base = { ...setup.values }; const a = { ...base, [it.key]: it.def }; const b = { ...base, [it.key]: val };
+  return h('div', {}, h('div', { class: 'ba' },
+    h('figure', {}, scene(a), h('figcaption', {}, 'Default: ' + it.def)),
+    h('figure', {}, scene(b), h('figcaption', {}, val === it.def ? 'Your choice (the same)' : 'Your choice: ' + val))),
+    h('p', { class: 'small muted', style: 'margin:6px 0 0' }, 'Sketch. The hosted site shows the maintainer\'s screenshot ', h('code', {}, `media/setup/${it.key}-<value>.png`), ' here.'));
+}
+function num(v, d) { const n = parseFloat(v); return isFinite(n) ? n : d; }
+function scene(v) {
+  const sc = h('div', { class: 'scene', 'aria-hidden': 'true' }, h('div', { class: 'wall' }));
+  const mode = v.namemode || 'all';
+  const hide = { self: /self/.test(mode) || mode === 'none', pc: /hidepc/.test(mode) || mode === 'none', npc: /hidenpc/.test(mode) || mode === 'none' };
+  const size = num(v.size, 1) * 6, sp = v.spacing === 'sqex' ? 0 : num(v.spacing, 1.5) * 0.18;
+  const narrow = v.shape === 'game' ? 'scaleX(.9)' : 'none';
+  const who = [
+    { n: 'Ferrandel', x: 26, y: 40, k: 'self', star: true },
+    { n: 'Mirelle', x: 52, y: 22, k: 'pc', icon: 'linkpearl' },
+    { n: 'Town Guard', x: 79, y: 30, k: 'npc', depth: 1.5 },
+  ];
+  for (const w of who) {
+    if (hide[w.k]) continue;
+    const top = v.top || '2';
+    const behind = w.depth != null && !(top === 'all' || (top !== 'off' && num(top, 2) >= w.depth));
+    if (behind) continue;
+    const el = h('div', { class: 'who', style: `left:${w.x}%;top:${w.y}%;font-size:${size}cqw;color:${w.k === 'npc' ? '#b9f4b5' : '#fff'};z-index:${w.depth != null ? 2 : 1}` },
+      w.star && v.stars !== 'off' ? h('span', { class: 'stars' }, '★★') : null,
+      h('span', { class: 'nm', style: `letter-spacing:${sp}cqw;transform:${narrow}` }, w.icon ? h('img', { src: `art/${w.icon}.png`, alt: '', style: `height:${1.2 * num(v.iconsize, 1)}em` }) : null, w.n),
+      h('div', { class: 'body' }));
+    sc.append(el);
+  }
+  const dsize = num(v.dmgsize, 1) * 8, dsp = v.dmgspacing === 'sqex' ? 0 : num(v.dmgspacing, 2) * 0.2;
+  sc.append(h('div', { class: 'dmg', style: `font-size:${dsize}cqw;letter-spacing:${dsp}cqw;transform:${narrow}` }, '1,246'));
+  const style = v.promptstyle || 'xbox';
+  const glyph = (v.prompts === 'keyboard') ? h('span', { class: 'btnglyph key' }, v.promptkey === 'plain' ? '+' : 'Num +')
+    : style === 'playstation' ? h('span', { class: 'btnglyph', style: 'background:#3e6fd8' }, '✕')
+    : style === 'switch' ? h('span', { class: 'btnglyph', style: 'background:#555' }, 'B') : h('span', { class: 'btnglyph', style: 'background:#3c9a3c' }, 'A');
+  sc.append(h('div', { class: 'hint' }, glyph, ': Sort'));
+  return sc;
+}
+function cfgText(all) { return all.map(it => `${it.key}=${setup.values[it.key]}`).join('\n') + '\n'; }
+function resultPane(all) {
+  const box = h('div', { class: 'stack' });
+  const draw = () => {
+    box.textContent = '';
+    box.append(h('h2', { class: 'menu-type', style: 'margin:0' }, 'Your xihdui settings'));
+    {
+      const text = cfgText(all);
+      box.append(h('ol', {},
+        h('li', {}, 'Close the game, or unload xihdui (', h('code', {}, '//lua unload xihdui'), ').'),
+        h('li', {}, 'Save this as ', h('code', {}, 'Windower\\addons\\xihdui\\xihdui.cfg'), ' (it replaces the one there).'),
+        h('li', {}, 'Load xihdui again: ', h('code', {}, '//lua load xihdui'), '.'),
+        setup.uiscale ? h('li', {}, 'Once in game, type ', h('code', {}, `//xh uiscale ${setup.uiscale}`), ' (the UI scale lives in Windower\'s settings.xml, not this file).') : null),
+        codeBox(text),
+        h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'pill menu-type', onclick: () => download(text) }, 'Download xihdui.cfg'), h('span', { class: 'small muted', id: 'dl-msg' })),
+        note('In this preview the download is saved as <code>xihdui.cfg.txt</code> (the frame only saves common file types): rename it. On the hosted site it is a plain <code>xihdui.cfg</code>. The file always has every setting, in xihdui\'s own order, one <code>key=value</code> a line, as xihdui writes it, so it replaces the player\'s file whole.'));
+    }
+    box.append(h('p', { class: 'small muted' }, 'Ashita players: every one of these is on ', h('code', {}, '/xh'), '\'s settings window.'));
+  };
+  draw();
+  return box;
+}
+let dlns;
+async function download(text) {
+  const msg = $('#dl-msg');
+  if (LIVE) { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/plain' })), download: 'xihdui.cfg' }); a.click(); return; }
+  dlns = dlns ?? await window.claude?.use?.('downloads');
+  if (!dlns) { msg.textContent = 'Saving isn\'t available here: use Copy.'; return; }
+  try { await dlns.save({ filename: 'xihdui.cfg.txt', data: text }); msg.textContent = 'Saved. Rename it to xihdui.cfg.'; }
+  catch (e) { msg.textContent = e?.code === 'declined' ? 'Not saved.' : 'Couldn\'t save: use Copy.'; }
+}
+
+/* ---------- Compare: the game's own against xihdui's ---------- */
+function tierHelp(md) {
+  const t = sections(md)['Tiers'] || '';
+  const lead = t.split('\n\n')[0].replace(/\s*A new or replacement piece[\s\S]*$/, '').trim();
+  const table = (t.match(/\|[^\n]*\|(\n\|[^\n]*\|)+/) || [''])[0];
+  return h('div', { class: 'md' }, render(lead + '\n\n' + table + '\n\n**Match** is how close a piece looks to the game\'s own once shrunk back to the game\'s size, out of 100.', 'xihdui'));
+}
+const CMP_ART = ["at_open", "badge_ball", "banner_red", "banners", "bars", "bars_caps", "buttons", "chest_cg", "compassdot", "corner", "crests", "cursor", "dots_flat", "flag_gold", "globe_cg", "hline", "info_cg", "itempearl", "itemslot", "linkpearl", "locktri", "logo", "maparrow", "mark_petal", "markblue", "metal_ball", "netarrow", "offline_flat", "orb_arrows", "orb_green", "playonline", "question_cg", "se_ball", "slant", "sphere", "star_flat", "tabtri", "titlebutton", "token", "wakaba", "wedge"];
+/* pieces drawn in code: the built texture (or the part of it) that holds each, xihdui's drawing alone */
+const CMP_PIECE = [[/^Menu cursor/, 'cursor'], [/side wedges/, 'wedge'], [/^Submenu triangles/, 'locktri'], [/^Window corner/, 'corner'],
+  [/^Silver trim/, 'hline'], [/^Network arrows/, 'netarrow'], [/^Menu buttons/, 'buttons'], [/^Title screen buttons/, 'titlebutton'],
+  [/slanted line/, 'slant'], [/player arrowhead/, 'maparrow'], [/blue map dot/, 'markblue'], [/slot tiles/, 'itemslot'],
+  [/triangle after "Storage/, 'tabtri'], [/^Compass dot/, 'compassdot'], [/^HP\/MP\/TP bars/, 'bars'], [/^Bar end caps/, 'bars_caps'],
+  [/Linkpearl item/, 'itempearl'], [/auto-translate/, 'at_open']];
+const ART_HAVE = ['globe_cg', 'linkpearl', 'info_cg', 'question_cg', 'orb_green', 'orb_red', 'flag_gold', 'flag_silver', 'flag_tan', 'star_flat', 'banner_blue', 'banner_red', 'mark_moon', 'mark_petal', 'mark_snow', 'wakaba', 'dots_flat'];
+/* Compare shows textures only: the game's texture and xihdui's, cut at the same place (no screenshots). A piece with
+   no such pair is listed once at the end, with why (the maintainer, 2026-12-01). */
+/* Compare shows a pair only where it tells something (the audit of 2026-11-30, cmpaudit.py): not a second copy of
+   another entry's pictures, not a dot too small to show a change, not a piece that looks the same at the game's size,
+   not a lone picture with nothing of the game's to set beside it */
+const CMP_SKIP = {
+  'nationcrests-0': 'the same crests as the Profile flags', 'nationcrests-1': 'the same', 'nationcrests-2': 'the same',
+  'corners-1': 'the faded corner is the corner, the same picture', 'trim-1': 'the trim through the titles is the same picture',
+  'mapballs-6': 'the same as the small red dot', 'barfill-1': 'the track is cut from the same place as the fill',
+  'brackets-0': 'half a ball, 4x8: too small to show', 'brackets-1': 'half a ball, 4x8', 'mapballs-5': 'a 6x6 dot',
+  'markblue-0': 'an 8x8 dot', 'barcaps-0': 'an 8x8 cap', 'scrollball-0': 'an 8x8 ball', 'compassdot-0': 'an 8x8 dot',
+  'itemslot-0': 'looks the same at the game size', 'macrotile-0': 'looks the same at the game size',
+  'fontunderscore-0': 'one underscore, and the game has none to set beside it',
+  'triangles-1': 'xihdui\'s own picture, nothing of the game\'s to set beside it', 'netarrow-0': 'the game\'s sheet is empty there',
+};
+// pieces left out whole: a single glyph the game's font lacks; the side wedges and the "Storage Options" triangle,
+// shown only by xihdui's own pictures with nothing of the game's beside them (the triangle the Locked one again)
+const CMP_SKIP_ROW = [/^The underscore in the title screen/, /side wedges/, /triangle after "Storage/];
+const cmp = { sel: null, mode: 'slide', cut: 50, op: 0.5, zoom: null, bg: 'checker', tier: 'all', q: '' };
+function parseTiers(md, idx) {
+  const s = sections(md)['Tier table'] || '';
+  const rows = mdTable(s.split('### ')[0]).slice(1);
+  /* a piece made of several pictures (three flags, six crests, eleven banners) is listed once per picture, each cut
+     from xihdui's built sheet at its own place, with the game's size for it (art/cmp/index.json, from the registry) */
+  // pieces the game has no counterpart for (xihdui's controller prompts) are left out: nothing to compare
+  return rows.flatMap((r, n) => {
+    if (/^Controller buttons/.test(r[1] || '')) return [];
+    // by the piece's name; where ASSETS.md and the registry word its bracket differently, by the name before it
+    const stem = (s) => (s || '').split('(')[0].trim();
+    // and where a word was added to one of them ("frames" / "six frames"): every word of the row's name in the
+    // entry's, when exactly one entry has them all
+    const words = (s) => stem(s).toLowerCase().split(/\s+/).filter(Boolean);
+    const loose = () => { const w = words(r[1]); const c = Object.keys(idx).filter(k => w.length > 2 && w.every(x => words(k).includes(x))); return c.length === 1 ? c[0] : null; };
+    const items = idx[r[1]] || idx[Object.keys(idx).find(k => stem(k) && stem(k) === stem(r[1]))] || idx[loose()];
+    const base = one(r, n);
+    if (!items || !items.length) return CMP_SKIP_ROW.some(re => re.test(r[1])) ? [] : [base];
+    const kept = items.filter(it => !CMP_SKIP[it.key]);
+    if (!kept.length) return [];                     // every picture of the piece left out (CMP_SKIP): no entry at all
+    return kept.map((it, k) => ({ ...base, n: `${n}-${k}`, piece: kept.length > 1 && it.label ? `${r[1]}: ${it.label}` : r[1], art: it.key, game: it.game, hd: it.hd, orig: !!it.orig }));
+  });
+  function one(r, n) {
+    const src = r[5] || '';
+    const piece = r[1] || '';
+    const art = (CMP_PIECE.find(([re]) => re.test(piece)) || [])[1]
+      || (/conquest map/.test(piece) ? [] : src.match(/ui\\art\\[\w\\]+(\.png)?/g) || []).map(x => x.replace(/^ui\\art\\/, '').replace(/\.png$/, '').replace(/^badges$/, 'badge_ball')).find(k => CMP_ART.includes(k));
+    return { n: String(n), tier: r[0].replace(/\*/g, ''), piece: r[1], made: r[2], from: r[3], lic: r[4], src, match: parseFloat(r[6]) || null, notes: r[7] || '', art, game: null };
+  }
+}
+PAGES.compare = async () => {
+  const f = await file('xihdui', 'ASSETS.md');
+  let idx = {};
+  try { idx = await (await fetch('art/cmp/index.json', { cache: 'no-cache' })).json(); } catch (e) {}
+  const all = parseTiers(f.text, idx);
+  const rows = all.filter(r => r.orig);                  // a pair of textures, the game's and xihdui's
+  // the rest, said once with why: nothing on a texture to set beside the game's
+  const why = (r) => r.tier === 'C' ? 'the game\'s own picture, only enlarged: nothing redrawn to compare'
+    : /^Window side pieces/.test(r.piece) ? 'left clear on purpose: xihdui draws nothing there'
+    : r.made === 'drawn' && !r.art ? 'drawn by xihdui from shapes as the game runs: no picture of its own to compare'
+    : /game/.test(r.made) ? 'the game\'s own picture, only timed or placed differently'
+    : 'the game has no texture at this place to set beside xihdui\'s';
+  const notShown = all.filter(r => !r.orig);
+  const intro = ((sections(f.text)['Tier table'] || '').match(/Match:[^\n]+/) || [''])[0];
+  if (cmp.sel == null || !rows.some(r => r.n === cmp.sel)) cmp.sel = (rows.find(r => /^linkpearl-/.test(r.art || '')) || rows[0])?.n;
+  const list = h('div', { class: 'pieces', role: 'listbox', 'aria-label': 'Pieces' });
+  const viewer = h('div', {});
+  const drawList = () => {
+    list.textContent = '';
+    const q = cmp.q.toLowerCase();
+    for (const r of rows) {
+      if (cmp.tier !== 'all' && r.tier !== cmp.tier) continue;
+      if (q && !r.piece.toLowerCase().includes(q)) continue;
+      list.append(h('button', { type: 'button', role: 'option', 'aria-selected': String(r.n === cmp.sel), class: 'piece' + (r.n === cmp.sel ? ' on' : ''), onclick: () => { cmp.sel = r.n; cmp.zoom = null; drawList(); drawViewer(); } },
+        h('span', { class: 'tier ' + r.tier }, r.tier), h('span', { html: inline(r.piece) }), h('span', { class: 'score' + (r.match && r.match < 85 ? ' low' : '') }, r.match ?? '')));
+    }
+    if (!list.children.length) list.append(h('p', { class: 'muted small' }, 'No piece matches.'));
+  };
+  const drawViewer = () => {
+    viewer.textContent = '';
+    const r = rows.find(x => x.n === cmp.sel); if (!r) return;
+    const modes = h('div', { class: 'seg', role: 'group', 'aria-label': 'View' }, [['slide', 'Slide'], ['fade', 'Fade'], ['side', 'Side by side']].map(([id, l]) =>
+      h('button', { type: 'button', class: cmp.mode === id ? 'on' : '', 'aria-pressed': String(cmp.mode === id), onclick: () => { cmp.mode = id; drawViewer(); } }, l)));
+    /* the zoom is times the game's own size for the piece (a UI scale): small pieces stay small and sharp, rather
+       than every piece stretched to the same width; a piece with no recorded size keeps the old width */
+    const ZF = { 1: 2, 2: 4, 3: 8 };
+    // each piece opens at the largest size xihdui's own picture holds without enlarging it (8x for the bar sheets,
+    // 4x for the icon sheets); the buttons change it for this piece
+    const sharp = r.game && r.hd ? r.hd[0] / r.game[0] : 4;
+    const zUsed = cmp.zoom ?? ([3, 2, 1].find(z => ZF[z] <= sharp + 0.01) || 1);
+    const zooms = h('div', { class: 'seg', role: 'group', 'aria-label': 'Size, times the game\'s' }, [1, 2, 3].map(z =>
+      h('button', { type: 'button', class: zUsed === z ? 'on' : '', title: `${ZF[z]} times the game's size` + (ZF[z] > sharp + 0.01 ? ' (beyond xihdui\'s own picture: enlarged)' : ''), onclick: () => { cmp.zoom = z; drawViewer(); } }, ZF[z] + '×')));
+    const imgStyle = (k = 1) => r.game ? `width:min(100%, ${Math.round(r.game[0] * ZF[zUsed] * k)}px)` : null;
+    viewer.append(h('div', { class: 'btnrow', style: 'justify-content:space-between' }, h('h3', { class: 'menu-type', style: 'margin:0', html: inline(r.piece) }), h('div', { class: 'btnrow' }, modes, zooms)));
+    /* Both sides are textures, cut at the same place: the game's (art/cmp/<key>-orig.png, by cmporig.py, from the
+       texture xihdui's build extracted from the game) and xihdui's built one (art/cmp/<key>.png, by cmpart2.py).
+       Never a screenshot, never a copy of xihdui's made smaller. */
+    const game = `art/cmp/${r.art}-orig.png`, hd = `art/cmp/${r.art}.png`;
+    const L = 'The game\'s own', R = r.game ? `xihdui, at ${ZF[zUsed]}× the game's size` : 'xihdui';
+    const Ltag = () => h('span', { class: 'tag l' }, L);
+    const layer = (src, top) => h('div', { class: 'layer' + (top ? ' top' : '') }, h('img', { src, alt: top ? 'xihdui\'s version' : 'the game\'s version', style: imgStyle() }));
+    const stage = () => {
+      const st = h('div', { class: 'stage' + (cmp.bg === 'checker' ? ' checker' : '') + (cmp.mode === 'fade' ? ' fade' : ''), style: `--z:${zUsed};--cut:${cmp.cut}%;--op:${cmp.op}` },
+        layer(game, false), layer(hd, true), h('div', { class: 'handle' }), Ltag(), h('span', { class: 'tag r' }, R));
+      if (cmp.mode === 'slide') {
+        const move = (e) => { const b = st.getBoundingClientRect(); cmp.cut = Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100)); st.style.setProperty('--cut', cmp.cut + '%'); const rg = $('#cmp-range'); if (rg) rg.value = cmp.cut; };
+        st.addEventListener('pointerdown', (e) => { st.setPointerCapture(e.pointerId); move(e); });
+        st.addEventListener('pointermove', (e) => { if (st.hasPointerCapture(e.pointerId)) move(e); });
+      }
+      return st;
+    };
+    if (cmp.mode === 'side') {
+      viewer.append(h('div', { class: 'side' },
+        h('figure', {}, h('div', { class: 'stage' + (cmp.bg === 'checker' ? ' checker' : ''), style: `--z:${zUsed * 1.4}` }, layer(game, false)), h('figcaption', {}, L)),
+        h('figure', {}, h('div', { class: 'stage' + (cmp.bg === 'checker' ? ' checker' : ''), style: `--z:${zUsed * 1.4}` }, layer(hd, false)), h('figcaption', {}, R))));
+    } else {
+      const st = stage();
+      viewer.append(st);
+      if (cmp.mode === 'slide') viewer.append(h('div', { class: 'ctrl' }, h('label', { for: 'cmp-range', class: 'small muted' }, 'Divider'), h('input', { type: 'range', id: 'cmp-range', min: 0, max: 100, value: cmp.cut, oninput: (e) => { cmp.cut = +e.target.value; st.style.setProperty('--cut', cmp.cut + '%'); } })));
+      else {
+        let timer = null;
+        const rg = h('input', { type: 'range', id: 'cmp-fade', min: 0, max: 1, step: 0.01, value: cmp.op, oninput: (e) => { cmp.op = +e.target.value; st.style.setProperty('--op', cmp.op); } });
+        viewer.append(h('div', { class: 'ctrl' }, h('label', { for: 'cmp-fade', class: 'small muted' }, 'The game\'s'), rg, h('span', { class: 'small muted' }, 'xihdui'),
+          h('button', { type: 'button', class: 'pill small menu-type', onclick: (e) => {
+            if (timer) { clearInterval(timer); timer = null; e.target.textContent = 'Flip'; return; }
+            e.target.textContent = 'Stop'; timer = setInterval(() => { if (!document.body.contains(st)) { clearInterval(timer); return; } cmp.op = cmp.op > .5 ? 0 : 1; rg.value = cmp.op; st.style.setProperty('--op', cmp.op); }, 900);
+          } }, 'Flip')));
+      }
+    }
+    const t = h('table', {}, h('tbody', {},
+      h('tr', {}, h('th', {}, 'Tier'), h('td', {}, r.tier)), h('tr', {}, h('th', {}, 'Made'), h('td', {}, r.made)),
+      h('tr', {}, h('th', {}, 'From'), h('td', { html: inline(r.from) })), r.lic ? h('tr', {}, h('th', {}, 'Licence'), h('td', { html: inline(r.lic) })) : null,
+      h('tr', {}, h('th', {}, 'Match'), h('td', {}, r.match != null ? `${r.match} of 100` : '–')), r.notes ? h('tr', {}, h('th', {}, 'Notes'), h('td', { html: inline(r.notes) })) : null));
+    viewer.append(h('div', { class: 'tbl' }, t));
+  };
+  const tiers = ['all', 'A', 'B', 'C'];
+  const filters = h('div', { class: 'filters' },
+    h('input', { type: 'search', id: 'cmp-q', placeholder: 'Find a piece', value: cmp.q, 'aria-label': 'Find a piece', oninput: (e) => { cmp.q = e.target.value; drawList(); } }),
+    h('div', { class: 'seg', role: 'group', 'aria-label': 'Tier' }, tiers.map(t => h('button', { type: 'button', class: cmp.tier === t ? 'on' : '', onclick: (e) => { cmp.tier = t; e.target.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.target)); drawList(); } }, t === 'all' ? 'All' : t))));
+  drawList(); drawViewer();
+  return [
+    win(null, h('div', { class: 'modhead' }, h('img', { src: navIcon('compare'), alt: '' }), h('div', { style: 'min-width:0;flex:1' }, h('h1', { class: 'menu-type' }, 'xihdui: before and after'), h('p', {}, 'Each piece xihdui redraws, next to the game\'s own picture of it, cut from the game\'s texture at the same place. Drag the divider or fade between the two.'),
+        h('p', { class: 'small muted' }, 'This is what\'s redrawn so far, in a first pre-release for testing. Item icons, status icons, window types 2 and 4 to 8 and more are still the game\'s: ', h('a', { href: '#mod-xihdui', onclick: () => { modTab = 'overview'; } }, 'Not everything is HD yet'), ' has the whole list.'), srcChip(f.from, 'xihdui/ASSETS.md, the tier table')))),
+    win(null, h('div', { class: 'cmp-layout' }, h('div', { style: 'min-width:0' }, filters, list), h('div', { style: 'min-width:0' }, viewer)),
+      notShown.length ? h('details', { class: 'notshown' }, h('summary', {}, `Not on this page: ${notShown.length} more ${notShown.length === 1 ? 'piece' : 'pieces'}, and why`),
+        h('ul', {}, notShown.map(r => h('li', {}, h('span', { html: inline(r.piece) }), h('span', { class: 'muted' }, ': ' + why(r)))))) : null),
+    win('What the tiers mean', tierHelp(f.text),
+      note('The list is ASSETS.md\'s tier table, read from main: tier, how each piece is made, its match score. Each pair is two textures cut at the same place: on the left the game\'s, from the textures xihdui\'s build extracts from the game; on the right xihdui\'s, from its built textures, at the place its registry (<code>tools/asset_registry.py</code>) checks. Both are drawn as the game draws them (its tint and blend). Pieces made of several pictures (flags, crests, banners) are listed once per picture. No screenshots: a piece with no texture pair is in the "Not on this page" list, with why.')),
+  ];
+};
+function slug(s) { return s.replace(/<[^>]+>|`/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); }
+
+/* ---------- Works with: loaders, graphics, other addons, versions ---------- */
+/* add-ons a player can choose for an addon, linked only: none of their pictures is shown on the site */
+const EXTRAS = {
+  xihdui: ['<b>HD nation flags:</b> xihdui draws five nations\' crests itself; for all seven, add fuzzyren\'s <a href="https://vgen.co/fuzzyren/product/ffxi-vana-diel-nations-factions-flag-emblems-hd/f5548a0d-96f3-4f20-a5d5-8210c629946f" target="_blank" rel="noopener">FFXI - Vana\'diel nations/factions flag &amp; emblems HD</a> (pay what you want, from the artist; not included). Setup: <a href="https://github.com/xirefined/xihdui/blob/main/docs/flags.md" target="_blank" rel="noopener">docs/flags.md</a>.'],
+};
+const SHOUTOUTS = [
+  { name: 'Remapster', where: 'map pack, through XIPivot (Pivot on Ashita)', what: 'Redrawn, sharper maps of the zones. ximap shows them in its window in place of the game\'s own.', with: ['ximap'], link: 'https://remapster.com/' },
+  { name: 'FFXI Icons HD', where: 'icon pack by Tetsouo (a DAT), through XIPivot (Pivot on Ashita)', what: 'Redrawn HD status, ability and spell icons, close to the game\'s own style, with PNGs for XivParty too. It covers the status icons xihdui hasn\'t redrawn yet. Tested with the whole suite on Ashita: its icons show beside xihdui\'s HD windows, and no xirefined addon reads the file it replaces. On Windower it loads and the suite runs normally.', with: ['the whole suite'], link: 'https://www.ffxiah.com/forum/topic/58015/reworking-icons-ui-hd/' },
+  { name: 'TrueFPS', where: 'Ashita plugin', what: 'Sets the frame rate above the game\'s 30 and keeps the game at its normal speed. xiperf is made to run beside it.', with: ['xiperf'], link: 'https://github.com/SQLCommit/TrueFPS' },
+  { name: 'PortFix', where: 'Ashita v4 plugin and Windower 4 addon', what: 'Fixes effects the PC version draws wrong because they were written for the PS2: black water in Port Bastok, summon halos, weapon shine, menu button rims, night lighting, the menu mouse position. With xihdui, in either load order: both fix the menu buttons\' rim, and whichever reaches a button first does it, so they never fight.', with: ['the whole suite'], link: 'https://github.com/voetre/portfix' },
+];
+PAGES.compat = async () => {
+  const o = await org();
+  const Y = 'tested', N = 'no', U = 'untested', NA = 'not needed';
+  const cols = ['Ashita v4', 'Windower 4', 'Direct3D 8 (the game\'s)', 'DXVK', 'd3d8to9', 'dgVoodoo2', 'Linux / Wine'];
+  const data = {
+    xihdui: [Y, Y, Y, Y, Y, Y, 'build tested (Wine 9); playing untested'],
+    ximap: [Y, Y, Y, Y, Y, Y, U],
+    xirange: [Y, Y, NA, NA, NA, NA, U],
+    xiperf: [Y, Y, Y, Y, Y, Y, U],
+    xiwide: [Y, Y, Y, Y, U, U, U],
+    imguiscale: [Y, N, NA, NA, NA, NA, U],
+    xikeys: [Y, Y, NA, NA, NA, NA, U],
+  };
+  const cls = (v) => v === Y ? 'yes' : v === N ? 'no' : v === NA ? 'na' : 'unk';
+  const t = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, ''), cols.map(c => h('th', { class: 'c' }, c)))),
+    h('tbody', {}, MODS.map(m => h('tr', {}, h('th', {}, h('a', { href: '#mod-' + m, class: 'menu-type' }, m)), data[m].map(v => h('td', { class: 'c ' + cls(v) }, v))))));
+  const others = [
+    ['TrueFPS (Ashita)', 'xiperf', 'Used together: TrueFPS sets the frame rate, xiperf works inside each frame.'],
+    ['PortFix (Ashita, Windower)', 'xihdui', 'Works alongside, in either load order. Both can take the light rim off the menu buttons: with both on they never fight, and either one alone is enough.'],
+    ['aspect (Ashita)', 'xiwide', 'Replaced by xiwide: take its line out of your Ashita script.'],
+    ['Config plugin (Windower)', 'xiwide', 'Its aspect ratio setting can stay; xiwide corrects the picture either way.'],
+    ['Minimap plugin (Ashita)', 'ximap', 'Not needed; ximap can draw its map instead.'],
+    ['minimapcontrol (Ashita)', 'ximap', 'Not together: both control the map.'],
+    ['DistancePlus (Windower)', 'xirange', 'Both run, but both show a number: unload one.'],
+    ['LimitBreak (Ashita)', 'xiperf', 'It raises the game\'s memory for HD texture packs at start, which xiperf doesn\'t touch. Not tested together yet.'],
+    ['FrameFix, PacketFlow, drawcull', 'xiperf', 'Not tested together.'],
+    ['MipmapFix (Windower)', 'xiperf', 'Both work on textures: report anything odd.'],
+  ];
+  const ot = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Addon or plugin'), h('th', {}, 'With'), h('th', {}, 'What to know'))),
+    h('tbody', {}, others.map(([a, m, w]) => h('tr', {}, h('td', {}, a), h('td', {}, h('a', { href: '#mod-' + m }, m)), h('td', {}, w)))));
+  // the builds tested together, and what each needs from the others: xihdui's docs/PROTOCOL.md, "Versions that work
+  // together" (its table; its own notes for maintainers are left out)
+  const enClient = (await Promise.all(MODS.map(modInfo))).filter(i => /English game client/i.test(i.s['Requirements'] || '')).map(i => i.m);
+  const proto = await file('xihdui', 'docs/PROTOCOL.md');
+  const vsec = Object.entries(sections(proto.text || '')).find(([k]) => /Versions that work together/i.test(k));
+  // its first two columns (the mod, the build tested); what each needs from the others is for contributors, linked
+  const vtable = vsec ? (vsec[1].match(/^\|[\s\S]*?(?=\n\s*\n|(?![\s\S]))/m) || [''])[0].split('\n')
+    .map(l => l.split('|').slice(0, 3).join('|') + '|')
+    .sort((a, b) => { const k = (l) => MODS.indexOf((/^\|\s*(\w+)\s*\|/.exec(l) || [])[1]); return k(a) - k(b); }).join('\n') : '';
+  const vdate = vsec ? (/tested together on (\d{4}-\d{2}-\d{2})/i.exec(vsec[1]) || [])[1] : '';
+  const shout = h('div', { class: 'shout' }, SHOUTOUTS.map(x => h('article', {},
+    h('h3', { class: 'menu-type' }, x.link ? h('a', { href: x.link, target: '_blank', rel: 'noopener' }, x.name) : x.name), h('div', { class: 'small muted' }, x.where), h('p', {}, x.what),
+    h('p', { class: 'small' }, h('span', { class: 'chip plain' }, 'with ' + x.with.join(', '))), x.todo ? note(x.todo) : null)));
+  return [
+    win('Great with these', h('p', {}, 'Mods by other people that work well next to these. Their authors deserve the credit.'), shout,
+      note('Hand-written for the wireframe; the hosted site reads a short <code>shoutouts.json</code> in the site repo (name, link, loaders, what it does, which addons it pairs with). Each card would link to the mod\'s own page.')),
+    win('Loaders and graphics setups', h('div', { class: 'tbl' }, t),
+      h('p', { class: 'small muted' }, 'xiwide is measured on 16:9 screens. Other shapes (ultrawide, 16:10, 4:3) are untested: reports welcome.'),
+      // the game client: the addons whose Requirements name it (the English one; the Japanese one isn't tested)
+      enClient.length ? h('p', { class: 'small muted' }, `${enClient.join(' and ')}: the English game client. The Japanese client isn't tested.`) : null,
+      note('Collected by hand from each README\'s Requirements for the wireframe. The hosted version should read one small <code>compat.json</code> in the site repo, which the READMEs link to, so the two can\'t drift apart.')),
+    win('With other addons', h('div', { class: 'tbl' }, ot), note('From each README\'s "Works with". Same idea: a short list in each repo the site reads.')),
+    vtable ? win('The seven together', h('p', {}, `The builds of the seven tested together${vdate ? ' on ' + vdate : ''}. Older versions still load beside newer ones: where one lacks something, the other works alone.`),
+      h('div', { class: 'tbl' }, render(vtable, 'xihdui')),
+      h('p', { class: 'small' }, 'What each needs from the others, for contributors: ', h('a', { href: '#docs/xihdui/docs/PROTOCOL.md' }, 'the shared protocol'), '.'), srcChip(proto.from, 'xihdui/docs/PROTOCOL.md, "Versions that work together"')) : null,
+  ].filter(Boolean);
+};
+
+/* ---------- What's new ---------- */
+PAGES.news = async () => {
+  const infos = await Promise.all(MODS.map(modInfo));
+  // CHANGELOG sections of published versions only (a heading can be a version that was never published)
+  const items = [];
+  for (const i of infos) {
+    const all = changelogEntries(i.cl.text), pub = i.rel ? all.findIndex(e => e.version === i.rel.version) : -1;
+    if (pub >= 0) for (const e of all.slice(pub, pub + 4)) if (e.date) items.push({ m: i.m, ...e });
+  }
+  items.sort((a, b) => b.date.localeCompare(a.date) || MODS.indexOf(a.m) - MODS.indexOf(b.m));
+  const list = h('div', { class: 'news' }, items.slice(0, 14).map(e => h('article', {},
+    h('div', { class: 'when' }, h('a', { href: '#mod-' + e.m, class: 'menu-type' }, h('img', { src: icon(e.m), alt: '' }), e.m), h('span', {}, e.date)),
+    h('div', { style: 'min-width:0' }, h('h3', { class: 'menu-type' }, `${e.m} ${e.version}`), render(e.body.split('\n').filter(l => l.trim()).slice(0, 6).join('\n'), e.m)))));
+  const rs = await Promise.all(MODS.map(release));
+  // one row per addon, its downloads in the row: each zip by loader, with its size (no separate file lists: the
+  // release page has every file and its SHA256)
+  const dls = (m, r) => {
+    if (!r) return '';
+    const v = r.tag.replace(/^v/, '');
+    const z = [['Ashita', `${m}-${v}.zip`], ['Windower', `${m}-${v}-windower.zip`]].filter(([, n]) => (r.assets || []).some(a => a.name === n));
+    return h('span', { class: 'reldl' }, z.map(([l, n]) => h('a', { href: `https://github.com/${ORG}/${m}/releases/download/${r.tag}/${n}`, target: '_blank', rel: 'noopener', title: n }, l, h('span', { class: 'size' }, ' ' + zipSize(r, n)))));
+  };
+  const rel = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Addon'), h('th', {}, 'Version'), h('th', {}, 'Date'), h('th', {}, 'Download'), h('th', {}, ''))),
+    h('tbody', {}, MODS.map((m, k) => h('tr', {}, h('td', {}, h('a', { href: '#mod-' + m, class: 'menu-type' }, m)), h('td', {}, rs[k] ? rs[k].tag : NOREL), h('td', { style: 'white-space:nowrap' }, rs[k]?.date || ''),
+      h('td', {}, dls(m, rs[k])),
+      h('td', {}, rs[k] ? h('a', { href: rs[k].url, target: '_blank', rel: 'noopener' }, 'Release notes') : '')))));
+  // what's on main for each addon's next release (its changes/ files, players' items), a few lines each
+  const ps = await Promise.all(MODS.map(pending));
+  const onMain = h('div', { class: 'news' }, MODS.map((m, k) => {
+    // what the addon does differently first: the "first release" line (every addon's, said once above) and notes about
+    // its own docs are left for its Changelog tab
+    // the polish's own change files first; the one that gathers what landed before change files existed, last
+    const all = [...ps[k]].sort((x, y) => (x.name === 'landed-before-change-files.md') - (y.name === 'landed-before-change-files.md')).flatMap(c => c.items);
+    const its = all.filter(x => !/^The first release published/i.test(x) && !/^(The README|docs\/|`?docs\/)/i.test(x)); if (!its.length) return null;
+    const shown = its.slice(0, 5), more = its.length - shown.length;
+    return h('article', {},
+      h('div', { class: 'when' }, h('a', { href: '#mod-' + m, class: 'menu-type' }, h('img', { src: icon(m), alt: '' }), m), h('span', {}, all.length + (all.length === 1 ? ' change' : ' changes'))),
+      h('div', { style: 'min-width:0' }, h('ul', {}, shown.map(x => h('li', { html: m === 'xikeys' ? keyIcons(inline(x), true) : inline(x) }))),
+        more > 0 ? h('p', { class: 'small' }, h('a', { href: '#mod-' + m, onclick: () => { modTab = 'changes'; } }, `All ${all.length} on its Changelog tab`)) : null));
+  }).filter(Boolean));
+  const none = rs.every(r => !r);
+  return [win('On main, for the next release', h('p', {}, 'Done, and waiting for each addon\'s next release.' + (none ? ' Nothing is published yet: each addon\'s next release is its first, a pre-release for testing.' : '')), onMain,
+      note('Each repo\'s <code>changes/</code> folder on main: one file per change, gathered into CHANGELOG.md when the release is made. Changes for contributors only are left out.')),
+    win('Latest releases', none ? h('p', {}, 'None yet. The first pre-release of each addon is coming; its downloads will be listed here.') : h('div', { class: 'tbl' }, rel),
+      note('From each repo\'s latest GitHub release (its tag, date and files in this preview). Each release page lists every file with its SHA256. The hosted site can also offer an RSS feed of new releases, built when the site is published.')),
+    items.length ? win("What's new", list, note('Every addon\'s newest CHANGELOG sections of published versions, newest first (the first few lines of each).')) : null].filter(Boolean);
+};
+
+
+/* ---------- Docs: every addon's documentation, read from the repos, with one search across them ---------- */
+const DOC_TITLE = { 'README.md': 'Overview', 'docs/commands.md': 'Commands and settings', 'docs/features.md': 'Features in detail',
+  'docs/flags.md': 'HD nation flags', 'docs/fonts.md': 'Fonts', 'CONTRIBUTING.md': 'Contributing', 'TECHNICAL.md': 'How it works',
+  'ASSETS.md': 'Assets and where they come from', 'docs/ASSET_RULES.md': 'Rules for new art', 'docs/PROTOCOL.md': 'The shared protocol', 'docs/RELEASING.md': 'Releasing' };
+const DOC_LIST = { players: ['README.md', 'docs/commands.md', 'docs/features.md', 'docs/flags.md', 'docs/fonts.md'],
+  contributors: ['CONTRIBUTING.md', 'TECHNICAL.md', 'ASSETS.md', 'docs/ASSET_RULES.md', 'docs/PROTOCOL.md', 'docs/RELEASING.md'] };
+let docsRef = 'release';                       // players' docs as of the latest release, or main
+async function docsOf(repo) {
+  const s = await snapshot();
+  const listed = s.repos[repo]?.docs;
+  if (listed && !LIVE) return listed;
+  const out = [];
+  for (const [who, paths] of Object.entries(DOC_LIST)) for (const path of paths) out.push({ path, who });
+  return out;                                  // live: a file that isn't there is left out when it fails to load
+}
+function slugify(t) { return t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\w\- ]+/g, '').trim().replace(/ /g, '-'); }
+function docBody(md, repo, path, ref, list) {
+  const el = render(md, repo);
+  const dir = path.includes('/') ? path.slice(0, path.lastIndexOf('/') + 1) : '';
+  const known = new Set(list.map(d => d.path));
+  el.querySelectorAll('h1, h2, h3, h4').forEach(hd => { if (!hd.id) hd.id = 'd-' + slugify(hd.textContent); });
+  el.querySelectorAll('a[href]').forEach(a => {
+    const u = a.getAttribute('href');
+    const blob = `https://github.com/${ORG}/${repo}/blob/main/`;
+    if (u.startsWith(blob)) {                  // a link to another doc of this repo: open it here
+      let [target, frag] = u.slice(blob.length).split('#');
+      const norm = target.startsWith('docs/') || !dir ? target : dir + target;
+      const t = known.has(target) ? target : known.has(norm) ? norm : null;
+      if (t) { a.href = `#docs/${repo}/${t}`; a.removeAttribute('target'); if (frag) a.addEventListener('click', () => { docScrollTo = 'd-' + frag; }); }
+    } else if (u.startsWith(`https://github.com/${ORG}/${repo}#`)) {     // an anchor in the same doc
+      const frag = u.split('#')[1];
+      a.href = '#docs/' + repo + '/' + path; a.removeAttribute('target');
+      a.addEventListener('click', (e) => { const t = document.getElementById('d-' + frag); if (t) { e.preventDefault(); t.scrollIntoView({ block: 'start' }); } });
+    }
+  });
+  if (ref !== 'main') el.querySelectorAll('img[src]').forEach(i => { i.src = i.src.replace(`/${repo}/main/`, `/${repo}/${ref}/`); });
+  return el;
+}
+let docIndex = null;
+async function buildDocIndex() {
+  if (docIndex) return docIndex;
+  const out = [];
+  for (const m of MODS) {
+    for (const d of await docsOf(m)) {
+      const f = await file(m, d.path); if (!f.text) continue;
+      let head = DOC_TITLE[d.path] || d.path, anchor = '', buf = [];
+      const flush = () => { const text = buf.join(' ').replace(/[`*_|>#\[\]()]/g, ' ').replace(/\s+/g, ' ').trim(); if (text) out.push({ m, path: d.path, who: d.who, head, anchor, text }); buf = []; };
+      for (const line of f.text.split('\n')) {
+        const hm = /^(#{2,3}) (.+)$/.exec(line);
+        if (hm) { flush(); head = hm[2].trim(); anchor = 'd-' + slugify(head); continue; }
+        if (!/^\s*\|?\s*-{3,}/.test(line)) buf.push(line);
+      }
+      flush();
+    }
+  }
+  return (docIndex = out);
+}
+function searchDocs(index, q) {
+  const words = q.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+  if (!words.length) return [];
+  const hits = [];
+  for (const e of index) {
+    const t = (e.head + ' ' + e.text).toLowerCase();
+    if (!words.every(w => t.includes(w))) continue;
+    const score = words.reduce((n, w) => n + (e.head.toLowerCase().includes(w) ? 5 : 0) + t.split(w).length - 1, 0) + (e.who === 'players' ? 2 : 0);
+    const at = Math.max(0, e.text.toLowerCase().indexOf(words[0]) - 60);
+    hits.push({ ...e, score, snip: (at ? '…' : '') + e.text.slice(at, at + 180) + '…' });
+  }
+  return hits.sort((a, b) => b.score - a.score).slice(0, 30);
+}
+function docSearchBox() {
+  const out = h('div', { class: 'stack', style: 'gap:8px' });
+  const box = h('input', { type: 'search', class: 'docsearch', placeholder: 'Search every addon\'s docs and commands', 'aria-label': 'Search the docs',
+    oninput: async (e) => {
+      const q = e.target.value.trim(); out.textContent = '';
+      if (q.length < 2) return;
+      const hits = searchDocs(await buildDocIndex(), q);
+      out.append(hits.length ? h('ol', { class: 'hits' }, hits.map(x => h('li', {}, h('a', { href: `#docs/${x.m}/${x.path}`, onclick: () => { docScrollTo = x.anchor || null; } },
+        h('b', {}, x.head), h('span', { class: 'small muted' }, ` ${x.m} · ${DOC_TITLE[x.path] || x.path}`)), h('div', { class: 'small' }, x.snip))))
+        : h('p', { class: 'muted small' }, 'Nothing found.'));
+    } });
+  return [box, out];
+}
+PAGES.docs = async (rest) => {
+  const [repo, ...pp] = (rest || '').split('/'); const path = pp.join('/');
+  const side = h('nav', { class: 'docnav', 'aria-label': 'Docs' });
+  for (const m of MODS) {
+    const list = await docsOf(m);
+    side.append(h('div', { class: 'grp' }, h('a', { href: `#docs/${m}/README.md`, class: 'menu-type mod' + (m === repo ? ' on' : '') }, h('img', { src: icon(m), alt: '' }), m),
+      h('ul', {}, list.filter(d => d.who === 'players').map(d => h('li', {}, h('a', { href: `#docs/${m}/${d.path}`, class: m === repo && d.path === path ? 'on' : '' }, DOC_TITLE[d.path] || d.path)))),
+      list.some(d => d.who === 'contributors') ? h('details', { open: m === repo && list.find(d => d.path === path)?.who === 'contributors' ? true : null }, h('summary', {}, 'For contributors'),
+        h('ul', {}, list.filter(d => d.who === 'contributors').map(d => h('li', {}, h('a', { href: `#docs/${m}/${d.path}`, class: m === repo && d.path === path ? 'on' : '' }, DOC_TITLE[d.path] || d.path))))) : null));
+  }
+  const [search, results] = docSearchBox();
+  const head = win(null, h('div', { class: 'modhead' }, h('img', { src: navIcon('docs'), alt: '' }), h('div', { style: 'min-width:0;flex:1' }, h('h1', { class: 'menu-type' }, 'Docs'),
+    h('p', {}, 'Everything the seven addons document, in one place: how to use them, every command, and how they work.'), search, results)));
+  let main;
+  if (!repo || !MODS.includes(repo)) {
+    // the docs' front page: where most people start, then each addon's own guide
+    const start = [['#install', 'install', 'Install', 'Downloads and the load order, for Ashita or Windower'], ['#commands', 'docs', 'All commands', 'Every command of all seven, on one page'],
+      ['#trouble', 'trouble', 'Troubleshooting', 'Something looks wrong, or nothing happens'], ['#faq', 'help', 'FAQ', 'Short answers to what people ask most']];
+    const guides = await Promise.all(MODS.map(async m => [m, (await docsOf(m)).filter(d => d.who === 'players').length]));
+    main = h('div', { class: 'stack' },
+      h('h2', { class: 'menu-type', style: 'margin:0;font-size:1.15rem' }, 'Start here'),
+      h('div', { class: 'jump' }, start.map(([href, ic, t, s]) => h('a', { href }, h('img', { src: navIcon(ic), alt: '' }), h('span', {}, h('b', {}, t), s)))),
+      h('h2', { class: 'menu-type', style: 'margin:8px 0 0;font-size:1.15rem' }, 'Each addon\'s guide'),
+      h('div', { class: 'jump' }, guides.map(([m, n]) => h('a', { href: `#docs/${m}/README.md` }, h('img', { src: icon(m), alt: '' }), h('span', {}, h('b', { class: 'menu-type' }, m), n === 1 ? 'One page' : `${n} pages`)))),
+      // the second door: for people who build or change the addons (players' pages stay players')
+      h('h2', { class: 'menu-type', style: 'margin:8px 0 0;font-size:1.15rem', id: 'developers' }, 'For developers'),
+      h('p', { class: 'small', style: 'margin:0' }, 'Build an addon from its source, see how it works, or send a first pull request. Every repo has the same three.'),
+      h('div', { class: 'tbl' }, h('table', {}, h('tbody', {}, await Promise.all(MODS.map(async m => {
+        const has = new Set((await docsOf(m)).map(d => d.path));
+        return h('tr', {}, h('td', {}, h('img', { src: icon(m), alt: '', style: 'width:18px;height:18px;vertical-align:-3px;margin-right:6px' }), h('b', { class: 'menu-type' }, m)),
+          h('td', {}, h('a', { href: `https://github.com/${ORG}/${m}#build-it-yourself`, target: '_blank', rel: 'noopener' }, 'Build it yourself')),
+          h('td', {}, has.has('TECHNICAL.md') ? h('a', { href: `#docs/${m}/TECHNICAL.md` }, 'How it works') : ''),
+          h('td', {}, has.has('CONTRIBUTING.md') ? h('a', { href: `#docs/${m}/CONTRIBUTING.md` }, 'Your first pull request') : ''));
+      }))))));
+  } else {
+    const list = await docsOf(repo);
+    const d = list.find(x => x.path === path) || list[0];
+    const rel = await release(repo);
+    const useRel = d.who === 'players' && docsRef === 'release' && rel;
+    let f = await file(repo, d.path, useRel ? rel.tag : 'main');
+    let shownRef = useRel ? rel.tag : 'main';
+    if (!f.text && useRel) { f = await file(repo, d.path); shownRef = 'main'; }      // not in that release: main's
+    const refSeg = d.who === 'players' && rel ? h('div', { class: 'seg', role: 'group', 'aria-label': 'Version' },
+      h('button', { type: 'button', class: docsRef === 'release' ? 'on' : '', onclick: () => { docsRef = 'release'; route(); } }, `Release ${rel.tag}`),
+      h('button', { type: 'button', class: docsRef === 'main' ? 'on' : '', onclick: () => { docsRef = 'main'; route(); } }, 'main (newest, may be unreleased)')) : null;
+    const body = f.text ? docBody(f.text, repo, d.path, shownRef, list) : h('p', { class: 'muted' }, 'This doc could not be read.');
+    const toc = [...body.querySelectorAll('h2')].map(x => h('li', {}, h('a', { href: location.hash, onclick: (e) => { e.preventDefault(); x.scrollIntoView({ block: 'start' }); } }, x.textContent)));
+    main = h('div', { class: 'stack' },
+      h('div', { class: 'btnrow', style: 'justify-content:space-between' }, h('h2', { class: 'menu-type', style: 'margin:0' }, `${repo}: ${DOC_TITLE[d.path] || d.path}`), refSeg),
+      h('div', { class: 'btnrow' }, srcChip(f.from, `${repo}/${d.path} @ ${shownRef}`), h('a', { href: `https://github.com/${ORG}/${repo}/blob/${shownRef}/${d.path}`, target: '_blank', rel: 'noopener', class: 'small' }, 'On GitHub')),
+      toc.length > 2 ? h('details', { class: 'toc', open: true }, h('summary', {}, 'On this page'), h('ol', {}, toc)) : null,
+      body);
+  }
+  return [head, win(null, h('div', { class: 'doclayout' }, side, h('div', { style: 'min-width:0' }, main)),
+    note('Each doc is read from its repo, as the rest of the site is: players\' docs from the latest release by default (so they match what people download), with a switch to main; contributors\' docs from main. Links between docs stay on the site. AGENTS.md and CLAUDE.md (instructions for AI agents) and ROADMAP.md are left out.'))];
+};
+
+/* ---------- All commands: every addon's command table on one page ---------- */
+async function commandsOf(m) {
+  const doc = await file(m, 'docs/commands.md');
+  const src = doc.text && sections(doc.text)['Commands'] ? { text: sections(doc.text)['Commands'], from: doc.from, where: 'docs/commands.md' }
+    : { text: sections((await file(m, 'README.md')).text)['Commands'] || '', from: 'snapshot', where: 'README.md' };
+  const rows = mdTable(src.text).slice(1).filter(r => r.length >= 2).map(r => ({ cmd: r[0].replace(/\\\|/g, '|'), what: r.slice(1).join(' | ').replace(/\\\|/g, '|') }));   // GitHub shows \| in a table as |
+  const notes = src.text.split('\n\n').map(x => x.trim()).filter(x => x && !x.startsWith('|'));
+  return { m, rows, notes, where: src.where };
+}
+PAGES.commands = async () => {
+  const o = await org();
+  const all = await Promise.all(MODS.map(commandsOf));
+  const winOK = (m) => /yes/.test((o.table.find(r => r.name === m) || {}).windower || '');
+  const box = h('div', { class: 'stack' });
+  const q = h('input', { type: 'search', class: 'docsearch', placeholder: 'Filter: a word or a command', 'aria-label': 'Filter the commands', oninput: () => draw() });
+  const draw = () => {
+    box.textContent = '';
+    const want = q.value.toLowerCase().trim();
+    for (const c of all) {
+      if (loader === 'windower' && !winOK(c.m)) continue;
+      const rows = c.rows.filter(r => !want || (r.cmd + ' ' + r.what + ' ' + c.m).toLowerCase().includes(want));
+      if (!rows.length) continue;
+      const shown = (cmd) => loader === 'windower' ? cmd.replace(/`\/(?!\/)/g, '`//') : cmd;
+      box.append(h('section', { class: 'cmdgroup' }, h('h3', { class: 'menu-type' }, h('img', { src: icon(c.m), alt: '' }), h('a', { href: '#mod-' + c.m }, c.m)),
+        h('div', { class: 'tbl' }, h('table', {}, h('tbody', {}, rows.map(r => h('tr', {}, h('td', { class: 'cmd', html: inline(shown(r.cmd)) }), h('td', { html: inline(r.what) })))))),
+        loader === 'windower' && c.notes.length ? h('p', { class: 'small muted', html: inline(c.notes.join(' ')) }) : null,
+        h('p', { class: 'small' }, h('a', { href: `#docs/${c.m}/${c.where}` }, `Every command and setting: ${c.m}'s ${c.where === 'README.md' ? 'README' : 'commands page'}`))));
+    }
+    if (!box.children.length) box.append(h('p', { class: 'muted' }, 'No command matches.'));
+  };
+  draw();
+  return [win('All commands', h('div', { class: 'btnrow' }, loaderSeg(false, () => route()), q), box,
+    note('Each table is the addon\'s own: docs/commands.md where there is one (xihdui\'s is generated from its settings code), else the README\'s Commands. In Windower view the commands are shown with // and Ashita-only addons are hidden.'))];
+};
+
+/* ---------- Troubleshooting: every README's Troubleshooting, searchable ---------- */
+PAGES.trouble = async () => {
+  const items = [];
+  for (const m of MODS) {
+    const t = sections((await file(m, 'README.md')).text)['Troubleshooting'] || '';
+    let cur = null;
+    for (const line of t.split('\n')) {
+      if (/^- /.test(line)) { cur = { m, md: line.slice(2) }; items.push(cur); }
+      else if (cur && /^\s+\S/.test(line)) cur.md += ' ' + line.trim();
+      else if (!line.trim()) cur = null;
+    }
+  }
+  for (const it of items) { const b = /^\*\*(.+?)\*\*\s*:?\s*(.*)$/.exec(it.md); it.q = b ? b[1].replace(/:$/, '') : ''; it.a = b ? b[2] : it.md; }
+  // xikeys' words about the + key show the key itself (its icon), not a bare "+"
+  const keyed = (m, html) => m === 'xikeys' ? keyIcons(html, true) : html;
+  /* the problems every addon lists in its own words (loading, the DLL, reporting, Wine, game updates) are one entry
+     each, with the addon's name and command as placeholders; where an addon's fix differs, its own line follows */
+  const SHARED = [
+    ['load', /^Nothing happens after/i, 'Nothing happens after loading an addon'],
+    ['dll', /dll|could not start|won't load|would not load/i, 'The addon\'s DLL is missing or won\'t load'],
+    ['update', /game update/i, 'After a game update'],
+    ['wine', /^Linux\/Wine/i, 'Linux / Wine'],
+    ['report', /^A problem to report/i, 'A problem to report'],
+  ];
+  const esc$ = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const norm = (m, s) => s.replace(new RegExp(`/{1,2}${esc$(SHORT[m])}\\b`, 'g'), '/<cmd>').replace(new RegExp(esc$(m), 'g'), '<addon>');
+  for (const it of items) it.topic = (SHARED.find(([, re]) => re.test(it.q)) || [])[0] || null;
+  const groups = SHARED.map(([id, , title]) => {
+    const its = items.filter(x => x.topic === id); if (!its.length) return null;
+    const byText = new Map();                    // the same fix in every addon's words: said once
+    for (const it of its) { const k = norm(it.m, it.a); if (!byText.has(k)) byText.set(k, []); byText.get(k).push(it); }
+    const variants = [...byText.entries()].sort((a, b) => b[1].length - a[1].length);
+    return { id, title, its, variants };
+  }).filter(Boolean);
+  const own = items.filter(x => !x.topic);
+  // the placeholders as text: raw inside `code` (markdown escapes them there), escaped outside it
+  const fill = (md) => md.split('`').map((s, n) => n % 2 ? s.replace(/\/<cmd>/g, '/<command>') : s.replace(/<addon>/g, '&lt;addon&gt;').replace(/\/<cmd>/g, '/&lt;command&gt;')).join('`');
+  const box = h('div', { class: 'stack' });
+  const q = h('input', { type: 'search', class: 'docsearch', placeholder: 'What happens? e.g. flicker, nothing happens, crash, blurry', 'aria-label': 'Search the troubleshooting', oninput: () => draw() });
+  const hit = (words, text) => words.every(w => text.toLowerCase().includes(w));
+  const entry = (title, body, chips) => h('details', { class: 'qa' }, h('summary', {}, chips || null, h('span', { html: title })), body);
+  const draw = () => {
+    box.textContent = '';
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const gShown = groups.filter(g => hit(words, g.title + ' ' + g.its.map(it => it.m + ' ' + it.q + ' ' + it.a).join(' ')));
+    const oShown = own.filter(it => hit(words, it.m + ' ' + it.q + ' ' + it.a));
+    box.append(h('p', { class: 'small muted' }, `${gShown.length + oShown.length} of ${groups.length + own.length}`));
+    if (gShown.length) box.append(h('h3', { class: 'menu-type' }, 'Every addon'), ...gShown.map(g => {
+      let body;
+      if (g.id === 'report') body = h('div', { class: 'md' }, h('p', {}, 'Type the addon\'s report command, then open a new issue on its GitHub and paste what it gives you. ', h('a', { href: '#bugs' }, 'Report a bug'), ' has each addon\'s link.'),
+        h('p', { class: 'cmds' }, g.its.map(it => h('code', {}, `/${SHORT[it.m]} report`))));
+      else if (g.id === 'wine') body = h('div', { class: 'md' }, h('p', {}, 'Untested for ', g.its.map(it => it.m).join(', '), '. ', h('a', { href: '#compat' }, 'Works with'), ' lists what each addon is tested on.'));
+      else {
+        const main = g.variants[0][1].length > 1 ? g.variants[0][0] : null, stem = main && main.replace(/\.$/, '');
+        const back = (m, s) => s.replace(/\/<cmd>/g, '/' + SHORT[m]).replace(/<addon>/g, m);
+        body = h('div', { class: 'md' }, g.variants.map(([k, its], n) => {
+          // the common fix, named when it is only a few addons' (otherwise it is everyone's but those listed after it)
+          if (n === 0 && main) return h('p', {}, its.length * 2 < new Set(g.its.map(x => x.m)).size ? [h('b', {}, its.map(x => x.m).join(', ')), ': '] : null, h('span', { html: inline(fill(k)) }));
+          const it = its[0], who = h('b', {}, its.map(x => x.m).join(', '));
+          // an addon that adds a step to the common fix: "the same, then …"
+          if (stem && k.startsWith(stem) && k.length > stem.length + 1) return h('p', {}, who, ': the same, ', h('span', { html: keyed(it.m, inline(back(it.m, k.slice(stem.length).replace(/^[,;]?\s*/, '')))) }));
+          // where each addon shows its own message, the message comes first
+          const said = g.id === 'dll' ? h('span', { html: keyed(it.m, inline(it.q)) + ' → ' }) : null;
+          return h('p', {}, who, ': ', said, h('span', { html: keyed(it.m, inline(it.a)) }));
+        }));
+      }
+      const n = new Set(g.its.map(x => x.m)).size;
+      return entry(esc(g.title), body, h('span', { class: 'chip plain' }, n === MODS.length ? 'all seven' : n + ' addons'));
+    }));
+    for (const m of MODS) {
+      const mine = oShown.filter(it => it.m === m); if (!mine.length) continue;
+      box.append(h('h3', { class: 'menu-type trouble-mod' }, h('img', { src: icon(m), alt: '' }), m),
+        ...mine.map(it => entry(keyed(m, inline(it.q || it.a.slice(0, 80))), h('div', { class: 'md', html: keyed(m, inline(it.a)) }))));
+    }
+  };
+  draw();
+  return [win('Troubleshooting', h('p', {}, 'Every addon\'s known problems and their fixes. Search for what you see.'), q, box,
+    h('p', { class: 'small' }, 'Not here? ', h('a', { href: '#bugs' }, 'Report it'), '.'),
+    note('Read from each README\'s Troubleshooting list (each "- **What you see:** the fix" line is one entry). Problems every addon lists are merged into one entry: when the fix reads the same once the addon\'s name and command are set aside, it is said once, with &lt;addon&gt; in place of the name; an addon whose fix differs keeps its own line.'))];
+};
+
+/* ---------- Report a bug ---------- */
+PAGES.bugs = async () => {
+  const o = await org();
+  const s = await snapshot();
+  const cards = h('div', { class: 'shout' }, MODS.map(m => {
+    const short = SHORT[m], winOK = /yes/.test((o.table.find(r => r.name === m) || {}).windower || '');
+    return h('article', {}, h('h3', { class: 'menu-type' }, h('img', { src: icon(m), alt: '', style: 'width:22px;height:22px;vertical-align:-4px;margin-right:6px' }), m),
+      h('p', {}, 'Ashita: ', h('code', {}, `/${short} report`), winOK ? h('span', {}, ' · Windower: ', h('code', {}, `//${short} report`)) : null),
+      h('p', {}, h('a', { href: `https://github.com/${ORG}/${m}/issues/new?template=bug.yml`, target: '_blank', rel: 'noopener', class: 'pill small menu-type' }, s.repos[m]?.bugform?.name || 'Report a bug'),
+        ' ', h('a', { href: `https://github.com/${ORG}/${m}/issues/new?template=idea.yml`, target: '_blank', rel: 'noopener', class: 'small' }, 'or suggest an idea')));
+  }));
+  const tips = (o.common || []).find(c => /^\*\*Bug reports/.test(c));
+  return [win('Report a bug', h('ol', {},
+      h('li', {}, 'Check ', h('a', { href: '#trouble' }, 'Troubleshooting'), ' first: the fix may be there.'),
+      h('li', {}, 'In game, type the addon\'s ', h('code', {}, 'report'), ' command (below). On Ashita it copies a report to the clipboard; on Windower it saves ', h('code', {}, 'report.txt'), ' in the addon\'s folder.'),
+      h('li', {}, 'Open the addon\'s bug form on GitHub, paste the report (or attach report.txt), and say what you did and what you saw. A screenshot helps.')),
+    tips ? h('p', { class: 'small muted', html: inline(tips.replace(/^\*\*(.+?)\*\*/, '$1')) }) : null, cards,
+    note('The forms are each repo\'s .github/ISSUE_TEMPLATE/bug.yml; their titles are read from it.'))];
+};
+
+/* ---------- FAQ: answered from the repos' own words ---------- */
+PAGES.faq = async () => {
+  const o = await org();
+  const common = (t) => { const x = ((o.common || []).find(c => new RegExp('^\\*\\*' + t).test(c)) || '').replace(/^\*\*(.+?)\*\*\s*/, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
+  const per = async (sec, re) => (await Promise.all(MODS.map(async m => {
+    const t = sections((await file(m, 'README.md')).text)[sec] || '';
+    const hit = t.split('\n- ').map(x => x.replace(/^- /, '').replace(/\n\s*/g, ' ').trim()).find(x => re.test(x));
+    return hit ? { m, hit } : null;
+  }))).filter(Boolean);
+  const linux = await per('Requirements', /Linux|Wine|Steam Deck|macOS/i);
+  const av = await per('Troubleshooting', /antivirus/i);
+  const ashitaOnly = o.table.filter(r => !/yes/.test(r.windower || '')).map(r => r.name);
+  // the addons whose Uninstall says to close the game first (their DLL stays in use until then)
+  const closeFirst = (await per('Uninstall', /close the game/i)).map(x => x.m);
+  const xhTodo = ((await modInfo('xihdui')).s['Not everything is HD yet'] || '').split(/\n\s*\n/)[0].replace(/\n\s*/g, ' ').split(/(?<=\.)\s+/).find(x => /redrawn/i.test(x)) || '';
+  const qa = [
+    ['Is it finished?', 'Not yet. These are the first public pre-releases, made for testing, and reports are what they\'re for. ' + (xhTodo ? 'For xihdui: ' + inline(xhTodo.charAt(0).toLowerCase() + xhTodo.slice(1)) + ' ' : '') + '<a href="#mod-xihdui">Not everything is HD yet</a> lists what\'s still the game\'s, and <a href="#bugs">Report a bug</a> says how to report what you find.'],
+    ['Is this allowed?', inline(await riskText())],
+    ['Does it change my game files?', inline(common('Nothing on disk changed'))],
+    ['Ashita or Windower?', `All seven work on Ashita v4. All but ${ashitaOnly.join(', ') || 'none'} also work on Windower 4. <a href="#install">Install</a> builds the load lines for either.`],
+    ['Does it download or install anything by itself?', inline(common('Update checks'))],
+    // before it happens: the addons whose Troubleshooting has an antivirus entry are the ones that load a DLL
+    ['Will my antivirus complain?', av.length ? `It might. ${av.map(x => `<b>${esc(x.m)}</b>`).join(', ')} each load a DLL, and some antivirus programs hold back or remove a DLL they haven't seen before. If an addon says its DLL is missing, or that Windows wouldn't load it, restore the file and add an exception for its <code>addons</code> folder. Each addon's exact message is in <a href="#trouble">Troubleshooting</a>.` : ''],
+    ['Which graphics setups work?', inline(common('Graphics setups')) + ' Details: <a href="#compat">Works with</a>.'],
+    ['Linux, Steam Deck or Mac?', linux.map(x => `<b>${esc(x.m)}</b>: ${inline(x.hit)}`).join('<br>')],
+    ['How do I uninstall one?', 'Each addon\'s README has an Uninstall section: ' + MODS.map(m => `<a href="#docs/${m}/README.md">${m}</a>`).join(', ') + '.' +
+      (closeFirst.length ? ` For ${closeFirst.map(m => `<b>${m}</b>`).join(', ')}, close the game before deleting the folder, as each one's Uninstall says: a DLL stays in use until the game closes.` : '')],
+    ['Something went wrong. What do I send?', 'Its <code>report</code> command\'s output: see <a href="#bugs">Report a bug</a>.'],
+  ].filter(([, a]) => a && a.trim());
+  return [win('FAQ', ...qa.map(([q, a]) => h('div', { class: 'qa' }, h('h3', { class: 'menu-type' }, q), h('div', { class: 'md', html: DOMPurify.sanitize(a) }))),
+    note('Every answer is read from the repos: the org README\'s "What they have in common" and terms line, the addons table, and each README\'s Requirements.'))];
+};
+/* ---------- Help: its own front page, like Docs' (the menu's Help, before its three pages) ---------- */
+PAGES.help = async () => {
+  const cards = [['#trouble', 'trouble', 'Troubleshooting', 'Something looks wrong, or nothing happens: every known problem and its fix'],
+    ['#faq', 'help', 'FAQ', 'Short answers to what people ask most: is it allowed, which loader, what it changes'],
+    ['#bugs', 'bugs', 'Report a bug', 'Each addon\'s report command and its bug form on GitHub'],
+    ['#credits', 'credits', 'Credits and licences', 'Who made what, and under which licence']];
+  const head = win(null, h('div', { class: 'modhead' }, h('img', { src: navIcon('help'), alt: '' }), h('div', { style: 'min-width:0;flex:1' }, h('h1', { class: 'menu-type' }, 'Help'),
+    h('p', {}, 'Stuck, or wondering about something? Start with the two checks below, then pick what you need.'))));
+  const first = h('ol', { class: 'firstchecks' },
+    h('li', {}, h('b', {}, 'The folder. '), 'Each addon must be in ', h('code', {}, 'addons\\<name>'), ', not ', h('code', {}, 'addons\\<name>-main'), ' or one folder deeper. The ', h('code', {}, '-main'), ' folder comes from GitHub\'s green Code button; take the zip from Releases instead.'),
+    h('li', {}, h('b', {}, 'Is it running? '), 'Each addon\'s "Check it works" line says what to type and what you should see. ', h('a', { href: '#install' }, 'Install'), ' lists them all, in step 3.'));
+  return [head,
+    win('First, two checks', first),
+    win('Help pages', h('div', { class: 'jump two' }, cards.map(([href, ic, t, s]) => h('a', { href }, h('img', { src: navIcon(ic), alt: '' }), h('span', {}, h('b', {}, t), s)))))];
+};
+
+/* ---------- Credits and licences ---------- */
+PAGES.credits = async () => {
+  const xa = await file('xihdui', 'ASSETS.md');
+  const ai = sections(xa.text)['How AI was used'] || '';
+  const per = await Promise.all(MODS.map(async m => ({ m, md: sections((await file(m, 'README.md')).text)['Credits and licence'] || '' })));
+  return [win('Credits and licences', h('p', {}, 'Who made what, and under which licence. Each addon\'s own credits come first, then the site\'s.'),
+      ...per.filter(x => x.md.trim()).map(x => h('section', { class: 'cmdgroup' }, h('h3', { class: 'menu-type' }, h('img', { src: icon(x.m), alt: '' }), x.m), render(x.md, x.m)))),
+    ai.trim() ? win('How AI was used (xihdui)', render(ai, 'xihdui'), srcChip(xa.from, 'xihdui/ASSETS.md, "How AI was used"')) : null,
+    win('This site', h('ul', {},
+      h('li', {}, 'Titles in TeX Gyre Heros Bold Italic, by GUST (GUST Font License).'),
+      h('li', {}, 'Text in Source Sans 3, by Adobe, and code in JetBrains Mono, by the JetBrains Mono Project Authors (both SIL Open Font License 1.1). All three fonts are served with the site; their licences are in its fonts folder.'),
+      h('li', {}, 'Markdown read with marked (MIT) and cleaned with DOMPurify (Apache 2.0 or MPL 2.0).'),
+      h('li', {}, 'Keyboard key pictures from Kenney\'s Input Prompts (CC0).'),
+      h('li', {}, 'Every other picture is xihdui\'s own: its drawings and its built textures. No picture of the game\'s own and none of another artist\'s is hosted here; other mods are linked, not shown.')))].filter(Boolean);
+};
+
+/* ---------- Review notes (for the maintainer) ---------- */
+PAGES.notes = async () => {
+  const test = h('div', { class: 'btnrow' }, h('button', { type: 'button', class: 'pill small menu-type', onclick: async (e) => {
+    const out = e.target.parentNode.querySelector('span');
+    try { const r = await fetch(`https://raw.githubusercontent.com/${ORG}/ximap/main/README.md`); out.textContent = r.ok ? 'Fetched ximap\'s README live.' : `GitHub answered ${r.status}.`; }
+    catch (err) { out.textContent = 'Blocked here, as expected: this preview frame allows no outside fetch. On the hosted site the same call works.'; }
+  } }, 'Try a live fetch'), h('span', { class: 'small muted' }));
+  return [win('Review notes', h('div', { class: 'md notes-page', html: `
+<p>A wireframe of the flow and the features for the xirefined site, to review. Every page is clickable. Dashed amber boxes are notes for review; the switch at the top hides them.</p>
+<h2>How it gets its content</h2>
+<ul>
+<li>Nothing about the addons is written into the site. Each page reads the repos' main branches: READMEs, CHANGELOGs, <code>xihdui/docs/commands.md</code> (the guided setup) and <code>xihdui/ASSETS.md</code> (the comparison list), through raw.githubusercontent.com, plus the GitHub API for the newest commit and releases.</li>
+<li>This preview can't fetch from GitHub (the artifact frame blocks outside requests), so it reads <code>snapshot.json</code>: the same files, from main and each repo's latest release tag (the date is in the review bar), and each spot says so. On the hosted site the same code fetches live.</li>
+<li>All seven addon repos are public on the org, so every link and live fetch works on the hosted site.</li>
+</ul>
+<h2>Writing (from looking at other mod sites)</h2>
+<ul>
+<li>The sites that read well (SMAPI, Windower, ReShade, DXVK, the Widescreen Fixes Pack, RenoDX, OpenMW) open with one plain sentence saying what the thing is, then the download. Versions, dates, licences and limits do the persuading; none of them has testimonials or benefit slogans.</li>
+<li>The site's own copy now follows that: the home page says what the seven are and what each fixes, and each addon page puts the licence, the "changes nothing on disk" promise and the update check next to its Download button.</li>
+<li>Caption every comparison with facts: the zone, the resolution, the UI scale, the version, and what to look at. A comparison with no caption reads as a claim.</li>
+<li>Worth doing in the repos, later: changelogs split "For players" and "For tinkerers" (SMAPI does this), one past-tense line each; and on Works with, when each addon was last checked, and on what (retail or a test server).</li>
+<li>Words to keep out: seamless, elevate, enhance, immersive, robust, experience (as a noun), "not just X but Y", three-word rhythms, and endings like "whether you're a veteran or a new adventurer".</li>
+</ul>
+<h2>Decided</h2>
+<ol>
+<li><b>Where it lives:</b> GitHub Pages, served from a custom domain. The domain is what visitors and links see, so the site can move to another static host later (Cloudflare Pages, say, if it ever needs a small server function) without breaking a link. Nothing in the page depends on the address: one line names the domain (<code>SITE_HOST</code>).</li>
+<li><b>Pictures:</b> all in one site repo, <code>xirefined/site</code>, next to the page itself, in <code>media/</code> with one <code>media.json</code> listing each picture (file, caption, addon, loader, resolution, date). The addon repos stay code only, so their clones and release zips don't grow with pictures; the text (READMEs, CHANGELOGs, commands.md, ASSETS.md) still comes from each addon's main.
+  <ul>
+  <li><code>media/showcase/</code>: whole-screen shots for the home page and each addon's Screenshots tab.</li>
+  <li><code>media/compare/&lt;piece&gt;/off.png</code> and <code>on.png</code>: the same spot captured with xihdui off and on, cropped from a screenshot. Screenshots only, never the game's texture files.</li>
+  <li><code>media/setup/&lt;setting&gt;-&lt;value&gt;.png</code>: one per choice that changes something visible. A missing one falls back to the sketch, so they can be added a few at a time.</li>
+  </ul></li>
+<li><b>Guided setup result:</b> the whole <code>xihdui.cfg</code>, every setting in xihdui's order, replacing the player's file. The commands-to-type option is gone.</li>
+<li><b>Theme:</b> dark only, like the game's windows.</li>
+</ol>
+<h2>Open questions</h2>
+<ol>
+<li><b>The domain's name:</b> which one to buy.</li>
+<li><b>Square Enix preset:</b> the page copies <code>core.preset_sqex</code> from xh_core.lua. Could <code>gen_commands.lua</code> add it to commands.md, so the site reads it?</li>
+<li><b>Compatibility table:</b> kept by hand here. A <code>compat.json</code> in the site repo that the page reads, and the READMEs link to?</li>
+<li><b>Icons for each addon:</b> each addon now has a round menu button lettered with its short name (xh, xm, xr, xp, xw, xk), like the logo's XI, so the logo itself appears only as the site's brand. imguiscale has no short command, so its button says ig for now: keep, or another two letters? The switch in the review bar shows the drawings instead (ximap the globe, xirange the gold flag, xiperf the star, xiwide the dots, imguiscale the i, xikeys the ?), for comparing; only ximap's globe really matches its addon.</li>
+<li><b>Fonts:</b> titles use TeX Gyre Heros Bold Italic, the free font xihdui ships for the menu labels (GUST licence), as the web stand-in for Nimbus Sans L Bold Italic. Fine, or host Nimbus Sans L itself?</li>
+</ol>
+<h2>What a hosted version needs</h2>
+<ul>
+<li>The repo <code>xirefined/site</code>, published with GitHub Pages, and the custom domain's DNS pointed at it (a <code>CNAME</code> file in the repo, and HTTPS turned on in its Pages settings).</li>
+<li>In it: this one page, its CSS, the suite's own art (logo, button pill, drawings) and <code>media/</code>. No addon text: it all comes from the addon repos.</li>
+<li>Caching: the GitHub API allows 60 unauthenticated requests an hour per visitor. Read raw files (not rate-limited like the API), and the commit and release data once per visit, kept in the browser for an hour. Or a GitHub Action in the site repo that builds one <code>site-data.json</code> on a schedule and on each release, which the page reads first.</li>
+<li>Markdown rendered with marked and cleaned with DOMPurify (both from cdnjs), relative links pointed at GitHub.</li>
+<li>The download of xihdui.cfg as a plain file (no rename needed there).</li>
+<li>Later, optional: an RSS feed and a Discord post for new releases; the "check my folder" helper; a page per release with its zips and SHA256 sums from the release.</li>
+</ul>
+<h2>Made for this wireframe only</h2>
+<ul>
+<li>The before/after sketches in the setup (drawn in the page) stand in for screenshots. The comparison stand-ins are xihdui's own drawings, shrunk for the "game" side; no game texture is in the page.</li>
+<li>Answers in the setup are kept in the page only.</li>
+</ul>` }), h('h3', { class: 'menu-type' }, 'Check the live path'), test)];
+};
+
+/* ---------- start ---------- */
+(async () => {
+  try {                                         // the menu font, read as bytes (works whatever the frame's font rules)
+    const buf = await (await fetch('fonts/texgyreheros-bolditalic.otf')).arrayBuffer();
+    const ff = new FontFace('XI Menu', buf, { weight: '700', style: 'italic' }); await ff.load(); document.fonts.add(ff);
+  } catch (e) { /* the fallback stack */ }
+})();
+const ct = $('#clean-toggle');
+try { if (localStorage.getItem('wf-clean') === '1') { ct.checked = true; document.body.classList.add('clean'); } } catch (e) {}
+ct.addEventListener('change', () => { document.body.classList.toggle('clean', ct.checked); try { localStorage.setItem('wf-clean', ct.checked ? '1' : '0'); } catch (e) {} });
+/* an outside link's icon never wraps alone: its last word and the icon go in one piece that doesn't break */
+function tieLinkOut(a) {
+  if (a.dataset.lo) return; a.dataset.lo = '1';
+  const cs = getComputedStyle(a);
+  if (/flex|grid/.test(cs.display) || cs.whiteSpace === 'nowrap') return;       // pills and one-line links: as they are
+  const w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT); let last = null;
+  while (w.nextNode()) if (w.currentNode.nodeValue.trim()) last = w.currentNode;
+  const tail = document.createElement('span'); tail.className = 'lo-tail';
+  if (last) {
+    const s = last.nodeValue.replace(/\s+$/, ''), i = Math.max(s.lastIndexOf(' '), s.lastIndexOf(' ')) + 1;
+    tail.textContent = s.slice(i); last.nodeValue = s.slice(0, i);
+    last.parentNode.insertBefore(tail, last.nextSibling);
+  } else a.appendChild(tail);
+  // a space after the link: the icon keeps a little room before the next word or bracket (a stop or comma stays close)
+  const nx = a.nextSibling;
+  if (nx && nx.nodeType === 3 && /^\s/.test(nx.nodeValue)) tail.classList.add('sp');
+  a.classList.add('lo');
+}
+const tieAll = root => root.querySelectorAll?.('a[target="_blank"]:not([data-lo])').forEach(tieLinkOut);
+new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(n => {
+  if (n.nodeType !== 1) return; if (n.matches('a[target="_blank"]')) tieLinkOut(n); tieAll(n); }); })
+  .observe(document.body, { childList: true, subtree: true });
+tieAll(document);
+addEventListener('hashchange', route);
+route();
+(async () => {
+  try { COMMENTS = await window.claude?.use?.('comments'); } catch (e) { COMMENTS = null; }
+  if (COMMENTS) { document.body.classList.add('can-comment'); const t = $('#cmt-hint'); if (t) t.hidden = false; }
+})();
+</script>
