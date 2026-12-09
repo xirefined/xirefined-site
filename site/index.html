@@ -878,18 +878,26 @@ const SHOTS = {
       a0: 'Screenshot of Bastok Markets without xiwide: the square and the people in it are about 5% too wide', a1: 'Screenshot of Bastok Markets with xiwide: the same view at its right width, a little more showing at each side' },
   ],
   imguiscale: [
-    { t: 'Addon windows at a high resolution', d: 'Ashita\'s and an addon\'s windows, tiny and then scaled, at 1440p or 4K.', pair: 1 },
+    // the maintainer's own shots (imguiscale's docs/images): xihdui's settings window, a 1:1 crop of the same place
+    // without and with imguiscale; the alt texts and the caption are the README's
+    { t: 'A settings window', d: 'xihdui\'s settings window, without imguiscale and with it at 1.25. On a 2560x1440 screen with Windows\' display scale at 125%, which is the size imguiscale starts at.', pair: 1, cap: 1,
+      off: 'media/showcase/imguiscale-settings-off.jpg', on: 'media/showcase/imguiscale-settings-on.jpg', ar: '820 / 780',
+      l0: 'Without imguiscale', l1: 'With imguiscale at 1.25',
+      a0: 'Screenshot of xihdui\'s settings window without imguiscale: small text, tightly spaced', a1: 'Screenshot of the same window with imguiscale at 1.25: text and spacing a quarter bigger' },
+    // a short clip (820x780 like the pair, the same framing, 14 s, no sound): the README only links it, since GitHub won't play a video inline
+    { t: 'The size changing as you play', d: 'The slider moves from 1.25 down to 0.72, up to 2.5, and back to 1.20. The window keeps its layout at every size.', overview: 1,
+      video: 'media/showcase/imguiscale-live.mp4', ar: '820 / 780', a0: 'The same window as the size slider moves: from 1.25 down to 0.72, up to 2.5, and back to 1.20, the text and spacing growing and shrinking together' },
   ],
   xikeys: [],                                  // xikeys draws nothing of its own: nothing to show in a picture
 };
 /* a real off-and-on pair: the two pictures on one stage, slide (drag the divider, or the arrow keys) or fade (a slider) */
 function shotPair(m, x, named, short) {          // short: the title alone under it (the page says the rest)
   let cut = 50, op = 0.5, mode = 'slide';
-  const st = h('div', { class: 'stage shotpair', style: '--cut:50%;--op:.5', role: 'slider', tabindex: '0', 'aria-label': `Divider between ${m} off and on`,
+  const st = h('div', { class: 'stage shotpair', style: '--cut:50%;--op:.5' + (x.ar ? `;aspect-ratio:${x.ar};max-width:${x.ar.split('/')[0].trim()}px` : ''), role: 'slider', tabindex: '0', 'aria-label': `Divider between ${m} off and on`,
     'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '50', 'aria-valuetext': 'half and half' },
     h('div', { class: 'layer' }, h('img', { src: x.off, alt: x.a0 || `${x.t}, ${m} off`, loading: 'lazy', decoding: 'async' })),
     h('div', { class: 'layer top' }, h('img', { src: x.on, alt: x.a1 || `${x.t}, ${m} on`, loading: 'lazy', decoding: 'async' })),
-    h('div', { class: 'handle' }), h('span', { class: 'tag l' }, m + ' off'), h('span', { class: 'tag r' }, m + ' on'));
+    h('div', { class: 'handle' }), h('span', { class: 'tag l' }, x.l0 || m + ' off'), h('span', { class: 'tag r' }, x.l1 || m + ' on'));
   const set = (v) => { cut = Math.max(0, Math.min(100, v)); st.style.setProperty('--cut', cut + '%'); st.setAttribute('aria-valuenow', String(Math.round(cut))); st.setAttribute('aria-valuetext', `${Math.round(cut)}% ${m} off`); };
   const at = (e) => { const b = st.getBoundingClientRect(); set((e.clientX - b.left) / b.width * 100); };
   st.addEventListener('pointerdown', (e) => { if (mode !== 'slide') return; st.setPointerCapture(e.pointerId); at(e); });
@@ -909,7 +917,16 @@ function shotPair(m, x, named, short) {          // short: the title alone under
     h('div', { class: 'btnrow shotctl' }, seg, fadeRow),
     h('figcaption', {}, h('b', {}, (named ? m + ': ' : '') + x.t), short ? null : ' ' + x.d));
 }
-const shotCard = (m, x, n, named) => x.off && x.on ? shotPair(m, x, named) : h('div', { class: 'shot planned' + (x.top ? ' top' : '') },
+/* a real clip: muted and looping, with the player's controls; it plays by itself unless the viewer asks for less motion */
+function shotClip(m, x, named) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const v = h('video', { src: x.video, muted: true, loop: true, controls: true, playsinline: true, preload: 'metadata', 'aria-label': x.a0 || x.t,
+    style: `width:100%;display:block;aspect-ratio:${x.ar || '16 / 9'};background:#000` });
+  v.muted = true; if (!still) v.autoplay = true;
+  return h('figure', { class: 'shot real' + (x.top ? ' top' : '') }, h('div', { style: `max-width:${(x.ar || '960').split('/')[0].trim()}px;margin:0 auto` }, v),
+    h('figcaption', { style: 'margin-top:10px' }, h('b', {}, (named ? m + ': ' : '') + x.t), ' ' + x.d));
+}
+const shotCard = (m, x, n, named) => x.video ? shotClip(m, x, named) : x.off && x.on ? shotPair(m, x, named) : h('div', { class: 'shot planned' + (x.top ? ' top' : '') },
   h('div', {}, h('div', { class: 'shot-n' }, (named ? m : n) + (x.pair ? ' · ' + (x.pl || 'off and on') : '') + (x.clip ? ' · clip' : '')), h('b', {}, x.t), h('p', {}, x.d), h('code', {}, x.clip ? `media/showcase/${m}-${n}.webm` : x.pair ? (x.pl ? `media/showcase/${m}-${n}-a.png, -b.png` : `media/showcase/${m}-${n}-off.png, -on.png`) : `media/showcase/${m}-${n}.png`)));
 const icon = (m) => `art/nav/${m}.png`;
 function toast(t) { const el = h('div', { class: 'toast', role: 'status' }, t); document.body.append(el); setTimeout(() => el.remove(), Math.max(1800, t.length * 55)); }
@@ -1016,7 +1033,9 @@ async function modInfo(m) {
   // without the README's own before-and-after pictures (a table with images in it, header row and all, its one-line
   // caption, a <details> of more): the site shows those pairs itself, with the slide and fade (SHOTS)
   const intro0 = s._intro.replace(/^# .*$/m, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<details>[\s\S]*?<\/details>/g, '')
-    .replace(/(^|\n)(\|[^\n]*(?:\n\|[^\n]*)*)(\n\s*\n[^\n|<]{1,80}\.(?=\n\s*\n|$))?/g, (all, a, t) => /!\[/.test(t) ? a : all);
+    .replace(/(^|\n)(\|[^\n]*(?:\n\|[^\n]*)*)(\n\s*\n[^\n|<]{1,80}\.(?=\n\s*\n|$))?/g, (all, a, t) => /!\[/.test(t) ? a : all)
+    // and a picture standing alone (imguiscale's animated WebP of the clip: the site plays the MP4 itself)
+    .replace(/(^|\n)!\[[^\]]*\]\([^)]*\)[ \t]*(?=\n|$)/g, '$1');
   const paras = intro0.trim().split(/\n\s*\n/).map(p => p.replace(/\n\s*/g, ' ').trim()).filter(Boolean);
   const tagline = paras[0] || '';
   const hasFacts = /·/.test(paras[1] || '');
@@ -1238,12 +1257,12 @@ function tabBody(i, m, ashitaOnly, redraw) {
   const sec = (name) => s[name] ?? '';
   if (modTab === 'overview') {
     const pic = (SHOTS[m] || []).find(x => x.off && x.on);       // the addon's first real off-and-on pair, as its README opens with
-    if (pic) out.append(h('div', { class: 'shots' }, shotPair(m, pic, false, true)));
+    if (pic) out.append(h('div', { class: 'shots' }, shotPair(m, pic, false, !pic.cap)));   // cap: its caption says what the opening doesn't
     if (i.about) out.append(render(i.about, m));
     // any further pair marked for the overview (xiwide's world: a smaller change than the creator's, so its caption
     // says what to look at), after the text that explains it; not on the home page
-    const more = (SHOTS[m] || []).filter(x => x.off && x.on && x.overview && x !== pic);
-    if (more.length) out.append(h('div', { class: 'shots' }, more.map(x => shotPair(m, x))));
+    const more = (SHOTS[m] || []).filter(x => (x.video || (x.off && x.on)) && x.overview && x !== pic);
+    if (more.length) out.append(h('div', { class: 'shots' }, more.map(x => shotCard(m, x))));
     out.append(render(sec('What you get'), m));
     if (sec('Not everything is HD yet')) out.append(h('h3', { class: 'menu-type' }, 'Not everything is HD yet'), render(sec('Not everything is HD yet'), m));
     // what an addon needs, without "Linux and Wine: untested", which is a test status, not a need: it is shown with
