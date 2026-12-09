@@ -352,6 +352,13 @@ th { font-weight: 600; color: var(--muted); border-bottom-color: var(--silver-di
 .shot.planned b { display: block; color: var(--ink); font-size: 14.5px; margin: 2px 0 4px }
 .shot.planned p { margin: 0 0 8px; line-height: 1.4 }
 .shot-n { color: var(--gold); font-size: 12px; font-weight: 600 }
+/* a real off-and-on pair: the whole row, the two pictures on one 16:9 stage */
+.shot.real { grid-column: 1 / -1; aspect-ratio: auto; border: 0; display: block; text-align: left; margin: 0 }
+.shot.real img { width: 100%; height: 100%; opacity: 1; object-fit: cover; display: block }
+.stage.shotpair { aspect-ratio: 16 / 9; max-width: 960px; background: #000 }
+.stage.shotpair .layer img { width: 100%; height: 100% }
+.shot.real .shotctl { justify-content: center; margin: 10px 0 4px } .shot.real .shotctl .ctrl { margin: 0 }
+.shot.real figcaption { max-width: 960px; margin: 0 auto; font-size: 14px; line-height: 1.45; color: var(--muted) } .shot.real figcaption b { color: var(--ink) }
 
 /* comparison viewer */
 .cmp-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px }
@@ -858,16 +865,51 @@ const SHOTS = {
     { t: 'The settings window (Ashita)', d: '/xp with its live frame-rate readout. Ashita only: on Windower, //xp takes commands.' },
   ],
   xiwide: [
-    { t: 'The character creator', d: 'The same model, xiwide off and on: the scene is drawn for 4:3, so on a widescreen the model is a third too wide.', pair: 1, top: 1 },
-    { t: 'The character select screen', d: 'The same characters, off and on.', pair: 1 },
-    { t: 'Something round in the world', d: 'A round fountain, the moon or a circular floor pattern, seen head-on: in the world the stretch is about 5%, which a face hides. Or a character with both halves cropped the same, side by side.', pair: 1 },
+    // the maintainer's own shots (xiwide's docs/images, 1280 x 720): each pair the same camera and moment, so the slide
+    // and fade line up; the alt texts are the README's
+    { t: 'Character creator', d: 'The creator is drawn for a 4:3 screen, so on a 16:9 screen everything in it is a third too wide. With xiwide the Mithra is her right width, and more of the hills shows at the sides.', pair: 1, top: 1,
+      off: 'media/showcase/xiwide-creator-off.jpg', on: 'media/showcase/xiwide-creator-on.jpg',
+      a0: 'Screenshot of the character creator without xiwide: the Mithra and the hills are a third too wide', a1: 'Screenshot of the character creator with xiwide: the Mithra at her right width, with more of the hills showing at the sides' },
+    { t: 'Character select', d: 'The character select screen follows the screen\'s shape, but not exactly: on a 16:9 screen it is about 5% too wide. With xiwide the character is her right width.', pair: 1,
+      off: 'media/showcase/xiwide-select-off.jpg', on: 'media/showcase/xiwide-select-on.jpg',
+      a0: 'Screenshot of the character select screen without xiwide: the character and the mountains are about 5% too wide', a1: 'Screenshot of the character select screen with xiwide: the character at her right width' },
+    { t: 'The world', d: 'Bastok Markets. The world follows the screen\'s shape but not exactly either, so it is about 5% too wide too. With xiwide the square is its right width, and a little more shows at each side.', pair: 1, overview: 1,
+      off: 'media/showcase/xiwide-world-off.jpg', on: 'media/showcase/xiwide-world-on.jpg',
+      a0: 'Screenshot of Bastok Markets without xiwide: the square and the people in it are about 5% too wide', a1: 'Screenshot of Bastok Markets with xiwide: the same view at its right width, a little more showing at each side' },
   ],
   imguiscale: [
     { t: 'Addon windows at a high resolution', d: 'Ashita\'s and an addon\'s windows, tiny and then scaled, at 1440p or 4K.', pair: 1 },
   ],
   xikeys: [],                                  // xikeys draws nothing of its own: nothing to show in a picture
 };
-const shotCard = (m, x, n, named) => h('div', { class: 'shot planned' + (x.top ? ' top' : '') },
+/* a real off-and-on pair: the two pictures on one stage, slide (drag the divider, or the arrow keys) or fade (a slider) */
+function shotPair(m, x, named, short) {          // short: the title alone under it (the page says the rest)
+  let cut = 50, op = 0.5, mode = 'slide';
+  const st = h('div', { class: 'stage shotpair', style: '--cut:50%;--op:.5', role: 'slider', tabindex: '0', 'aria-label': `Divider between ${m} off and on`,
+    'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '50', 'aria-valuetext': 'half and half' },
+    h('div', { class: 'layer' }, h('img', { src: x.off, alt: x.a0 || `${x.t}, ${m} off`, loading: 'lazy', decoding: 'async' })),
+    h('div', { class: 'layer top' }, h('img', { src: x.on, alt: x.a1 || `${x.t}, ${m} on`, loading: 'lazy', decoding: 'async' })),
+    h('div', { class: 'handle' }), h('span', { class: 'tag l' }, m + ' off'), h('span', { class: 'tag r' }, m + ' on'));
+  const set = (v) => { cut = Math.max(0, Math.min(100, v)); st.style.setProperty('--cut', cut + '%'); st.setAttribute('aria-valuenow', String(Math.round(cut))); st.setAttribute('aria-valuetext', `${Math.round(cut)}% ${m} off`); };
+  const at = (e) => { const b = st.getBoundingClientRect(); set((e.clientX - b.left) / b.width * 100); };
+  st.addEventListener('pointerdown', (e) => { if (mode !== 'slide') return; st.setPointerCapture(e.pointerId); at(e); });
+  st.addEventListener('pointermove', (e) => { if (st.hasPointerCapture(e.pointerId)) at(e); });
+  st.addEventListener('keydown', (e) => { if (mode !== 'slide') return; const k = { ArrowLeft: -5, ArrowRight: 5, PageDown: -20, PageUp: 20 }[e.key]; if (k) { set(cut + k); e.preventDefault(); } });
+  const rg = h('input', { type: 'range', min: 0, max: 1, step: 0.01, value: op, 'aria-label': `Fade from ${m} off to on`, oninput: (e) => { op = +e.target.value; st.style.setProperty('--op', op); } });
+  const fadeRow = h('div', { class: 'ctrl', hidden: true }, h('span', { class: 'small muted' }, 'off'), rg, h('span', { class: 'small muted' }, 'on'));
+  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'View' });
+  const draw = () => {
+    st.classList.toggle('fade', mode === 'fade'); fadeRow.hidden = mode !== 'fade';
+    st.setAttribute('role', mode === 'slide' ? 'slider' : 'img');
+    seg.querySelectorAll('button').forEach(b => { const on = b.dataset.mode === mode; b.className = on ? 'on' : ''; b.setAttribute('aria-pressed', String(on)); });
+  };
+  for (const [id, l] of [['slide', 'Slide'], ['fade', 'Fade']]) seg.append(h('button', { type: 'button', 'data-mode': id, onclick: () => { mode = id; draw(); } }, l));
+  draw();
+  return h('figure', { class: 'shot real' + (x.top ? ' top' : '') }, st,
+    h('div', { class: 'btnrow shotctl' }, seg, fadeRow),
+    h('figcaption', {}, h('b', {}, (named ? m + ': ' : '') + x.t), short ? null : ' ' + x.d));
+}
+const shotCard = (m, x, n, named) => x.off && x.on ? shotPair(m, x, named) : h('div', { class: 'shot planned' + (x.top ? ' top' : '') },
   h('div', {}, h('div', { class: 'shot-n' }, (named ? m : n) + (x.pair ? ' · ' + (x.pl || 'off and on') : '') + (x.clip ? ' · clip' : '')), h('b', {}, x.t), h('p', {}, x.d), h('code', {}, x.clip ? `media/showcase/${m}-${n}.webm` : x.pair ? (x.pl ? `media/showcase/${m}-${n}-a.png, -b.png` : `media/showcase/${m}-${n}-off.png, -on.png`) : `media/showcase/${m}-${n}.png`)));
 const icon = (m) => `art/nav/${m}.png`;
 function toast(t) { const el = h('div', { class: 'toast', role: 'status' }, t); document.body.append(el); setTimeout(() => el.remove(), Math.max(1800, t.length * 55)); }
@@ -971,7 +1013,11 @@ async function modInfo(m) {
   const s = sections(readme.text);
   // the README's opening: its one sentence, then its facts line ("Ashita v4 and Windower 4 · pre-release · MIT · ..."),
   // then any paragraph that explains more (xiwide's)
-  const paras = s._intro.replace(/^# .*$/m, '').replace(/<!--[\s\S]*?-->/g, '').trim().split(/\n\s*\n/).map(p => p.replace(/\n\s*/g, ' ').trim()).filter(Boolean);
+  // without the README's own before-and-after pictures (a table with images in it, header row and all, its one-line
+  // caption, a <details> of more): the site shows those pairs itself, with the slide and fade (SHOTS)
+  const intro0 = s._intro.replace(/^# .*$/m, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<details>[\s\S]*?<\/details>/g, '')
+    .replace(/(^|\n)(\|[^\n]*(?:\n\|[^\n]*)*)(\n\s*\n[^\n|<]{1,80}\.(?=\n\s*\n|$))?/g, (all, a, t) => /!\[/.test(t) ? a : all);
+  const paras = intro0.trim().split(/\n\s*\n/).map(p => p.replace(/\n\s*/g, ' ').trim()).filter(Boolean);
   const tagline = paras[0] || '';
   const hasFacts = /·/.test(paras[1] || '');
   const facts = hasFacts ? paras[1].split(/\s*·\s*/) : [];
@@ -1189,7 +1235,13 @@ function tabBody(i, m, ashitaOnly, redraw) {
   const s = i.s, out = h('div', { class: 'stack' });
   const sec = (name) => s[name] ?? '';
   if (modTab === 'overview') {
+    const pic = (SHOTS[m] || []).find(x => x.off && x.on);       // the addon's first real off-and-on pair, as its README opens with
+    if (pic) out.append(h('div', { class: 'shots' }, shotPair(m, pic, false, true)));
     if (i.about) out.append(render(i.about, m));
+    // any further pair marked for the overview (xiwide's world: a smaller change than the creator's, so its caption
+    // says what to look at), after the text that explains it; not on the home page
+    const more = (SHOTS[m] || []).filter(x => x.off && x.on && x.overview && x !== pic);
+    if (more.length) out.append(h('div', { class: 'shots' }, more.map(x => shotPair(m, x))));
     out.append(render(sec('What you get'), m));
     if (sec('Not everything is HD yet')) out.append(h('h3', { class: 'menu-type' }, 'Not everything is HD yet'), render(sec('Not everything is HD yet'), m));
     // what an addon needs, without "Linux and Wine: untested", which is a test status, not a need: it is shown with
@@ -1228,9 +1280,9 @@ function tabBody(i, m, ashitaOnly, redraw) {
     out.append(srcChip(i.readme.from, `${m}/README.md, "Commands"`));
     if (loader === 'windower') out.append(note('In Windower view, commands are shown with <code>//</code>. The README\'s own Windower notes still apply (some commands are Ashita only).'));
   } else if (modTab === 'shots') {
-    if (!(SHOTS[m] || []).length) { out.append(h('p', {}, ` draws nothing of its own: it changes what a key does, so a picture shows only the game. Its README says what it does.`)); } else
+    if (!(SHOTS[m] || []).length) { out.append(h('p', {}, `${m} draws nothing of its own: it changes what a key does, so a picture shows only the game. Its README says what it does.`)); } else
     out.append(h('div', { class: 'shots' }, (SHOTS[m] || []).map((x, k) => shotCard(m, x, k + 1))));
-    out.append(note(`Listed in the site repo's <code>media.json</code> (file, caption, addon, loader, resolution), the pictures in <code>media/showcase/</code>. Each card here is a suggested shot, most valuable first; an "off and on" pair also gets the slide and fade views. Click a shot on the hosted site: a full-size view with its caption.`));
+    out.append(note(`Listed in the site repo's <code>media.json</code> (file, caption, addon, loader, resolution), the pictures in <code>media/showcase/</code>. A pair with its pictures shows them with the slide and fade; a dashed card is a suggested shot not taken yet, most valuable first.`));
   } else if (modTab === 'changes') {
     const entries = changelogEntries(i.cl.text);
     // what main has that no release has yet: its changes/ files, players' items only (filled in once they are read)
@@ -1734,7 +1786,10 @@ PAGES.compat = async () => {
     h('tbody', {}, others.map(([a, m, w]) => h('tr', {}, h('td', {}, a), h('td', {}, h('a', { href: '#mod-' + m }, m)), h('td', {}, w)))));
   // the builds tested together, and what each needs from the others: xihdui's docs/PROTOCOL.md, "Versions that work
   // together" (its table; its own notes for maintainers are left out)
-  const enClient = (await Promise.all(MODS.map(modInfo))).filter(i => /English game client/i.test(i.s['Requirements'] || '')).map(i => i.m);
+  const infos = await Promise.all(MODS.map(modInfo));
+  // xiwide's screen shapes: its README's own "It has been tested ..." paragraph, so the two can't drift apart
+  const xwTested = (infos.find(i => i.m === 'xiwide')?.about || '').split('\n\n').find(p => /^It has been tested/i.test(p)) || '';
+  const enClient = infos.filter(i => /English game client/i.test(i.s['Requirements'] || '')).map(i => i.m);
   const proto = await file('xihdui', 'docs/PROTOCOL.md');
   const vsec = Object.entries(sections(proto.text || '')).find(([k]) => /Versions that work together/i.test(k));
   // its first two columns (the mod, the build tested); what each needs from the others is for contributors, linked
@@ -1749,7 +1804,7 @@ PAGES.compat = async () => {
     win('Great with these', h('p', {}, 'Mods by other people that work well next to these. Their authors deserve the credit.'), shout,
       note('Hand-written for the wireframe; the hosted site reads a short <code>shoutouts.json</code> in the site repo (name, link, loaders, what it does, which addons it pairs with). Each card would link to the mod\'s own page.')),
     win('Loaders and graphics setups', h('div', { class: 'tbl' }, t),
-      h('p', { class: 'small muted' }, 'xiwide is measured on 16:9 screens. Other shapes (ultrawide, 16:10, 4:3) are untested: reports welcome.'),
+      xwTested ? h('p', { class: 'small muted' }, h('b', {}, 'xiwide\'s screen shapes. '), h('span', { html: inline(xwTested) }), ' Reports welcome.') : null,
       // the game client: the addons whose Requirements name it (the English one; the Japanese one isn't tested)
       enClient.length ? h('p', { class: 'small muted' }, `${enClient.join(' and ')}: the English game client. The Japanese client isn't tested.`) : null,
       note('Collected by hand from each README\'s Requirements for the wireframe. The hosted version should read one small <code>compat.json</code> in the site repo, which the READMEs link to, so the two can\'t drift apart.')),
