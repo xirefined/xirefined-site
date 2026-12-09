@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>xirefined Site Wireframe</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" href="fonts/sourcesans3-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -954,8 +955,12 @@ async function org() {
   const intro = s._intro.replace(/^# .*$/m, '').replace(/<!--[\s\S]*?-->/g, '').trim();
   const table = mdTable(s['The addons']).slice(1).map(r => ({ name: (/\[(\w+)\]/.exec(r[0]) || [])[1], what: r[1], ashita: r[2], windower: r[3] }));
   const versions = mdTable(s['Versions that work together']).slice(1).map(r => ({ name: r[0], version: r[1] }));
-  const load = (/```\n([\s\S]*?)```/.exec(s['Install'] || '') || [])[1]?.trim().split('\n').map(l => l.trim()) || [];
-  const winLine = (/On Windower, add ([\s\S]*?) to `Windower/.exec(s['Install'] || '') || [])[1] || '';
+  // the shared load block: one code block per loader, Ashita's ("/addon load ...") and Windower's ("lua load ...");
+  // an older README said Windower's in a sentence ("On Windower, add `lua load ...` to `Windower\scripts\...`")
+  const blocks = [...(s['Install'] || '').matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map(m => m[1].trim().split('\n').map(l => l.trim()));
+  const load = blocks.find(b => b.some(l => /addon load /.test(l))) || [];
+  const winBlock = blocks.find(b => b.some(l => /^lua load /.test(l)));
+  const winLine = winBlock ? winBlock.join('\n') : (/On Windower, add ([\s\S]*?) to `Windower/.exec(s['Install'] || '') || [])[1] || '';
   const winOrder = [...winLine.matchAll(/lua load (\w+)/g)].map(m => m[1]);
   const common = (s['What they have in common'] || '').split(/\n\n(?=[^-\s])/)[0].split('\n- ').slice(1).map(x => x.replace(/\n\s*/g, ' ').trim());
   const versionsIntro = (s['Versions that work together'] || '').split('\n|')[0].trim();
@@ -1986,12 +1991,22 @@ PAGES.trouble = async () => {
     const t = sections((await file(m, 'README.md')).text)['Troubleshooting'] || '';
     let cur = null;
     for (const line of t.split('\n')) {
+      // a README's Troubleshooting is a list ("- **What you see:** the fix") or a table (What you see | What to do),
+      // its report paragraph under it ("To report a problem, type ...")
+      const row = /^\|(.+)\|\s*$/.exec(line);
+      if (row) {
+        const [q, a] = row[1].split(/(?<!\\)\|/).map(c => c.trim());
+        if (q && a && !/^-+$/.test(q.replace(/:/g, '')) && !/^What you see$/i.test(q)) items.push({ m, q: q.replace(/^\*\*(.+)\*\*$/, '$1'), a });
+        cur = null; continue;
+      }
+      if (/^To report a problem\b/i.test(line)) { cur = { m, q: 'A problem to report', a: line }; items.push(cur); continue; }
+      if (cur && cur.q === 'A problem to report' && line.trim()) { cur.a += ' ' + line.trim(); continue; }
       if (/^- /.test(line)) { cur = { m, md: line.slice(2) }; items.push(cur); }
       else if (cur && /^\s+\S/.test(line)) cur.md += ' ' + line.trim();
       else if (!line.trim()) cur = null;
     }
   }
-  for (const it of items) { const b = /^\*\*(.+?)\*\*\s*:?\s*(.*)$/.exec(it.md); it.q = b ? b[1].replace(/:$/, '') : ''; it.a = b ? b[2] : it.md; }
+  for (const it of items) { if (it.md === undefined) continue; const b = /^\*\*(.+?)\*\*\s*:?\s*(.*)$/.exec(it.md); it.q = b ? b[1].replace(/:$/, '') : ''; it.a = b ? b[2] : it.md; }
   // xikeys' words about the + key show the key itself (its icon), not a bare "+"
   const keyed = (m, html) => m === 'xikeys' ? keyIcons(html, true) : html;
   /* the problems every addon lists in its own words (loading, the DLL, reporting, Wine, game updates) are one entry
@@ -2001,10 +2016,10 @@ PAGES.trouble = async () => {
     ['dll', /dll|could not start|won't load|would not load/i, 'The addon\'s DLL is missing or won\'t load'],
     ['update', /game update/i, 'After a game update'],
     ['wine', /^Linux\/Wine/i, 'Linux / Wine'],
-    ['report', /^A problem to report/i, 'A problem to report'],
+    ['report', /^(A problem to report|To report a problem)/i, 'A problem to report'],
   ];
   const esc$ = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const norm = (m, s) => s.replace(new RegExp(`/{1,2}${esc$(SHORT[m])}\\b`, 'g'), '/<cmd>').replace(new RegExp(esc$(m), 'g'), '<addon>');
+  const norm = (m, s) => (s.charAt(0).toLowerCase() + s.slice(1)).replace(new RegExp(`/{1,2}${esc$(SHORT[m])}\\b`, 'g'), '/<cmd>').replace(new RegExp(esc$(m), 'g'), '<addon>');
   for (const it of items) it.topic = (SHARED.find(([, re]) => re.test(it.q)) || [])[0] || null;
   const groups = SHARED.map(([id, , title]) => {
     const its = items.filter(x => x.topic === id); if (!its.length) return null;
@@ -2243,3 +2258,4 @@ route();
   if (COMMENTS) { document.body.classList.add('can-comment'); const t = $('#cmt-hint'); if (t) t.hidden = false; }
 })();
 </script>
+</body></html>
