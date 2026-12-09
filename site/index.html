@@ -1027,7 +1027,9 @@ async function modInfo(m) {
   const r = await release(m);
   const rel = r ? { version: r.tag.replace(/^v/, ''), date: r.date } : null;
   const unreleased = !!rel && (await pending(m)).length > 0;
-  return { m, readme, cl, head: hd, s, tagline, facts, about, risk: riskLine(s['Requirements']), rel, unreleased };
+  // what it has been tested on: the opening's own "It has been tested ..." paragraph (from the test records)
+  const tested = paras.find(p => /^It has been tested/i.test(p)) || '';
+  return { m, readme, cl, head: hd, s, tagline, facts, about, tested, risk: riskLine(s['Requirements']), rel, unreleased };
 }
 // the site says it in the READMEs' words, wherever it says it (Home, FAQ)
 async function riskText() { return (await modInfo('xihdui')).risk || (await org()).tos || ''; }
@@ -1135,7 +1137,7 @@ PAGES.home = async () => {
       h('a', { href }, h('img', { src: navIcon(href.slice(1)), alt: '' }), h('div', {}, h('b', {}, b), h('span', {}, s)))));
   const xhShow = win('A closer look at xihdui', h('p', { class: 'small', style: 'margin:0 0 12px' }, h('a', { href: '#mod-xihdui', class: 'menu-type' }, 'xihdui'),
     ', the largest of the seven, draws much of the game\'s text and interface again at your screen\'s resolution. Drag the divider: the game\'s own on the left, xihdui\'s on the right.'), heroCompare(), xhCards,
-    h('p', { class: 'small muted', style: 'margin:12px 0 0' }, 'Much of the interface is redrawn, not all of it: item icons, status icons and some window types are still the game\'s, enlarged. ', h('a', { href: '#mod-xihdui', onclick: () => { modTab = 'overview'; } }, 'Not everything is HD yet'), ' lists what and why.'),
+    h('p', { class: 'small muted', style: 'margin:12px 0 0' }, 'Much of the interface is redrawn, not all of it: item icons, status icons and some window types are still the game\'s, enlarged. ', h('a', { href: '#docs/xihdui/docs/features.md', onclick: () => { docScrollTo = 'd-not-hd-yet'; } }, 'The list of what isn\'t HD yet'), ' says what and why.'),
     HERO ? null : note('A carousel of Compare pieces, both sides real. Hosted: the maintainer\'s whole-screen pair goes first (one town, xihdui off and on), <code>media/showcase/hero-off.png</code> and <code>hero-on.png</code>, with these pieces after it.'));
   const cards = h('div', { class: 'mods' });
   for (const i of infos) {
@@ -1733,7 +1735,7 @@ PAGES.compare = async () => {
   drawList(); drawViewer();
   return [
     win(null, h('div', { class: 'modhead' }, h('img', { src: navIcon('compare'), alt: '' }), h('div', { style: 'min-width:0;flex:1' }, h('h1', { class: 'menu-type' }, 'xihdui: before and after'), h('p', {}, 'Each piece xihdui redraws, next to the game\'s own picture of it, cut from the game\'s texture at the same place. Drag the divider or fade between the two.'),
-        h('p', { class: 'small muted' }, 'This is what\'s redrawn so far, in a first pre-release for testing. Item icons, status icons, window types 2 and 4 to 8 and more are still the game\'s: ', h('a', { href: '#mod-xihdui', onclick: () => { modTab = 'overview'; } }, 'Not everything is HD yet'), ' has the whole list.'), srcChip(f.from, 'xihdui/ASSETS.md, the tier table')))),
+        h('p', { class: 'small muted' }, 'This is what\'s redrawn so far, in a first pre-release for testing. Item icons, status icons, window types 2 and 4 to 8 and more are still the game\'s: ', h('a', { href: '#docs/xihdui/docs/features.md', onclick: () => { docScrollTo = 'd-not-hd-yet'; } }, 'the whole list'), '.'), srcChip(f.from, 'xihdui/ASSETS.md, the tier table')))),
     win(null, h('div', { class: 'cmp-layout' }, h('div', { style: 'min-width:0' }, filters, list), h('div', { style: 'min-width:0' }, viewer)),
       notShown.length ? h('details', { class: 'notshown' }, h('summary', {}, `Not on this page: ${notShown.length} more ${notShown.length === 1 ? 'piece' : 'pieces'}, and why`),
         h('ul', {}, notShown.map(r => h('li', {}, h('span', { html: inline(r.piece) }), h('span', { class: 'muted' }, ': ' + why(r)))))) : null),
@@ -1787,8 +1789,6 @@ PAGES.compat = async () => {
   // the builds tested together, and what each needs from the others: xihdui's docs/PROTOCOL.md, "Versions that work
   // together" (its table; its own notes for maintainers are left out)
   const infos = await Promise.all(MODS.map(modInfo));
-  // xiwide's screen shapes: its README's own "It has been tested ..." paragraph, so the two can't drift apart
-  const xwTested = (infos.find(i => i.m === 'xiwide')?.about || '').split('\n\n').find(p => /^It has been tested/i.test(p)) || '';
   const enClient = infos.filter(i => /English game client/i.test(i.s['Requirements'] || '')).map(i => i.m);
   const proto = await file('xihdui', 'docs/PROTOCOL.md');
   const vsec = Object.entries(sections(proto.text || '')).find(([k]) => /Versions that work together/i.test(k));
@@ -1804,7 +1804,10 @@ PAGES.compat = async () => {
     win('Great with these', h('p', {}, 'Mods by other people that work well next to these. Their authors deserve the credit.'), shout,
       note('Hand-written for the wireframe; the hosted site reads a short <code>shoutouts.json</code> in the site repo (name, link, loaders, what it does, which addons it pairs with). Each card would link to the mod\'s own page.')),
     win('Loaders and graphics setups', h('div', { class: 'tbl' }, t),
-      xwTested ? h('p', { class: 'small muted' }, h('b', {}, 'xiwide\'s screen shapes. '), h('span', { html: inline(xwTested) }), ' Reports welcome.') : null,
+      // each README's own tested line, so the page and the READMEs can't drift apart
+      infos.some(i => i.tested) ? h('div', {}, h('h3', { class: 'menu-type' }, 'What each is tested on'),
+        h('ul', {}, infos.filter(i => i.tested).map(i => h('li', {}, h('a', { href: '#mod-' + i.m, class: 'menu-type' }, i.m), ': ', h('span', { html: inline(i.tested) })))),
+        h('p', { class: 'small muted' }, 'Reports from the setups not tested yet are welcome.')) : null,
       // the game client: the addons whose Requirements name it (the English one; the Japanese one isn't tested)
       enClient.length ? h('p', { class: 'small muted' }, `${enClient.join(' and ')}: the English game client. The Japanese client isn't tested.`) : null,
       note('Collected by hand from each README\'s Requirements for the wireframe. The hosted version should read one small <code>compat.json</code> in the site repo, which the READMEs link to, so the two can\'t drift apart.')),
@@ -2051,7 +2054,7 @@ PAGES.trouble = async () => {
       const row = /^\|(.+)\|\s*$/.exec(line);
       if (row) {
         const [q, a] = row[1].split(/(?<!\\)\|/).map(c => c.trim());
-        if (q && a && !/^-+$/.test(q.replace(/:/g, '')) && !/^What you see$/i.test(q)) items.push({ m, q: q.replace(/^\*\*(.+)\*\*$/, '$1'), a });
+        if (q && a && !/^-+$/.test(q.replace(/:/g, '')) && !/^What you see$/i.test(q)) items.push({ m, q: q.replace(/^\*\*((?:(?!\*\*).)+)\*\*$/, '$1'), a });   // one bold run only: '**"A"** or **"B"**' keeps both
         cur = null; continue;
       }
       if (/^To report a problem\b/i.test(line)) { cur = { m, q: 'A problem to report', a: line }; items.push(cur); continue; }
@@ -2127,7 +2130,7 @@ PAGES.trouble = async () => {
   draw();
   return [win('Troubleshooting', h('p', {}, 'Every addon\'s known problems and their fixes. Search for what you see.'), q, box,
     h('p', { class: 'small' }, 'Not here? ', h('a', { href: '#bugs' }, 'Report it'), '.'),
-    note('Read from each README\'s Troubleshooting list (each "- **What you see:** the fix" line is one entry). Problems every addon lists are merged into one entry: when the fix reads the same once the addon\'s name and command are set aside, it is said once, with &lt;addon&gt; in place of the name; an addon whose fix differs keeps its own line.'))];
+    note('Read from each README\'s Troubleshooting table (each "What you see | What to do" row is one entry; an older README\'s "- **What you see:** the fix" list reads the same). Problems every addon lists are merged into one entry: when the fix reads the same once the addon\'s name and command are set aside, it is said once, with &lt;addon&gt; in place of the name; an addon whose fix differs keeps its own line.'))];
 };
 
 /* ---------- Report a bug ---------- */
@@ -2159,14 +2162,18 @@ PAGES.faq = async () => {
     const hit = t.split('\n- ').map(x => x.replace(/^- /, '').replace(/\n\s*/g, ' ').trim()).find(x => re.test(x));
     return hit ? { m, hit } : null;
   }))).filter(Boolean);
-  const linux = await per('Requirements', /Linux|Wine|Steam Deck|macOS/i);
+  // Linux, Wine, Steam Deck, macOS: the sentence of each README's tested line that names them
+  const linux = (await Promise.all(MODS.map(modInfo))).map(i => {
+    const hit = i.tested.split(/(?<=\.)\s+(?=[A-Z])/).find(x => /Linux|Wine|Steam Deck|macOS/i.test(x));
+    return hit ? { m: i.m, hit } : null;
+  }).filter(Boolean);
   const av = await per('Troubleshooting', /antivirus/i);
   const ashitaOnly = o.table.filter(r => !/yes/.test(r.windower || '')).map(r => r.name);
-  // the addons whose Uninstall says to close the game first (their DLL stays in use until then)
-  const closeFirst = (await per('Uninstall', /close the game/i)).map(x => x.m);
-  const xhTodo = ((await modInfo('xihdui')).s['Not everything is HD yet'] || '').split(/\n\s*\n/)[0].replace(/\n\s*/g, ' ').split(/(?<=\.)\s+/).find(x => /redrawn/i.test(x)) || '';
+  // the addons whose Uninstall says to close the game first ("With the game closed, delete ...")
+  const closeFirst = (await per('Uninstall', /close the game|game closed/i)).map(x => x.m);
+  const xhTodo = ((await modInfo('xihdui')).s['Not everything is HD yet'] || '').split(/\n\s*\n/)[0].replace(/\n\s*/g, ' ').split(/(?<=\.)\s+/).find(x => /redrawn|still the game's/i.test(x)) || '';
   const qa = [
-    ['Is it finished?', 'Not yet. These are the first public pre-releases, made for testing, and reports are what they\'re for. ' + (xhTodo ? 'For xihdui: ' + inline(xhTodo.charAt(0).toLowerCase() + xhTodo.slice(1)) + ' ' : '') + '<a href="#mod-xihdui">Not everything is HD yet</a> lists what\'s still the game\'s, and <a href="#bugs">Report a bug</a> says how to report what you find.'],
+    ['Is it finished?', 'Not yet. These are the first public pre-releases, made for testing, and reports are what they\'re for. ' + (xhTodo ? 'For xihdui: ' + inline(xhTodo.charAt(0).toLowerCase() + xhTodo.slice(1)) + ' ' : '') + 'The whole list, with why: <a href="#docs/xihdui/docs/features.md">Not HD yet</a>. <a href="#bugs">Report a bug</a> says how to report what you find.'],
     ['Is this allowed?', inline(await riskText())],
     ['Does it change my game files?', inline(common('Nothing on disk changed'))],
     ['Ashita or Windower?', `All seven work on Ashita v4. All but ${ashitaOnly.join(', ') || 'none'} also work on Windower 4. <a href="#install">Install</a> builds the load lines for either.`],
@@ -2176,11 +2183,12 @@ PAGES.faq = async () => {
     ['Which graphics setups work?', inline(common('Graphics setups')) + ' Details: <a href="#compat">Works with</a>.'],
     ['Linux, Steam Deck or Mac?', linux.map(x => `<b>${esc(x.m)}</b>: ${inline(x.hit)}`).join('<br>')],
     ['How do I uninstall one?', 'Each addon\'s README has an Uninstall section: ' + MODS.map(m => `<a href="#docs/${m}/README.md">${m}</a>`).join(', ') + '.' +
-      (closeFirst.length ? ` For ${closeFirst.map(m => `<b>${m}</b>`).join(', ')}, close the game before deleting the folder, as each one's Uninstall says: a DLL stays in use until the game closes.` : '')],
+      (closeFirst.length === MODS.length ? ' Close the game before deleting an addon\'s folder, as each one\'s Uninstall says.'
+        : closeFirst.length ? ` For ${closeFirst.map(m => `<b>${m}</b>`).join(', ')}, close the game before deleting the folder, as each one's Uninstall says.` : '')],
     ['Something went wrong. What do I send?', 'Its <code>report</code> command\'s output: see <a href="#bugs">Report a bug</a>.'],
   ].filter(([, a]) => a && a.trim());
   return [win('FAQ', ...qa.map(([q, a]) => h('div', { class: 'qa' }, h('h3', { class: 'menu-type' }, q), h('div', { class: 'md', html: DOMPurify.sanitize(a) }))),
-    note('Every answer is read from the repos: the org README\'s "What they have in common" and terms line, the addons table, and each README\'s Requirements.'))];
+    note('Every answer is read from the repos: the org README\'s "What they have in common" and terms line, the addons table, and each README\'s Requirements, tested line and Uninstall.'))];
 };
 /* ---------- Help: its own front page, like Docs' (the menu's Help, before its three pages) ---------- */
 PAGES.help = async () => {
