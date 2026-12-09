@@ -39,12 +39,37 @@ in the same parent folder (or in the folder `XIREFINED_ROOT` names). `fontcmp.py
 
 ## Publishing
 
-`.github/workflows/pages.yml` publishes the `site` folder to GitHub Pages on every push to `main`. In the repo's
-Settings, under Pages, set the source to "GitHub Actions". The custom domain, once chosen, goes in `SITE_HOST` near
-the top of the script in `site/index.html`, and in the Pages settings.
+`.github/workflows/pages.yml` publishes the `site` folder to GitHub Pages on every push to `main`, at
+https://xirefined.com. Setting it up once:
+
+1. In the repo's Settings, under Pages, set the source to **GitHub Actions**.
+2. In the organisation's Settings, under Pages, add `xirefined.com` as a verified domain. GitHub shows a TXT record
+   to add at the domain's registrar.
+3. At the registrar, point the domain at GitHub Pages:
+   - `A` records for `xirefined.com`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `AAAA` records for `xirefined.com`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`,
+     `2606:50c0:8003::153`
+   - a `CNAME` record for `www`: `xirefined.github.io`
+4. In the repo's Settings, under Pages, enter `xirefined.com` as the custom domain, then tick **Enforce HTTPS** once
+   GitHub has issued the certificate.
+
+The page knows its own address from `SITE_HOST` near the top of the script in `site/index.html`.
 
 ## Pictures
 
 The before-and-after pairs show the game's own pictures, which belong to Square Enix, beside xihdui's. The rest of
 the art is xihdui's own drawing or comes from sources listed in xihdui's
 [ASSETS.md](https://github.com/xirefined/xihdui/blob/main/ASSETS.md). Screenshots are added by hand; none are generated.
+
+## Licence
+
+The site's code, text and xirefined's own pictures: MIT ([LICENSE](LICENSE)). Not covered by it:
+
+- The game's pictures (the `-orig` half of each before-and-after pair in `site/art/cmp`) belong to Square Enix, and
+  are shown for comparison only. FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd. This site
+  isn't affiliated with Square Enix.
+- The fonts in `site/fonts` keep their own licences, beside them: the SIL Open Font License (Source Sans 3, JetBrains
+  Mono) and the GUST Font License (TeX Gyre Heros).
+- Pictures made from other people's work keep those works' terms, credited in xihdui's
+  [ASSETS.md](https://github.com/xirefined/xihdui/blob/main/ASSETS.md): Kenney's Input Prompts (CC0), and others under
+  CC BY.
