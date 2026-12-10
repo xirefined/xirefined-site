@@ -643,7 +643,17 @@ async function file(repo, path, ref = 'main') {
     if (text === null) status.failed.push(k);
   }
   status[from === 'live' ? 'live' : 'snap']++;
+  if (text && /(^|\/)README\.md$/.test(path)) text = plainHeader(text);
   return (cache[k] = { text, from });
+}
+/* a README's centred header for GitHub (its name as a picture, the tagline in bold, badges and buttons, then ---) read
+   as the plain opening the site expects: "# <name>", then the tagline. The page shows its own name, links and buttons */
+function plainHeader(md) {
+  const m = /^\s*<div align="center">([\s\S]*?)<\/div>\s*\r?\n---[ \t]*\r?\n/.exec(md);
+  if (!m) return md;
+  const name = (/^#\s*<img[^>]*\balt="([^"]+)"/m.exec(m[1]) || /^#\s+(.+?)\s*$/m.exec(m[1]) || [])[1] || '';
+  const tagline = (/^\*\*(.+)\*\*[ \t]*\r?$/m.exec(m[1]) || [])[1] || '';
+  return `# ${name}\n\n${tagline}\n\n` + md.slice(m[0].length);
 }
 /* the latest release of a repo: its tag and date (the GitHub API on the hosted site; the snapshot here) */
 const rels = {};
@@ -768,7 +778,7 @@ function keyIconsIn(root, all) {
 }
 function keyIcons(html, all) { const t = document.createElement('span'); t.innerHTML = html; return keyIconsIn(t, all).innerHTML; }
 /* a placeholder written outside code (xihdui-<version>.dll) is text, not a tag for the sanitizer to drop */
-const keepPlaceholders = (md) => (md || '').split('`').map((s, n) => n % 2 ? s : s.replace(/<(version|addon|name|n|path|command|file|zone)>/g, '&lt;$1&gt;')).join('`');
+const keepPlaceholders = (md) => (md || '').split('`').map((s, n) => n % 2 ? s : s.replace(/<(version|addon|name|n|path|command|file|zone|time)>/g, '&lt;$1&gt;')).join('`');
 function inline(md) {                          // one line of markdown; its outside links open in a new tab, as everywhere
   const t = document.createElement('span'); t.innerHTML = DOMPurify.sanitize(marked.parseInline(keepPlaceholders(md)));
   t.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
@@ -848,7 +858,7 @@ const SHOTS = {
     { t: 'The big map', d: 'With its A-O and 1-15 squares.' },
     { t: 'Home points, survival guides, a zone change', d: 'Their icons on the map. They show once the game\'s own map screen (Commands > Map) has been opened in that zone.' },
     { t: 'A menu over the map', d: 'A game menu open on top of it, as game windows cover each other.' },
-    { t: 'The settings window (Ashita)', d: '/xm. Ashita only: on Windower //xm prints its settings.' },
+    { t: 'The settings window (Ashita)', d: '/xm. Ashita only: on Windower, //xm alone gives the status.' },
   ],
   xirange: [
     { t: 'The distance in the Target window', d: 'With xihdui: off has no distance, on has the number under the name. A monster you can fight (NPCs stay white); blue, on a ranged job, shows best.', pair: 1, top: 1 },
@@ -862,7 +872,7 @@ const SHOTS = {
     { t: 'Sharper textures', d: 'A close-up of fine colour detail (gear embroidery, a sign, a mural) with texture compression on, as the game does it, then off, as xiperf does. Plain walls hide the difference.', pair: 1, top: 1 },
     { t: 'The benchmark', d: '/xp bench\'s result: the same minute with the fixes off and on. At the game\'s frame cap the frame rate barely moves, so take it with the cap off, or show the game thread\'s time per frame, which is where the gain is.' },
     { t: 'Zoning into a busy town', d: 'A frame-time chart of the same zone-in, xiperf off and then on, drawn from /xp profile\'s frame list: the hitches while textures load are what it shortens.' },
-    { t: 'The settings window (Ashita)', d: '/xp with its live frame-rate readout. Ashita only: on Windower, //xp takes commands.' },
+    { t: 'The settings window (Ashita)', d: '/xp with its live frame-rate readout. Ashita only: on Windower, //xp alone says the status.' },
   ],
   xiwide: [
     // the maintainer's own shots (xiwide's docs/images, 1280 x 720): each pair the same camera and moment, so the slide
@@ -1036,7 +1046,8 @@ async function modInfo(m) {
     .replace(/(^|\n)(\|[^\n]*(?:\n\|[^\n]*)*)(\n\s*\n[^\n|<]{1,80}\.(?=\n\s*\n|$))?/g, (all, a, t) => /!\[/.test(t) ? a : all)
     // and a picture standing alone (imguiscale's animated WebP of the clip: the site plays the MP4 itself)
     .replace(/(^|\n)!\[[^\]]*\]\([^)]*\)[ \t]*(?=\n|$)/g, '$1');
-  const paras = intro0.trim().split(/\n\s*\n/).map(p => p.replace(/\n\s*/g, ' ').trim()).filter(Boolean);
+  // a paragraph's wrapped lines joined, but a list keeps one line an item (xikeys' opening has one)
+  const paras = intro0.trim().split(/\n\s*\n/).map(p => p.replace(/\n(?!\s*[-*] )\s*/g, ' ').trim()).filter(Boolean);
   const tagline = paras[0] || '';
   const hasFacts = /·/.test(paras[1] || '');
   const facts = hasFacts ? paras[1].split(/\s*·\s*/) : [];
@@ -1048,14 +1059,18 @@ async function modInfo(m) {
   const unreleased = !!rel && (await pending(m)).length > 0;
   // what it has been tested on: the opening's own "It has been tested ..." paragraph (from the test records)
   const tested = paras.find(p => /^It has been tested/i.test(p)) || '';
-  return { m, readme, cl, head: hd, s, tagline, facts, about, tested, risk: riskLine(s['Requirements']), rel, unreleased };
+  // a Requirements bullet saying when the addon isn't needed (xiwide's: VanaCore makes the same fix itself)
+  const notNeeded = reqBullets(s['Requirements']).find(x => /^Not needed with/i.test(x)) || '';
+  return { m, readme, cl, head: hd, s, tagline, facts, about, tested, notNeeded, risk: riskLine(s['Requirements']), rel, unreleased };
 }
 // the site says it in the READMEs' words, wherever it says it (Home, FAQ)
 async function riskText() { return (await modInfo('xihdui')).risk || (await org()).tos || ''; }
 // the risk line, the same words in every README's Requirements: the bullet that names the terms of service
-function riskLine(req) {
-  return (req || '').split(/\n(?=- )/).map(x => x.replace(/^\s*- /, '').replace(/\n\s*/g, ' ').trim()).find(x => /terms of service/i.test(x)) || '';
-}
+function riskLine(req) { return reqBullets(req).find(x => /terms of service/i.test(x)) || ''; }
+// Requirements' bullets, each on one line (a bullet's wrapped lines joined)
+function reqBullets(req) { return (req || '').split(/\n(?=- )/).map(x => x.replace(/^\s*- /, '').replace(/\n\s*/g, ' ').trim()); }
+// a bullet's part before its colon, its links as plain text (a card is one link already)
+const notNeededShort = (x) => x.split(/:\s/)[0].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') + '.';
 // an install's "Check it works" step: from the loader's part of Install (or the whole of it, for an addon with one way)
 function checkStep(s, ld) {
   const subs = subsections(s['Install']);
@@ -1166,6 +1181,7 @@ PAGES.home = async () => {
       h('div', {},
         h('div', { class: 'name menu-type' }, i.m),
         h('p', { html: inline(row.what || i.tagline) }),
+        i.notNeeded ? h('p', { class: 'small muted', style: 'margin:4px 0 0' }, notNeededShort(i.notNeeded)) : null,
         h('div', { class: 'meta' },
           chip(i.rel ? 'v' + i.rel.version : NOREL, 'gold'),
           chip('Ashita', 'plain'), /yes/.test(row.windower || '') ? chip('Windower', 'plain') : chip('Ashita only', 'plain'),
@@ -1791,6 +1807,7 @@ PAGES.compat = async () => {
   const cls = (v) => v === Y ? 'yes' : v === N ? 'no' : v === NA ? 'na' : 'unk';
   const t = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, ''), cols.map(c => h('th', { class: 'c' }, c)))),
     h('tbody', {}, MODS.map(m => h('tr', {}, h('th', {}, h('a', { href: '#mod-' + m, class: 'menu-type' }, m)), data[m].map(v => h('td', { class: 'c ' + cls(v) }, v))))));
+  const infos = await Promise.all(MODS.map(modInfo));
   const others = [
     ['TrueFPS (Ashita)', 'xiperf', 'Used together: TrueFPS sets the frame rate, xiperf works inside each frame.'],
     ['PortFix (Ashita, Windower)', 'xihdui', 'Works alongside, in either load order. Both can take the light rim off the menu buttons: with both on they never fight, and either one alone is enough.'],
@@ -1803,11 +1820,16 @@ PAGES.compat = async () => {
     ['FrameFix, PacketFlow, drawcull', 'xiperf', 'Not tested together.'],
     ['MipmapFix (Windower)', 'xiperf', 'Both work on textures: report anything odd.'],
   ];
-  const ot = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Addon or plugin'), h('th', {}, 'With'), h('th', {}, 'What to know'))),
-    h('tbody', {}, others.map(([a, m, w]) => h('tr', {}, h('td', {}, a), h('td', {}, h('a', { href: '#mod-' + m }, m)), h('td', {}, w)))));
+  // and what an addon's Requirements say makes it not needed (xiwide's VanaCore bullet), in the README's words
+  const nn = infos.filter(i => i.notNeeded).map(i => {
+    const [what, ...why] = i.notNeeded.split(/:\s/);
+    return [{ html: inline(what.replace(/^Not needed with\s+/i, '')) }, i.m, { html: inline('Not needed: ' + why.join(': ')) }];
+  });
+  const td = (x) => typeof x === 'string' ? h('td', {}, x) : h('td', x);
+  const ot = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Mod'), h('th', {}, 'With'), h('th', {}, 'What to know'))),
+    h('tbody', {}, [...others, ...nn].map(([a, m, w]) => h('tr', {}, td(a), h('td', {}, h('a', { href: '#mod-' + m }, m)), td(w)))));
   // the builds tested together, and what each needs from the others: xihdui's docs/PROTOCOL.md, "Versions that work
   // together" (its table; its own notes for maintainers are left out)
-  const infos = await Promise.all(MODS.map(modInfo));
   const enClient = infos.filter(i => /English game client/i.test(i.s['Requirements'] || '')).map(i => i.m);
   const proto = await file('xihdui', 'docs/PROTOCOL.md');
   const vsec = Object.entries(sections(proto.text || '')).find(([k]) => /Versions that work together/i.test(k));
@@ -1830,7 +1852,7 @@ PAGES.compat = async () => {
       // the game client: the addons whose Requirements name it (the English one; the Japanese one isn't tested)
       enClient.length ? h('p', { class: 'small muted' }, `${enClient.join(' and ')}: the English game client. The Japanese client isn't tested.`) : null,
       note('Collected by hand from each README\'s Requirements for the wireframe. The hosted version should read one small <code>compat.json</code> in the site repo, which the READMEs link to, so the two can\'t drift apart.')),
-    win('With other addons', h('div', { class: 'tbl' }, ot), note('From each README\'s "Works with". Same idea: a short list in each repo the site reads.')),
+    win('With other addons', h('div', { class: 'tbl' }, ot), note('From each README\'s "Works with"; the VanaCore row is read from xiwide\'s Requirements, in its words. Same idea: a short list in each repo the site reads.')),
     vtable ? win('The seven together', h('p', {}, `The builds of the seven tested together${vdate ? ' on ' + vdate : ''}. Older versions still load beside newer ones: where one lacks something, the other works alone.`),
       h('div', { class: 'tbl' }, render(vtable, 'xihdui')),
       h('p', { class: 'small' }, 'What each needs from the others, for contributors: ', h('a', { href: '#docs/xihdui/docs/PROTOCOL.md' }, 'the shared protocol'), '.'), srcChip(proto.from, 'xihdui/docs/PROTOCOL.md, "Versions that work together"')) : null,
@@ -2267,7 +2289,7 @@ PAGES.notes = async () => {
 <h2>Decided</h2>
 <ol>
 <li><b>Where it lives:</b> GitHub Pages, served from a custom domain. The domain is what visitors and links see, so the site can move to another static host later (Cloudflare Pages, say, if it ever needs a small server function) without breaking a link. Nothing in the page depends on the address: one line names the domain (<code>SITE_HOST</code>).</li>
-<li><b>Pictures:</b> all in one site repo, <code>xirefined/site</code>, next to the page itself, in <code>media/</code> with one <code>media.json</code> listing each picture (file, caption, addon, loader, resolution, date). The addon repos stay code only, so their clones and release zips don't grow with pictures; the text (READMEs, CHANGELOGs, commands.md, ASSETS.md) still comes from each addon's main.
+<li><b>Pictures:</b> all in one site repo, <code>xirefined/xirefined-site</code>, next to the page itself, in <code>media/</code> with one <code>media.json</code> listing each picture (file, caption, addon, loader, resolution, date). The addon repos stay code only, so their clones and release zips don't grow with pictures; the text (READMEs, CHANGELOGs, commands.md, ASSETS.md) still comes from each addon's main.
   <ul>
   <li><code>media/showcase/</code>: whole-screen shots for the home page and each addon's Screenshots tab.</li>
   <li><code>media/compare/&lt;piece&gt;/off.png</code> and <code>on.png</code>: the same spot captured with xihdui off and on, cropped from a screenshot. Screenshots only, never the game's texture files.</li>
@@ -2286,7 +2308,7 @@ PAGES.notes = async () => {
 </ol>
 <h2>What a hosted version needs</h2>
 <ul>
-<li>The repo <code>xirefined/site</code>, published with GitHub Pages, and the custom domain's DNS pointed at it (a <code>CNAME</code> file in the repo, and HTTPS turned on in its Pages settings).</li>
+<li>The repo <code>xirefined/xirefined-site</code>, published with GitHub Pages, and the custom domain's DNS pointed at it (a <code>CNAME</code> file in the repo, and HTTPS turned on in its Pages settings).</li>
 <li>In it: this one page, its CSS, the suite's own art (logo, button pill, drawings) and <code>media/</code>. No addon text: it all comes from the addon repos.</li>
 <li>Caching: the GitHub API allows 60 unauthenticated requests an hour per visitor. Read raw files (not rate-limited like the API), and the commit and release data once per visit, kept in the browser for an hour. Or a GitHub Action in the site repo that builds one <code>site-data.json</code> on a schedule and on each release, which the page reads first.</li>
 <li>Markdown rendered with marked and cleaned with DOMPurify (both from cdnjs), relative links pointed at GitHub.</li>
