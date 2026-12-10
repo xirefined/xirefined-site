@@ -1,6 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>xirefined Site Wireframe</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<!-- the XI button (tools/rbutton.py's, as in the wordmark) as the tab's and home screen's icon -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="art/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="art/apple-touch-icon.png">
 <link rel="preload" href="fonts/sourcesans3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* the fonts, served with the site (no request to Google): Source Sans 3 and JetBrains Mono, SIL Open Font License
@@ -238,6 +242,7 @@ button.pill { color: #fff }
 .note { border: 1.5px dashed var(--stand); background: rgba(242,180,92,.08); color: #f7e3bf; border-radius: 8px; padding: 8px 12px; font-size: 14px; line-height: 1.45 }
 .note::before { content: "Wireframe note"; display: block; font: 600 11px/1.6 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--stand) }
 body.clean .note, body.clean .chip.src { display: none }
+body.public .wf-bar { display: none }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.25; padding: 4px 8px; border-radius: 999px; max-width: 100%; white-space: normal;
   border: 1px solid var(--silver-dim); color: var(--muted); background: rgba(0,0,0,.25) }
 .chip::before { flex: none }
@@ -617,6 +622,9 @@ const NOREL = 'first pre-release coming';         // what an addon with no publi
 const SHORT = { xihdui: 'xh', ximap: 'xm', xirange: 'xr', xiperf: 'xp', xiwide: 'xw', imguiscale: 'imguiscale', xikeys: 'xk' };
 const SITE_HOST = 'xirefined.com';              // the custom domain (GitHub Pages, Settings > Pages)
 const LIVE = /\.github\.io$/.test(location.hostname) || (SITE_HOST && location.hostname.endsWith(SITE_HOST));
+// the published site: no review bar, wireframe notes, source tags, Review notes page, suggested shots or pictures to
+// come. ?review on the published address shows them; ?public anywhere shows the published look (to check it here)
+const PUBLIC = (LIVE && !/[?&]review(=|&|$)/.test(location.search)) || /[?&]public(=|&|$)/.test(location.search);
 
 let SNAP = null;
 const cache = {};
@@ -936,6 +944,7 @@ function shotClip(m, x, named) {
   return h('figure', { class: 'shot real' + (x.top ? ' top' : '') }, h('div', { style: `max-width:${(x.ar || '960').split('/')[0].trim()}px;margin:0 auto` }, v),
     h('figcaption', { style: 'margin-top:10px' }, h('b', {}, (named ? m + ': ' : '') + x.t), ' ' + x.d));
 }
+const shotsOf = (m) => (SHOTS[m] || []).filter(x => !PUBLIC || x.video || (x.off && x.on));
 const shotCard = (m, x, n, named) => x.video ? shotClip(m, x, named) : x.off && x.on ? shotPair(m, x, named) : h('div', { class: 'shot planned' + (x.top ? ' top' : '') },
   h('div', {}, h('div', { class: 'shot-n' }, (named ? m : n) + (x.pair ? ' · ' + (x.pl || 'off and on') : '') + (x.clip ? ' · clip' : '')), h('b', {}, x.t), h('p', {}, x.d), h('code', {}, x.clip ? `media/showcase/${m}-${n}.webm` : x.pair ? (x.pl ? `media/showcase/${m}-${n}-a.png, -b.png` : `media/showcase/${m}-${n}-off.png, -on.png`) : `media/showcase/${m}-${n}.png`)));
 const icon = (m) => `art/nav/${m}.png`;
@@ -998,7 +1007,7 @@ function buildNav(cur) {
 async function route() {
   let id = decodeURIComponent((location.hash || '#home').slice(1));
   const base = id.split('/')[0];
-  if (!(ROUTES.some(r => r[0] === base) || PARENT[base] || /^mod-/.test(id) || id === 'notes')) id = 'home';
+  if (!(ROUTES.some(r => r[0] === base) || PARENT[base] || /^mod-/.test(id) || (id === 'notes' && !PUBLIC))) id = 'home';
   buildNav(id);
   document.body.dataset.route = id.split('/')[0];
   const view = $('#view'); view.textContent = '';
@@ -1204,7 +1213,8 @@ PAGES.home = async () => {
     win('What they have in common', common, h('p', { class: 'small muted', html: inline(await riskText()) }),
       note('Read from the org README\'s list, without its "One command each" item: each addon\'s page has its commands. The README could drop it too.')),
     win('Also here', jump),
-    win('Screenshots', h('div', { class: 'shots' }, MODS.flatMap(m => (SHOTS[m] || []).map((x, k) => [m, x, k + 1])).filter(([, x]) => x.top).map(([m, x, n]) => shotCard(m, x, n, true))),
+    MODS.some(m => shotsOf(m).some(x => x.top)) &&
+    win('Screenshots', h('div', { class: 'shots' }, MODS.flatMap(m => shotsOf(m).map((x, k) => [m, x, k + 1])).filter(([, x]) => x.top).map(([m, x, n]) => shotCard(m, x, n, true))),
       note('The showcase: the suggested shots marked for the home page, one or two per addon, from the shot list on each addon\'s Screenshots tab. Read from <code>media.json</code> in the site repo on the hosted site.'))];
 };
 
@@ -1248,7 +1258,8 @@ async function pageMod(m) {
       // the README's facts line, word for word (one source: the site never writes its own)
       i.facts.length ? h('p', { class: 'trust facts', style: 'margin-top:14px' }, i.facts.map((f, k) => h('span', { html: inline(f) + (k < i.facts.length - 1 ? ' ·' : '') })))
         : h('p', { class: 'trust', style: 'margin-top:14px' }, 'MIT licence. No game file is changed.'))));
-  const tabs = [['overview', 'What you get'], ['install', 'Install'], ['commands', 'Commands'], ['shots', 'Screenshots'], ['changes', 'Changelog'], ['help', 'Troubleshooting']];
+  const tabs = [['overview', 'What you get'], ['install', 'Install'], ['commands', 'Commands'], ['shots', 'Screenshots'], ['changes', 'Changelog'], ['help', 'Troubleshooting']]
+    .filter(([k]) => k !== 'shots' || !PUBLIC || shotsOf(m).length);       // published: no tab of suggested shots only
   const body = h('div', {});
   const bar = h('div', { class: 'tabs', role: 'tablist' });
   const draw = () => {
@@ -1317,8 +1328,8 @@ function tabBody(i, m, ashitaOnly, redraw) {
     out.append(srcChip(i.readme.from, `${m}/README.md, "Commands"`));
     if (loader === 'windower') out.append(note('In Windower view, commands are shown with <code>//</code>. The README\'s own Windower notes still apply (some commands are Ashita only).'));
   } else if (modTab === 'shots') {
-    if (!(SHOTS[m] || []).length) { out.append(h('p', {}, `${m} draws nothing of its own: it changes what a key does, so a picture shows only the game. Its README says what it does.`)); } else
-    out.append(h('div', { class: 'shots' }, (SHOTS[m] || []).map((x, k) => shotCard(m, x, k + 1))));
+    if (!shotsOf(m).length) { out.append(h('p', {}, `${m} draws nothing of its own: it changes what a key does, so a picture shows only the game. Its README says what it does.`)); } else
+    out.append(h('div', { class: 'shots' }, shotsOf(m).map((x, k) => shotCard(m, x, k + 1))));
     out.append(note(`Listed in the site repo's <code>media.json</code> (file, caption, addon, loader, resolution), the pictures in <code>media/showcase/</code>. A pair with its pictures shows them with the slide and fade; a dashed card is a suggested shot not taken yet, most valuable first.`));
   } else if (modTab === 'changes') {
     const entries = changelogEntries(i.cl.text);
@@ -1499,7 +1510,7 @@ PAGES.setup = async () => {
           h('div', { class: 'num' }, h('input', { type: 'range', id: 'su-scale', min: 1, max: 6, step: 0.25, value: setup.uiscale || 3, 'aria-label': 'UI scale',
             oninput: (e) => { setup.uiscale = e.target.value; out.textContent = e.target.value; } }), out,
             h('button', { type: 'button', class: 'opt', onclick: () => { setup.uiscale = ''; draw(); } }, 'Leave as it is'))),
-        h('div', { class: 'ba' }, slotFig('uiscale', 'smaller'), slotFig('uiscale', 'bigger'))),
+        PUBLIC ? null : h('div', { class: 'ba' }, slotFig('uiscale', 'smaller'), slotFig('uiscale', 'bigger'))),
         note('Not a line in xihdui.cfg: the result page gives it as a command to type once.'));
     } else if (setup.step === steps.length - 1) {
       body.append(resultPane(all));
@@ -1544,7 +1555,7 @@ function slotFig(key, value, label) {
 }
 const SCENE_KEYS = ['namemode', 'size', 'iconsize', 'spacing', 'top', 'shape', 'stars', 'dmgsize', 'dmgspacing', 'prompts', 'promptstyle', 'promptkey'];
 function beforeAfter(it, val) {
-  if (!SCENE_KEYS.includes(it.key)) return h('div', { class: 'ba' }, slotFig(it.key, it.def, 'Default: ' + it.def), slotFig(it.key, val, val === it.def ? 'Your choice (the same)' : 'Your choice: ' + val));
+  if (!SCENE_KEYS.includes(it.key)) return PUBLIC ? null : h('div', { class: 'ba' }, slotFig(it.key, it.def, 'Default: ' + it.def), slotFig(it.key, val, val === it.def ? 'Your choice (the same)' : 'Your choice: ' + val));
   const base = { ...setup.values }; const a = { ...base, [it.key]: it.def }; const b = { ...base, [it.key]: val };
   return h('div', {}, h('div', { class: 'ba' },
     h('figure', {}, scene(a), h('figcaption', {}, 'Default: ' + it.def)),
@@ -2329,8 +2340,9 @@ PAGES.notes = async () => {
     const ff = new FontFace('XI Menu', buf, { weight: '700', style: 'italic' }); await ff.load(); document.fonts.add(ff);
   } catch (e) { /* the fallback stack */ }
 })();
+if (PUBLIC) { document.body.classList.add('clean', 'public'); document.title = 'xirefined'; }
 const ct = $('#clean-toggle');
-try { if (localStorage.getItem('wf-clean') === '1') { ct.checked = true; document.body.classList.add('clean'); } } catch (e) {}
+try { if (!PUBLIC && localStorage.getItem('wf-clean') === '1') { ct.checked = true; document.body.classList.add('clean'); } } catch (e) {}
 ct.addEventListener('change', () => { document.body.classList.toggle('clean', ct.checked); try { localStorage.setItem('wf-clean', ct.checked ? '1' : '0'); } catch (e) {} });
 /* an outside link's icon never wraps alone: its last word and the icon go in one piece that doesn't break */
 function tieLinkOut(a) {

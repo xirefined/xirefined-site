@@ -11,7 +11,7 @@ used when GitHub can't be reached (and for previews).
 
 | Folder | What's in it |
 |---|---|
-| `site/` | What gets published: `index.html`, `snapshot.json`, the pictures in `art/`, the fonts in `fonts/` |
+| `site/` | What gets published: `index.html`, `snapshot.json`, `favicon.ico`, the pictures in `art/`, the fonts in `fonts/` |
 | `site/art/cmp/` | xihdui's before-and-after pairs: the game's picture (`-orig`) beside xihdui's, with `index.json` listing them |
 | `site/art/nav/` | the menu's icons |
 | `site/fonts/` | Source Sans 3, JetBrains Mono and TeX Gyre Heros, served from the site, each with its licence |
@@ -36,6 +36,8 @@ in the same parent folder (or in the folder `XIREFINED_ROOT` names). `fontcmp.py
   `cmporig.py`, `cmpalpha.py`, `cmpsize.py` and `fontcmp.py` adjust them; `cmpaudit.py` and `reviewsheet.py` check
   them.
 - `python tools/navicons.py`: remakes the menu's icons.
+- `python tools/rbutton.py <button sheet> <out>`, then `python tools/favicon.py <out>/xi-button.png site`: remake the favicons
+  from the XI button. The sheet is the newest `buttons_x64_*.png` in the org repo's `logo/work`.
 
 ## Publishing
 
@@ -54,6 +56,10 @@ https://xirefined.com. Setting it up once:
    GitHub has issued the certificate.
 
 The page knows its own address from `SITE_HOST` near the top of the script in `site/index.html`.
+
+At that address the page shows only the site: no review bar, wireframe notes, Review notes page, suggested shots or
+pictures still to come. Add `?review` to the address (`https://xirefined.com/?review`) to see them there, or `?public`
+to a preview's address to see the published look.
 
 ## Pictures
 
