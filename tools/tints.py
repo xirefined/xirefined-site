@@ -15,6 +15,9 @@ TINTS = {
     'scrollbar-1': [(None, 0x804141, 0x91)],                     # the scroll track (scroll 58,0)
     'compassletters-0': [(None, 0x616161, 0xc0), ((0, 0, 16, 16), 0x804141, 0xc0)],   # E S W grey; N red
     'maparrow-0': [(None, 0x803141, 0x80)],                      # the player's point
+    # the Wide Scan arrow's frames, blue (the icons session, 2026-12-01: ximap /xm status and the capture scan; 2080a0 also
+    # seen, c02080f0 the common case). Its cell 1,41-21,64 is also the player's point: here the main picture's arrow frame
+    'mapheads-0': [(None, 0x2080f0, 0xc0)],
     'linkpearl-0': [(None, 0xd4a0a0, 0x80)], 'itempearl-0': [(None, 0xd4a0a0, 0x80)],  # a linkshell colour seen in game
     'flags-1': [(None, 0x805020, 0xc0)],                         # the large red flag (parts 42,51,60,60)
     'triangles-1': [(None, 0x802121, 0x91)],                     # the Locked triangles

@@ -29,12 +29,12 @@ python -m http.server 8000 --directory site
 
 The scripts in `tools/` read the addon repos (xihdui's built files among them), which they expect beside this one,
 in the same parent folder (or in the folder `XIREFINED_ROOT` names). `fontcmp.py` also reads the game: set
-`XIREFINED_GAME` to its folder. Each script says what it does at its top.
+`XIREFINED_GAME` to the folder that holds its `SquareEnix` folder. Each script says what it does at its top.
 
 - `python tools/snap.py`: retakes `site/snapshot.json` from the addon repos' main branches.
-- `python tools/cmpart2.py`, then `python tools/cmpart.py`: remake the before-and-after pairs in `site/art/cmp`.
-  `cmporig.py`, `cmpalpha.py`, `cmpsize.py` and `fontcmp.py` adjust them; `cmpaudit.py` and `reviewsheet.py` check
-  them.
+- Remake the before-and-after pairs in `site/art/cmp`, in this order: `cmpart2.py`, `cmpart.py`, `cmpextra.py`,
+  `cmpalpha.py`, `fontcmp.py`, `cmporig.py` (all in `tools/`). Both sides of a pair are coloured as the game draws
+  them, from the vertex colours in `tints.py`. `cmpsize.py`, `cmpaudit.py` and `reviewsheet.py` check the result.
 - `python tools/navicons.py`: remakes the menu's icons.
 - `python tools/rbutton.py <button sheet> <out>`, then `python tools/favicon.py <out>/xi-button.png site`: remake the favicons
   from the XI button. The sheet is the newest `buttons_x64_*.png` in the org repo's `logo/work`.

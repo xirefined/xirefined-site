@@ -8,6 +8,7 @@ Writes site/art/cmp/<key>.png (xihdui's picture only; the game's side comes from
 import os, json, subprocess
 import numpy as np
 from PIL import Image
+import tints
 
 FFXI = os.environ.get('XIREFINED_ROOT') or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # (the folder holding the addon repos: this repo's parent)
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,7 +24,9 @@ for f in os.listdir(OUT):                                # start clean: only thi
 
 # HD pixels per game texel: ui/hud.py's KINDS draws these at 8x; others are inferred from the regions checked on them
 EIGHT = {'parts', 'bars', 'netarrow', 'compassdot', 'itemslot', 'markblue', 'scroll', 'bars_track', 'scroll_track',
-         'markers', 'maparrow', 'slant', 'at_open', 'at_close'}
+         'markers', 'maparrow', 'maparrow_player', 'slant', 'at_open', 'at_close'}
+SAME_LAYOUT = {'maparrow_player'}                        # xihdui pictures laid out cell for cell as a game sheet
+POL_OK = {'mesicon', 'polsphere', 'warning'}             # PlayOnline's own HD art, from the player's install
 extent = {}
 for p_ in g['PIECES']:
     for c in (p_.get('check') or []):
@@ -37,17 +40,7 @@ def scale_of(sheet, hdw):
         return max(1, hdw // w)
     return 4
 
-# how the game colours a piece as it draws it (MODULATE2X: texel x 2 x the vertex colour)
-def m2x(*rgb): return tuple(v * 2 / 255 for v in rgb)
-MENU = m2x(0x61, 0x61, 0x80)                             # the menu buttons, tabs and title buttons
-LOCKED = m2x(0x80, 0x21, 0x21)                           # the Locked triangles
-SAMPLE_LS = m2x(0x80, 0x68, 0x30)                        # a sample linkshell colour (each linkshell has its own)
-SAMPLE_HP = m2x(0x80, 0x48, 0x58)                        # a sample HP bar colour (each bar has its own)
-TINT = {'buttons': (MENU, ''), 'chattabs': (MENU, ''), 'titlebutton': (MENU, ''),
-        'linkpearl': (SAMPLE_LS, 'tinted with a sample linkshell colour'), 'itempearl': (SAMPLE_LS, 'tinted with a sample linkshell colour'),
-        'barfill': (SAMPLE_HP, 'tinted as a sample HP bar'),
-        # the map's player arrowhead: the game draws its cell with vertex colour 0x80803141 (the xihdui icons session, 2026-11-30)
-        'maparrow': (m2x(0x80, 0x31, 0x41), 'in the red the game draws it')}
+# how the game colours a piece as it draws it: tints.py (the vertex colours measured from captures), on both sides
 ADDITIVE = {'exclaim', 'returnarrow'}                    # drawn added onto what is behind: black is clear
 
 def cell(sheet, region, label='', S=None, game=None, path=None):
@@ -78,19 +71,20 @@ OVERRIDE = {
                  ('PlayStation circle', 'playstation_button_circle'), ('Numpad +', 'keyboard_numpad_plus'), ('5', 'keyboard_5')]],
 }
 # lettering from xihdui's built atlases (a sample of each; checked by eye 2026-11-30: none of these crops holds an
-# enlarged game cell). Not: georun (among the game's own Japanese labels), titlelabels (the file holds another sheet),
+# enlarged game cell). georun only its bottom row (GEO and RUN). Not: titlelabels (the file holds another sheet),
 # musicnote (its registry cell shows another icon)
 OVERRIDE.update({
     'bigfont': [cell('bigfont', (0, 0, 256, 10), 'its first two rows (Latin)', S=16)],
     'charinfo': [cell('charinfo', (0, 0, 256, 31), 'Hume, Elvaan, Mithra', S=4), cell('charinfo', (0, 31, 180, 62), 'Tarutaru, Galka', S=4)],   # not the signs (tier C)
     'menu2fon': [cell('menu2fon', (0, 19, 256, 256), '', S=4)],
     'prevnext': [cell('parts', (0, 34, 40, 64), '')],
-    'compassletters': [cell('compass', None, '', S=4)],
+    'compassletters': [cell('compass', None, '', S=8)],   # xihdui's compass.png is 256 px for the game's 32: 8x
     'copyright': [cell('titlwin', (0, 10, 490, 198), '', S=2)],
     'musicnote': [cell('icons128', (80, 48, 96, 64), '', S=8)],          # icons128 is 128x64 texels, built at 8x
+    # GEO and RUN alone: the sheet's bottom row (the Japanese labels above it are the game's, only enlarged)
+    'georun': [cell('georun', (0, 119, 64, 128), '', S=4)],
 })
-FONT_OK = {'bigfont', 'charinfo', 'menu2fon', 'prevnext', 'compassletters', 'copyright', 'musicnote'}
-LOCKED_KEYS = set()
+FONT_OK = {'bigfont', 'charinfo', 'menu2fon', 'prevnext', 'compassletters', 'copyright', 'musicnote', 'georun'}
 NAMES = {
     'bangorbs': ['green "!"', 'red "!"'], 'teammarks': ['petal', 'snowflake', 'moon'], 'teambanners': ['red', 'blue'],
     'flagicons': ['tan', 'silver', 'gold'], 'chattabs': ['wide', 'narrow'], 'trim': ['top and bottom', 'through the titles'],
@@ -112,7 +106,9 @@ def specs_for(p):
     out = []
     for c in checks:
         hd = c[3] if len(c) > 3 and c[3] else c[0]
-        if hd != c[0] and not hd.endswith('_track'):
+        # another xihdui picture than the sheet's: kept when it is laid out as the sheet is (a track; the player's map
+        # point, xihdui's maparrow_player since 2026-12-01, the same cell as the game's maparrow sheet)
+        if hd != c[0] and not hd.endswith('_track') and hd not in SAME_LAYOUT:
             continue
         reg = c[1]
         if p['id'] in ('mapballs', 'dayballs') and reg:          # a row of balls, 16 texels each
@@ -130,7 +126,9 @@ n_files = 0
 for p in g['PIECES']:
     if p['tier'] not in ('A', 'B') or (p['made'] == 'font' and p['id'] not in FONT_OK) or p['id'] in SKIP:
         continue
-    if p['made'] == 'provided' and p['repo'] == 'no':       # a picture that is not in xihdui's repo (licensed, or Square Enix's)
+    # a picture that is not in xihdui's repo (licensed, or Square Enix's): left out, except Square Enix's own PlayOnline
+    # art that xihdui reads from the player's install (the maintainer's OK to show it, 2026-12-01)
+    if p['made'] == 'provided' and p['repo'] == 'no' and p['id'] not in POL_OK:
         continue
     items = []
     for i, s in enumerate(specs_for(p)):
@@ -152,16 +150,15 @@ for p in g['PIECES']:
             k = a[..., :3].max(-1, keepdims=True)
             a = np.concatenate([np.where(k > 0, a[..., :3] / np.maximum(k, 1e-6), 0), k * a[..., 3:]], -1)
             where += ', added onto the background'
-        tint, why = TINT.get(p['id'], (None, ''))
-        if 'Locked' in (s['label'] or ''):
-            tint, why = LOCKED, 'tinted red as the game draws it'
-        if tint:
-            a[..., :3] = (a[..., :3] * np.array(tint)).clip(0, 1)
-            where += ', ' + (why or 'in the colour the game draws it')
+        key = f"{p['id']}-{i}"
+        # the colour the game draws it in: the vertex tints measured from captures (tints.py), the same on the game's side,
+        # at the picture's real scale (pixels per game texel), not the registry's S: a whole picture can be larger
+        # (the compass is 256 px for 32 texels, 8x, though its S says 4), and a tinted region must land on its letter
+        why = tints.apply(key, a, a.shape[1] / gw if gw else (S or 1))
+        if why: where += ', ' + why
         pic = Image.fromarray((a * 255).round().astype(np.uint8), 'RGBA')
         if pic.getchannel('A').getbbox() is None:
             continue
-        key = f"{p['id']}-{i}"
         hdpic = pic.copy()
         if max(hdpic.size) > 1024: hdpic.thumbnail((1024, 1024), Image.LANCZOS)
         hdpic.save(os.path.join(OUT, key + '.png'), optimize=True)

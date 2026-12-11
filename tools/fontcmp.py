@@ -14,7 +14,7 @@ from PIL import Image
 FFXI = os.environ.get('XIREFINED_ROOT') or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # (the folder holding the addon repos: this repo's parent)
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); CMP = os.path.join(HERE, 'site', 'art', 'cmp')
 X = os.path.join(FFXI, r'xihdui'); OUT = os.path.join(X, 'fonts', 'out')
-GAME = os.environ.get('XIREFINED_GAME', '')   # (the game's folder, the one holding FFXiMain.dll: set XIREFINED_GAME)
+GAME = os.environ.get('XIREFINED_GAME', '')   # (the folder holding the game's SquareEnix folder: set XIREFINED_GAME)
 sys.path.insert(0, os.path.join(X, 'fonts')); sys.path.insert(0, os.path.join(X, 'tools'))
 from measure import sheet as font_sheet
 from textures import load

@@ -15,10 +15,6 @@ X = os.path.join(FFXI, r'xihdui'); REF = os.path.join(X, 'fonts', 'out', 'ref')
 sys.path.insert(0, os.path.join(X, 'tools'))
 from textures import load
 
-def m2x(*rgb): return tuple(v * 2 / 255 for v in rgb)
-TINT = {'buttons': m2x(0x61, 0x61, 0x80), 'chattabs': m2x(0x61, 0x61, 0x80), 'titlebutton': m2x(0x61, 0x61, 0x80),
-        'linkpearl': m2x(0x80, 0x68, 0x30), 'itempearl': m2x(0x80, 0x68, 0x30), 'barfill': m2x(0x80, 0x48, 0x58),
-        'maparrow': m2x(0x80, 0x31, 0x41)}   # vertex colour 0x80803141 (the xihdui icons session)
 ADDITIVE = {'exclaim', 'returnarrow'}
 _cache = {}
 def sheet(name):
@@ -33,13 +29,15 @@ def sheet(name):
             _cache[name] = a
     return _cache[name]
 
-def drawn(a, pid):
-    """as the game puts it on screen: additive pieces' black is clear; tinted pieces carry their vertex colour"""
+import tints
+def drawn(a, pid, key):
+    """as the game puts it on screen: additive pieces' black is clear; tinted pieces carry their vertex colour and
+    alpha (tints.py, the same as xihdui's side)"""
     a = a.copy()
     if pid in ADDITIVE:
         k = a[..., :3].max(-1, keepdims=True)
         a = np.concatenate([np.where(k > 0, a[..., :3] / np.maximum(k, 1e-6), 0), k * a[..., 3:]], -1)
-    if pid in TINT: a[..., :3] = (a[..., :3] * np.array(TINT[pid])).clip(0, 1)
+    tints.apply(key, a, 1)
     return Image.fromarray((a * 255).round().astype(np.uint8), 'RGBA')
 
 idx_path = os.path.join(CMP, 'index.json'); idx = json.load(open(idx_path, encoding='utf-8'))
@@ -65,6 +63,7 @@ for piece, items in idx.items():
         if not m: none.append((key, it.get('src', '')[:60])); continue
         name = m.group(1)
         if name.endswith('_track'): name = name[:-6]        # xihdui's track is cut from the game's bars / scroll sheet
+        if name == 'maparrow_player': name = 'maparrow'      # xihdui's own picture of the player's point, the game's maparrow cell
         g = sheet(name)
         if g is None: none.append((key, f'no game sheet {name}.tex')); continue
         if pid == 'bigfont':
@@ -77,7 +76,7 @@ for piece, items in idx.items():
             a = g
         if pid == 'signs':                     # the two signs alone, as on xihdui's side (the dots and logo beside them left out)
             pass
-        im = drawn(a, pid)
+        im = drawn(a, pid, key)
         if im.getchannel('A').getbbox() is None: none.append((key, 'empty on the game sheet')); continue
         if list(im.size) != list(it['game']):
             if m.group(2) and pid != 'bigfont': none.append((key, f'size {im.size} is not the game size {it["game"]}')); continue
