@@ -1078,8 +1078,17 @@ async function riskText() { return (await modInfo('xihdui')).risk || (await org(
 function riskLine(req) { return reqBullets(req).find(x => /terms of service/i.test(x)) || ''; }
 // Requirements' bullets, each on one line (a bullet's wrapped lines joined)
 function reqBullets(req) { return (req || '').split(/\n(?=- )/).map(x => x.replace(/^\s*- /, '').replace(/\n\s*/g, ' ').trim()); }
-// a bullet's part before its colon, its links as plain text (a card is one link already)
-const notNeededShort = (x) => x.split(/:\s/)[0].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') + '.';
+// a "Not needed with" bullet in its two parts: when ("Not needed with VanaCore 0.9.48 or later") and why. The READMEs
+// word it two ways: "...or later: with its aspect setting at auto, VanaCore makes the same fix itself" (xiwide) and
+// "...or later, which has these fixes built in. ..." (xiperf: the why then names what "which" stands for)
+function notNeededParts(x) {
+  const m = /^(.*?)(:\s+|,\s+which\s+)([\s\S]*)$/.exec(x);
+  if (!m) return { when: x.replace(/\.$/, ''), why: '' };
+  const what = m[1].replace(/^Not needed with\s+/i, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').split(/\s+\d/)[0];
+  return { when: m[1], why: m[2].startsWith(':') ? m[3] : what + ' ' + m[3] };
+}
+// a bullet's "when" part, its links as plain text (a card is one link already)
+const notNeededShort = (x) => notNeededParts(x).when.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') + '.';
 // an install's "Check it works" step: from the loader's part of Install (or the whole of it, for an addon with one way)
 function checkStep(s, ld) {
   const subs = subsections(s['Install']);
@@ -1831,10 +1840,10 @@ PAGES.compat = async () => {
     ['FrameFix, PacketFlow, drawcull', 'xiperf', 'Not tested together.'],
     ['MipmapFix (Windower)', 'xiperf', 'Both work on textures: report anything odd.'],
   ];
-  // and what an addon's Requirements say makes it not needed (xiwide's VanaCore bullet), in the README's words
+  // and what an addon's Requirements say makes it not needed (xiwide's and xiperf's VanaCore bullets), in the README's words
   const nn = infos.filter(i => i.notNeeded).map(i => {
-    const [what, ...why] = i.notNeeded.split(/:\s/);
-    return [{ html: inline(what.replace(/^Not needed with\s+/i, '')) }, i.m, { html: inline('Not needed: ' + why.join(': ')) }];
+    const { when, why } = notNeededParts(i.notNeeded);
+    return [{ html: inline(when.replace(/^Not needed with\s+/i, '')) }, i.m, { html: inline('Not needed' + (why ? ': ' + why : '.')) }];
   });
   const td = (x) => typeof x === 'string' ? h('td', {}, x) : h('td', x);
   const ot = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Mod'), h('th', {}, 'With'), h('th', {}, 'What to know'))),
@@ -1863,7 +1872,7 @@ PAGES.compat = async () => {
       // the game client: the addons whose Requirements name it (the English one; the Japanese one isn't tested)
       enClient.length ? h('p', { class: 'small muted' }, `${enClient.join(' and ')}: the English game client. The Japanese client isn't tested.`) : null,
       note('Collected by hand from each README\'s Requirements for the wireframe. The hosted version should read one small <code>compat.json</code> in the site repo, which the READMEs link to, so the two can\'t drift apart.')),
-    win('With other addons', h('div', { class: 'tbl' }, ot), note('From each README\'s "Works with"; the VanaCore row is read from xiwide\'s Requirements, in its words. Same idea: a short list in each repo the site reads.')),
+    win('With other addons', h('div', { class: 'tbl' }, ot), note('From each README\'s "Works with"; the VanaCore rows are read from each addon\'s Requirements, in its words. Same idea: a short list in each repo the site reads.')),
     vtable ? win('The seven together', h('p', {}, `The builds of the seven tested together${vdate ? ' on ' + vdate : ''}. Older versions still load beside newer ones: where one lacks something, the other works alone.`),
       h('div', { class: 'tbl' }, render(vtable, 'xihdui')),
       h('p', { class: 'small' }, 'What each needs from the others, for contributors: ', h('a', { href: '#docs/xihdui/docs/PROTOCOL.md' }, 'the shared protocol'), '.'), srcChip(proto.from, 'xihdui/docs/PROTOCOL.md, "Versions that work together"')) : null,
