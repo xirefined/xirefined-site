@@ -1861,7 +1861,7 @@ PAGES.compat = async () => {
     ['FrameFix, PacketFlow, drawcull', 'xiperf', 'Not tested together.'],
     ['MipmapFix (Windower)', 'xiperf', 'Both work on textures: report anything odd.'],
   ];
-  // and what an addon's Requirements say makes it not needed (xiwide's and xiperf's VanaCore bullets), in the README's words
+  // and what an addon's Requirements say makes it not needed (the VanaCore bullets of xiwide, xiperf and imguiscale), in the README's words
   const nn = infos.filter(i => i.notNeeded).map(i => {
     const { when, why } = notNeededParts(i.notNeeded);
     return [{ html: inline(when.replace(/^Not needed with\s+/i, '')) }, i.m, { html: inline('Not needed' + (why ? ': ' + why : '.')) }];
