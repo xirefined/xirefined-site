@@ -210,7 +210,14 @@ body.clean .cbtn { display: none !important }
   .subbar a { flex: none; font-size: 14px; color: var(--muted); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(196,196,214,.3); background: rgba(10,8,30,.35); min-height: 32px; display: inline-flex; align-items: center }
   .subbar a.on { color: #1b173d; background: var(--silver); border-color: var(--silver) }
   .menu nav { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; padding: 2px 14px 6px; gap: 6px; scrollbar-width: none;
-    scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent) }
+    scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent) }
+  /* a fade only on a side with more buttons past it (navFades sets these as the row scrolls) */
+  .menu nav { scroll-padding-left: 14px }   /* snapping keeps the first button at its padding, so the row's start is 0 */
+  .menu nav.more-l { --fade-l: 14px }
+  .menu nav.more-r { --fade-r: 15% }
+  /* a gap after the brand, and the buttons fade out over the row's left edge when swiped, so they never run into it */
+  .menu .brand + nav { margin-left: 8px }
   .menu nav::-webkit-scrollbar { display: none }
   .menu nav .pill { flex: none; scroll-snap-align: start }
   .menu .pill.on::before { display: none }
@@ -1003,7 +1010,16 @@ function buildNav(cur) {
   } else if (!Object.keys(SUBNAV).some(p => base0 === p || PARENT[base0] === p)) $('#subbar').textContent = '';
   const on = nav.querySelector('.pill.on');      // phones: the open section's button scrolled into the row's view
   if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2;
+  navFades();
 }
+/* phones: the menu row fades at an edge only while there are more buttons past it */
+function navFades() {
+  const nav = $('#nav'), max = nav.scrollWidth - nav.clientWidth;
+  nav.classList.toggle('more-l', nav.scrollLeft > 2);   // (2 px: scroll positions are fractional on scaled screens)
+  nav.classList.toggle('more-r', nav.scrollLeft < max - 2);
+}
+$('#nav').addEventListener('scroll', navFades, { passive: true });
+addEventListener('resize', navFades);
 async function route() {
   let id = decodeURIComponent((location.hash || '#home').slice(1));
   const base = id.split('/')[0];
@@ -1340,19 +1356,24 @@ function tabBody(i, m, ashitaOnly, redraw) {
     if (!shotsOf(m).length) { out.append(h('p', {}, `${m} draws nothing of its own: it changes what a key does, so a picture shows only the game. Its README says what it does.`)); } else
     out.append(h('div', { class: 'shots' }, shotsOf(m).map((x, k) => shotCard(m, x, k + 1))));
     out.append(note(`Listed in the site repo's <code>media.json</code> (file, caption, addon, loader, resolution), the pictures in <code>media/showcase/</code>. A pair with its pictures shows them with the slide and fade; a dashed card is a suggested shot not taken yet, most valuable first.`));
+  } else if (modTab === 'changes' && !i.rel) {
+    // before the first release there is nothing to compare against: everything in it is simply what the addon does
+    out.append(h('p', {}, 'No release yet: the changelog starts with the first pre-release. ', h('a', { href: '#mod-' + m, onclick: () => { modTab = 'overview'; } }, 'What you get'), ' says what it does.'));
   } else if (modTab === 'changes') {
-    const entries = changelogEntries(i.cl.text);
-    // what main has that no release has yet: its changes/ files, players' items only (filled in once they are read)
+    // published versions only (a CHANGELOG heading can be a version that was never published), newest first
+    const all = changelogEntries(i.cl.text), pub = all.findIndex(e => e.version === i.rel.version);
+    const entries = pub >= 0 ? all.slice(pub) : [];
+    // what main has since that release: its changes/ files, players' items only (filled in once they are read)
     const waiting = h('div', {});
     out.append(waiting);
     pending(m).then(p => {
       if (!p.length) return;
-      waiting.append(h('h3', { class: 'menu-type' }, 'On main, for the next release'),
+      waiting.append(h('h3', { class: 'menu-type' }, `Since ${i.rel.version}, for the next release`),
         h('ul', {}, p.flatMap(c => c.items).map(x => h('li', { html: m === 'xikeys' ? keyIcons(inline(x), true) : inline(x) }))),
         h('p', { class: 'small muted' }, `Read from ${m}'s changes folder on main: one file per change, gathered into the changelog when the release is made. Changes for contributors only are left out.`));
     });
     for (const e of entries.slice(0, 5)) {
-      out.append(h('div', {}, h('h3', { class: 'menu-type' }, e.title === 'Unreleased' ? 'On main, not released yet' : e.title), render(e.body, m)));
+      out.append(h('div', {}, h('h3', { class: 'menu-type' }, e.title), render(e.body, m)));
     }
     out.append(h('p', {}, h('a', { href: `https://github.com/${ORG}/${m}/blob/main/CHANGELOG.md`, target: '_blank', rel: 'noopener' }, 'The whole changelog on GitHub')));
     out.append(srcChip(i.cl.from, `${m}/CHANGELOG.md`));
@@ -1848,16 +1869,7 @@ PAGES.compat = async () => {
   const td = (x) => typeof x === 'string' ? h('td', {}, x) : h('td', x);
   const ot = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Mod'), h('th', {}, 'With'), h('th', {}, 'What to know'))),
     h('tbody', {}, [...others, ...nn].map(([a, m, w]) => h('tr', {}, td(a), h('td', {}, h('a', { href: '#mod-' + m }, m)), td(w)))));
-  // the builds tested together, and what each needs from the others: xihdui's docs/PROTOCOL.md, "Versions that work
-  // together" (its table; its own notes for maintainers are left out)
   const enClient = infos.filter(i => /English game client/i.test(i.s['Requirements'] || '')).map(i => i.m);
-  const proto = await file('xihdui', 'docs/PROTOCOL.md');
-  const vsec = Object.entries(sections(proto.text || '')).find(([k]) => /Versions that work together/i.test(k));
-  // its first two columns (the mod, the build tested); what each needs from the others is for contributors, linked
-  const vtable = vsec ? (vsec[1].match(/^\|[\s\S]*?(?=\n\s*\n|(?![\s\S]))/m) || [''])[0].split('\n')
-    .map(l => l.split('|').slice(0, 3).join('|') + '|')
-    .sort((a, b) => { const k = (l) => MODS.indexOf((/^\|\s*(\w+)\s*\|/.exec(l) || [])[1]); return k(a) - k(b); }).join('\n') : '';
-  const vdate = vsec ? (/tested together on (\d{4}-\d{2}-\d{2})/i.exec(vsec[1]) || [])[1] : '';
   const shout = h('div', { class: 'shout' }, SHOUTOUTS.map(x => h('article', {},
     h('h3', { class: 'menu-type' }, x.link ? h('a', { href: x.link, target: '_blank', rel: 'noopener' }, x.name) : x.name), h('div', { class: 'small muted' }, x.where), h('p', {}, x.what),
     h('p', { class: 'small' }, h('span', { class: 'chip plain' }, 'with ' + x.with.join(', '))), x.todo ? note(x.todo) : null)));
@@ -1873,9 +1885,6 @@ PAGES.compat = async () => {
       enClient.length ? h('p', { class: 'small muted' }, `${enClient.join(' and ')}: the English game client. The Japanese client isn't tested.`) : null,
       note('Collected by hand from each README\'s Requirements for the wireframe. The hosted version should read one small <code>compat.json</code> in the site repo, which the READMEs link to, so the two can\'t drift apart.')),
     win('With other addons', h('div', { class: 'tbl' }, ot), note('From each README\'s "Works with"; the VanaCore rows are read from each addon\'s Requirements, in its words. Same idea: a short list in each repo the site reads.')),
-    vtable ? win('The seven together', h('p', {}, `The builds of the seven tested together${vdate ? ' on ' + vdate : ''}. Older versions still load beside newer ones: where one lacks something, the other works alone.`),
-      h('div', { class: 'tbl' }, render(vtable, 'xihdui')),
-      h('p', { class: 'small' }, 'What each needs from the others, for contributors: ', h('a', { href: '#docs/xihdui/docs/PROTOCOL.md' }, 'the shared protocol'), '.'), srcChip(proto.from, 'xihdui/docs/PROTOCOL.md, "Versions that work together"')) : null,
   ].filter(Boolean);
 };
 
@@ -1906,7 +1915,8 @@ PAGES.news = async () => {
       h('td', {}, dls(m, rs[k])),
       h('td', {}, rs[k] ? h('a', { href: rs[k].url, target: '_blank', rel: 'noopener' }, 'Release notes') : '')))));
   // what's on main for each addon's next release (its changes/ files, players' items), a few lines each
-  const ps = await Promise.all(MODS.map(pending));
+  // (only for addons with a release: before its first, everything on main is simply what it does)
+  const ps = await Promise.all(MODS.map((m, k) => rs[k] ? pending(m) : []));
   const onMain = h('div', { class: 'news' }, MODS.map((m, k) => {
     // what the addon does differently first: the "first release" line (every addon's, said once above) and notes about
     // its own docs are left for its Changelog tab
@@ -1920,8 +1930,8 @@ PAGES.news = async () => {
         more > 0 ? h('p', { class: 'small' }, h('a', { href: '#mod-' + m, onclick: () => { modTab = 'changes'; } }, `All ${all.length} on its Changelog tab`)) : null));
   }).filter(Boolean));
   const none = rs.every(r => !r);
-  return [win('On main, for the next release', h('p', {}, 'Done, and waiting for each addon\'s next release.' + (none ? ' Nothing is published yet: each addon\'s next release is its first, a pre-release for testing.' : '')), onMain,
-      note('Each repo\'s <code>changes/</code> folder on main: one file per change, gathered into CHANGELOG.md when the release is made. Changes for contributors only are left out.')),
+  return [onMain.childElementCount ? win('On main, for the next release', h('p', {}, 'Done since each addon\'s last release, and waiting for its next.'), onMain,
+      note('Each released addon\'s <code>changes/</code> folder on main: one file per change, gathered into CHANGELOG.md when the release is made. Changes for contributors only are left out. Addons with no release yet have none: their first release is simply what they do.')) : null,
     win('Latest releases', none ? h('p', {}, 'None yet. The first pre-release of each addon is coming; its downloads will be listed here.') : h('div', { class: 'tbl' }, rel),
       note('From each repo\'s latest GitHub release (its tag, date and files in this preview). Each release page lists every file with its SHA256. The hosted site can also offer an RSS feed of new releases, built when the site is published.')),
     items.length ? win("What's new", list, note('Every addon\'s newest CHANGELOG sections of published versions, newest first (the first few lines of each).')) : null].filter(Boolean);
