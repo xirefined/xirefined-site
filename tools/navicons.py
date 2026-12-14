@@ -12,7 +12,7 @@ CMP = os.path.join(SITE, 'art', 'cmp')
 PICK = {   # name: (source, crop box as fractions or None, why)
     'xihdui': (os.path.join(CMP, 'cursor-0.png'), (0, 0, 0.5, 170 / 512), 'the menu cursor, the gold gem\'s first frame: the game\'s own UI (the user\'s pick, 2026-12-14: the xh button echoed the logo)'),
     'ximap': (os.path.join(X, r'ui\art\globe_cg.png'), None, 'the M globe: the world map'),
-    'xirange': (os.path.join(CMP, 'triangles-1.png'), None, 'the red Locked triangle: the target you lock on'),
+    'xirange': (os.path.join(CMP, 'mapheads-0.png'), (0, 0, 1 / 3, 1 / 2), 'a Wide Scan arrow: where your target is (the user\'s pick, 2026-12-14, over the red Locked triangle, which xiwide\'s triangles now resembled)'),
     'xiperf': (os.path.join(CMP, 'statusicons-2.png'), None, 'the pulse line: how the game runs'),
     'xiwide': (os.path.join(CMP, 'triangles-0.png'), 'outward', 'the two white triangles, side by side facing out: the width of the picture (the user\'s pick, 2026-12-14, over the window frame)'),
     'imguiscale': (os.path.join(CMP, 'statusicons-1.png'), None, 'a page: the windows it scales'),
